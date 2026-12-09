@@ -1,0 +1,316 @@
+<html lang="en" class="cue-cur" data-cur="arrow"><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/extend-native-history-api.js"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/requests.js"></script><head>
+<script src="/live/backend.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue — live preview</title>
+<!-- React for every compiled preview (src/lib/liveCompile.js, REACT): fetched alongside the component's module
+     instead of after it, which was most of the wait before a preview appeared -->
+<link rel="preconnect" href="https://esm.sh" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/jsx-runtime" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/client" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/es2022/react.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/es2022/jsx-runtime.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/es2022/client.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/es2022/react-dom.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/scheduler@0.23.2/es2022/scheduler.mjs" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f3f3f2; }
+  #root { min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+  /* on a phone the component is the screen: it starts at the top and runs nearly edge to edge, as an app does,
+     instead of floating small in the middle of a padded page */
+  @media (max-width: 520px) { #root { place-items: start center; padding: 12px 10px 28px; } }
+  .cue-run-error { font: 500 13px Inter, sans-serif; color: #8a8984; }
+  /* a component that is a whole page (it fills the screen's height with its own background) gets the whole page,
+     as on its video, instead of shrinking to its content in the middle of this one */
+  #root.cue-full { display: block; padding: 0; }
+  #root.cue-full > :first-child { width: 100%; box-sizing: border-box; }
+</style>
+<link id="ct-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Instrument+Serif&amp;family=JetBrains+Mono:wght@400&amp;display=swap"><script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="50bd0569-bb14-42e2-8cd5-8ad87066ac62" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/200.js"></script></head>
+<body __processed_263ae403-52d3-44b8-8d57-c9ccca49868b__="true" bis_status="ok" bis_frame_id="2753">
+<div id="root"><div class="ct "><style>/* kit-shield: undo Tailwind preflight inside the component (Kit) */
+:where(.ct) { line-height: normal; color: CanvasText; tab-size: 8; font-feature-settings: normal; font-variation-settings: normal; -webkit-text-size-adjust: auto; -webkit-tap-highlight-color: initial; }
+:where(.ct) :where(*), :where(.ct) :where(*)::before, :where(.ct) :where(*)::after { box-sizing: revert; margin: revert; padding: revert; border-width: revert; border-style: revert; border-color: revert; outline-color: revert; }
+:where(.ct) :where(img, svg, video, canvas, audio, iframe, embed, object) { display: revert; vertical-align: revert; }
+:where(.ct) :where(button, input, select, optgroup, textarea) { font: revert; letter-spacing: revert; color: revert; border-radius: revert; background-color: revert; opacity: revert; }
+:where(.ct) :where(button, input[type="button"], input[type="reset"], input[type="submit"]) { appearance: revert; }
+
+.ct{--ink:#151517;--soft:#5d5e64;--mute:#9b9ca2;--line:#ececee;--chip:#f3f3f4;
+  width:100%;font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;box-sizing:border-box}
+.ct *,.ct *::before,.ct *::after{box-sizing:border-box}
+.ct button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+.ct img{display:block}
+.ct-in{container-type:inline-size;position:relative;display:grid;place-items:center;overflow:hidden}
+.ct-in.shell{min-height:680px;padding:56px 24px;border-radius:20px;background:#ececee}
+
+/* the modal */
+.ct-modal{position:relative;z-index:1;width:min(800px,100%);display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:22px;background:#fff;border:1px solid rgba(0,0,0,.06)}
+
+/* left: the rings round the pill */
+.ct-art{position:relative;min-height:552px;border-radius:18px;overflow:hidden;background:
+  radial-gradient(120% 80% at 0% 30%,#9fb7f5 0%,rgba(159,183,245,0) 60%),
+  radial-gradient(90% 70% at 100% 100%,#c9d6fb 0%,rgba(201,214,251,0) 70%),
+  linear-gradient(160deg,#c3d1fa 0%,#e4e9fd 45%,#cfdcfb 100%)}
+.ct-stage{position:absolute;inset:0;animation:ctfade .6s ease both}
+@keyframes ctfade{from{opacity:0}}
+.ct-ring{position:absolute;left:50%;width:0;height:0}
+.ct-ico{position:absolute;left:-20px;top:-20px;width:40px;height:40px;border-radius:12px;background:#fff;color:#2a2b30;display:grid;place-items:center;will-change:transform,opacity,filter;overflow:hidden}
+.ct-ico img{width:20px;height:20px;border-radius:4px}
+.ct-ico.sw{background:transparent}
+.ct-ico.sw i{width:100%;height:100%;border-radius:12px;border:3px solid #fff}
+.ct-ico.av{border-radius:50%;color:#fff;font-size:13px;font-weight:500;border:3px solid #fff}
+.ct-ico.fmt i{display:block;border:1.6px solid #2a2b30;border-radius:3px}
+.ct-ico.font{font-size:16px}
+.ct-pill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:88%;height:52px;display:flex;align-items:center;gap:10px;padding:0 8px 0 20px;border-radius:999px;background:#fff;font-size:15.5px;letter-spacing:-.01em;white-space:nowrap;z-index:20}
+.ct-pill .lbl{min-width:0;display:flex;align-items:center;gap:6px;overflow:hidden}
+.ct-who{position:relative;display:inline-block;height:22px;overflow:hidden;transition:width .55s cubic-bezier(.65,0,.35,1)}
+.ct-who span{position:absolute;left:0;top:0;height:22px;display:inline-flex;align-items:center;gap:5px;font-weight:500;transition:transform .55s cubic-bezier(.65,0,.35,1),opacity .4s}
+.ct-who span img{width:15px;height:15px;border-radius:3px}
+.ct-who span.in{transform:none;opacity:1}
+.ct-who span.up{transform:translateY(-110%);opacity:0}
+.ct-who span.down{transform:translateY(110%);opacity:0}
+.ct-plus{width:36px;height:36px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;flex:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.ct-pill:hover .ct-plus{transform:rotate(90deg)}
+.ct-dots{display:inline-flex}
+.ct-dots b{width:18px;height:18px;border-radius:50%;border:2px solid #fff;margin-left:-5px;transition:background-color .3s}
+.ct-dots b:first-child{margin-left:0}
+.ct-avs{display:inline-flex}
+.ct-avs b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:500 10px Inter,sans-serif;color:#fff;border:2px solid #fff;margin-left:-7px}
+.ct-avs b:first-child{margin-left:0}
+
+/* right: the step */
+.ct-side{position:relative;display:flex;flex-direction:column;padding:22px 22px 18px 26px;min-height:552px}
+.ct-top{display:flex;align-items:center;gap:12px;height:30px}
+.ct-count{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:36px}
+.ct-ticks{display:flex;gap:4px;flex:1;max-width:120px}
+.ct-ticks i{flex:1;height:3px;border-radius:2px;background:#ececee;position:relative;overflow:hidden}
+.ct-ticks i::after{content:'';position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.ct-ticks i.on::after{transform:scaleX(1)}
+.ct .ct-x{margin-left:auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--soft);background:var(--chip);transition:background-color .2s,color .2s}
+.ct .ct-x:hover{background:#e8e8ea;color:var(--ink)}
+.ct-step{animation:ctin .45s cubic-bezier(.22,1,.36,1) both}
+.ct-step.back{animation-name:ctinb}
+@keyframes ctin{from{opacity:0;transform:translateX(12px)}}
+@keyframes ctinb{from{opacity:0;transform:translateX(-12px)}}
+.ct-h{margin:28px 0 0;font-size:20px;font-weight:500;letter-spacing:-.018em}
+.ct-p{margin:7px 0 0;font-size:14px;line-height:1.5;color:var(--soft);max-width:330px}
+.ct-list{margin:24px -10px 0;display:flex;flex-direction:column;gap:4px}
+.ct .ct-row{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border-radius:14px;text-align:left;width:100%;transition:background-color .2s}
+.ct .ct-row:hover{background:#f6f6f7}
+.ct .ct-row.sel{background:#f3f5fe}
+.ct-logo{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);display:grid;place-items:center;flex:none;background:#fff;color:#2a2b30;transition:border-color .2s}
+.ct .ct-row.sel .ct-logo{border-color:#d7defa}
+.ct-logo img{width:20px;height:20px;border-radius:4px}
+.ct-logo .aa{font-size:17px;line-height:1}
+.ct-logo .fm{display:block;border:1.6px solid #2a2b30;border-radius:3px}
+.ct-row .t{flex:1;min-width:0}
+.ct-row .t b{display:block;font-size:14px;font-weight:500}
+.ct-row .t span{display:block;margin-top:2px;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-state{flex:none;min-width:92px;margin-left:12px;display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;font-size:12.5px;color:var(--mute);white-space:nowrap;opacity:0;transition:opacity .25s}
+.ct .ct-row:hover .ct-state,.ct-state.on,.ct-state.busy{opacity:1}
+.ct-state.on{color:var(--ink)}
+.ct-state i{width:7px;height:7px;border-radius:50%;background:#22a861}
+.ct-tick{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #d8d8dc;display:grid;place-items:center;color:#fff;transition:background-color .2s,border-color .2s}
+.ct .ct-row.sel .ct-tick{background:#1a6fe8;border-color:#1a6fe8}
+.ct-spin{width:13px;height:13px;border-radius:50%;border:1.6px solid #d5d5d8;border-top-color:var(--ink);animation:ctspin .7s linear infinite}
+@keyframes ctspin{to{transform:rotate(360deg)}}
+.ct .ct-link{margin-top:14px;align-self:flex-start;font-size:13px;color:var(--soft);text-decoration:underline;text-decoration-color:#c9c9cd;text-underline-offset:3px}
+.ct .ct-link:hover{color:var(--ink)}
+.ct-sub{margin:24px 0 10px;font-size:12.5px;color:var(--mute)}
+.ct-swatches{display:flex;flex-wrap:wrap;gap:10px}
+.ct .ct-sw{width:34px;height:34px;border-radius:50%;position:relative;transition:transform .2s}
+.ct .ct-sw:hover{transform:scale(1.08)}
+.ct .ct-sw::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1.5px solid transparent;transition:border-color .2s}
+.ct .ct-sw.sel::after{border-color:var(--ink)}
+.ct .ct-sw.light{box-shadow:inset 0 0 0 1px #e2e2e4}
+.ct-pick{margin-top:8px;font-size:12.5px;color:var(--mute);min-height:18px}
+.ct-foot{margin-top:auto;padding-top:20px;display:flex;align-items:center;justify-content:space-between}
+.ct .ct-back{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--soft);transition:background-color .2s,color .2s,opacity .2s}
+.ct .ct-back:hover{background:var(--chip);color:var(--ink)}
+.ct .ct-back:disabled{opacity:.3;cursor:default;background:none}
+.ct .ct-go{height:38px;padding:0 16px;border-radius:11px;font-size:14px;background:var(--chip);color:var(--ink);transition:background-color .25s,color .25s}
+.ct .ct-go:hover{background:#e9e9eb}
+.ct .ct-go.solid{background:#111;color:#fff}
+.ct .ct-go.solid:hover{background:#2a2a2d}
+
+/* step 4 */
+.ct-field{margin-top:24px;display:flex;gap:8px}
+.ct-field input{flex:1;min-width:0;height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;color:var(--ink);outline:0;transition:border-color .2s}
+.ct-field input:focus{border-color:#c4c4c9}
+.ct-field input::placeholder{color:var(--mute)}
+.ct .ct-field button{height:42px;padding:0 16px;border-radius:12px;background:#111;color:#fff;font-size:14px;transition:opacity .2s}
+.ct .ct-field button:disabled{opacity:.25;cursor:default}
+.ct-invites{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px;max-height:170px;overflow:auto}
+.ct-invites li{display:flex;align-items:center;gap:12px;padding:7px 0;font-size:14px;animation:ctin .35s ease both}
+.ct-invites li .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:500;color:#fff;flex:none}
+.ct-invites li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct-invites li em{font-style:normal;font-size:12.5px;color:var(--mute);display:inline-flex;align-items:center;gap:8px}
+.ct-invites li em i{width:7px;height:7px;border-radius:50%;background:#e0a526}
+.ct-note{margin-top:12px;font-size:13px;color:var(--mute)}
+
+/* closed and finished */
+.ct .ct-reopen{position:relative;z-index:1;height:40px;padding:0 18px;border-radius:12px;background:#111;color:#fff;font-size:14px}
+.ct-done{position:relative;z-index:1;width:min(420px,100%);text-align:center;padding:34px 28px 28px;border-radius:22px;background:#fff;border:1px solid rgba(0,0,0,.06);animation:ctin .45s ease both}
+.ct-done .mark{width:46px;height:46px;margin:0 auto 16px;border-radius:50%;background:#e8f6ee;color:#22a861;display:grid;place-items:center}
+.ct-done b{display:block;font-size:20px;font-weight:500;letter-spacing:-.018em}
+.ct-done ul{margin:16px 0 22px;padding:0;list-style:none;text-align:left;display:flex;flex-direction:column;gap:9px}
+.ct-done li{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--soft)}
+.ct-done li span:last-child{color:var(--ink);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+@container (max-width: 700px){
+  .ct-in.shell{padding:20px 12px;min-height:0}
+  .ct-modal{grid-template-columns:1fr}
+  .ct-art{min-height:270px}
+  .ct-side{min-height:0;padding:18px 16px 14px 18px}
+  .ct-h{margin-top:18px}
+}
+@media (prefers-reduced-motion: reduce){.ct *{animation:none!important;transition:none!important}}
+</style><div class="ct-in shell"><div class="ct-modal" role="dialog" aria-modal="true" aria-labelledby="ct-title"><div class="ct-art" aria-hidden="true"><div class="ct-stage"><div class="ct-ring" style="top: calc(50% - 100px);"><div class="ct-ico" style="transform: translate3d(-128.74px, 6px, 0px) scale(0.62); opacity: 0; filter: blur(3.6px); z-index: 0;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 3.6l3.8 3.8-8.9 8.9H3.7v-3.8zM10.7 5.5l3.8 3.8"></path></svg></div><div class="ct-ico" style="transform: translate3d(-89.63px, 1.6px, 0px) scale(0.899); opacity: 1; filter: blur(0.3px); z-index: 7;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5h13M6 13.5V9M10 13.5V5.5M14 13.5v-6"></path></svg></div><div class="ct-ico" style="transform: translate3d(39.1px, 0.27px, 0px) scale(0.983); opacity: 1; filter: none; z-index: 10;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 3.5c2.7 0 5 2.3 5 5L11 14l-5-5zM8.5 11.5l-3 3M6 9l-2.5.5L5 7M11 14l-.5 2.5L13 15"></path></svg></div><div class="ct-ico" style="transform: translate3d(128.74px, 4.67px, 0px) scale(0.704); opacity: 0.493; filter: blur(2.61px); z-index: 2;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5h5v5h-5zM11.5 3.5h5v5h-5zM3.5 11.5h5v5h-5zM11.5 11.5h5v5h-5z"></path></svg></div><div class="ct-ico" style="transform: translate3d(89.63px, 6px, 0px) scale(0.62); opacity: 0; filter: blur(3.6px); z-index: 0;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 3.6l3.8 3.8-8.9 8.9H3.7v-3.8zM10.7 5.5l3.8 3.8"></path></svg></div><div class="ct-ico" style="transform: translate3d(-39.1px, 6px, 0px) scale(0.62); opacity: 0; filter: blur(3.6px); z-index: 0;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5h13M6 13.5V9M10 13.5V5.5M14 13.5v-6"></path></svg></div></div><div class="ct-ring" style="top: calc(50% + 100px);"><div class="ct-ico" style="transform: translate3d(96.9px, -6px, 0px) scale(0.62); opacity: 0; filter: blur(3.6px); z-index: 0;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 3.5c2.7 0 5 2.3 5 5L11 14l-5-5zM8.5 11.5l-3 3M6 9l-2.5.5L5 7M11 14l-.5 2.5L13 15"></path></svg></div><div class="ct-ico" style="transform: translate3d(-29.18px, -6px, 0px) scale(0.62); opacity: 0; filter: blur(3.6px); z-index: 0;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5h5v5h-5zM11.5 3.5h5v5h-5zM3.5 11.5h5v5h-5zM11.5 11.5h5v5h-5z"></path></svg></div><div class="ct-ico" style="transform: translate3d(-126.08px, -6px, 0px) scale(0.62); opacity: 0; filter: blur(3.6px); z-index: 0;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 3.6l3.8 3.8-8.9 8.9H3.7v-3.8zM10.7 5.5l3.8 3.8"></path></svg></div><div class="ct-ico" style="transform: translate3d(-96.9px, -1.93px, 0px) scale(0.878); opacity: 0.997; filter: blur(0.54px); z-index: 7;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5h13M6 13.5V9M10 13.5V5.5M14 13.5v-6"></path></svg></div><div class="ct-ico" style="transform: translate3d(29.18px, -0.15px, 0px) scale(0.991); opacity: 1; filter: none; z-index: 10;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 3.5c2.7 0 5 2.3 5 5L11 14l-5-5zM8.5 11.5l-3 3M6 9l-2.5.5L5 7M11 14l-.5 2.5L13 15"></path></svg></div><div class="ct-ico" style="transform: translate3d(126.08px, -4.22px, 0px) scale(0.733); opacity: 0.576; filter: blur(2.27px); z-index: 3;"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5h5v5h-5zM11.5 3.5h5v5h-5zM3.5 11.5h5v5h-5zM11.5 11.5h5v5h-5z"></path></svg></div></div></div><div class="ct-pill"><span class="lbl">I’m a<span class="ct-who" style="width: 66px;"><span class="up" style="color: rgb(26, 111, 232);">designer</span><span class="in" style="color: rgb(26, 111, 232);">marketer</span><span class="down" style="color: rgb(26, 111, 232);">founder</span><span class="down" style="color: rgb(26, 111, 232);">agency</span></span></span><span class="ct-plus"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5v11M1.5 7h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></span></div></div><div class="ct-side"><div class="ct-top"><span class="ct-count">1 of 5</span><span class="ct-ticks" aria-hidden="true"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span><button class="ct-x" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></button></div><div class="ct-step "><h2 class="ct-h" id="ct-title">Welcome to Cue</h2><p class="ct-p">Tell us what you do, so the first things you see fit your work.</p><div class="ct-list" role="radiogroup" aria-label="What you do"><button class="ct-row " role="radio" aria-checked="false"><span class="ct-logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 3.6l3.8 3.8-8.9 8.9H3.7v-3.8zM10.7 5.5l3.8 3.8"></path></svg></span><span class="t"><b>Designer</b><span>I make the visuals</span></span><span class="ct-tick"></span></button><button class="ct-row " role="radio" aria-checked="false"><span class="ct-logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5h13M6 13.5V9M10 13.5V5.5M14 13.5v-6"></path></svg></span><span class="t"><b>Marketer</b><span>I run campaigns and ads</span></span><span class="ct-tick"></span></button><button class="ct-row " role="radio" aria-checked="false"><span class="ct-logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 3.5c2.7 0 5 2.3 5 5L11 14l-5-5zM8.5 11.5l-3 3M6 9l-2.5.5L5 7M11 14l-.5 2.5L13 15"></path></svg></span><span class="t"><b>Founder</b><span>I do a bit of everything</span></span><span class="ct-tick"></span></button><button class="ct-row " role="radio" aria-checked="false"><span class="ct-logo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5h5v5h-5zM11.5 3.5h5v5h-5zM3.5 11.5h5v5h-5zM11.5 11.5h5v5h-5z"></path></svg></span><span class="t"><b>Agency</b><span>I work for many brands</span></span><span class="ct-tick"></span></button></div></div><div class="ct-foot"><button class="ct-back" disabled="" aria-label="Back"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3.5M7.5 3.8 3.3 8l4.2 4.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button class="ct-go ">Skip for now</button></div></div></div></div></div></div>
+<script>
+  /* inspect guard, as on the site (src/lib/inspectGuard.js): no right-click menu, no quick DevTools / view-source keys;
+     text fields keep their menu; off on localhost, for anyone with localStorage 'cue-inspect' = '1', and for Cue+ members
+     (the page around the preview says so) */
+  (function () {
+    function skip() { try { if (window.parent !== window && window.parent.__cueInspectOk) return true; } catch (e) { /* another site's page */ } try { return /^(localhost|127\.0\.0\.1|.*\.local)$/.test(location.hostname) || localStorage.getItem('cue-inspect') === '1'; } catch (e) { return false; } }
+    addEventListener('contextmenu', function (e) { if (skip() || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'))) return; e.preventDefault(); }, true);
+    addEventListener('keydown', function (e) {
+      if (skip()) return;
+      var k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
+      if (k === 'f12' || (mod && e.shiftKey && 'ijc'.indexOf(k) > -1 && k) || (e.metaKey && e.altKey && 'ijcu'.indexOf(k) > -1 && k) || (mod && !e.shiftKey && k === 'u')) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  })();
+</script>
+<!--
+  The live page for components published from Admin (Live preview → Build → Publish). It runs the component's
+  compiled module from the "live" storage bucket: ?id=<library id>&v=<publish version>. Admin's own preview passes
+  ?src=<blob url> to run a build before it is published. React and any other package come from esm.sh.
+-->
+<script type="module">
+  const q = new URLSearchParams(location.search)
+  const id = q.get('id'), v = q.get('v') || '', blob = q.get('src')
+  const src = blob && blob.startsWith('blob:') ? blob
+    : /^[a-z0-9_-]+$/i.test(id || '') ? `${(window.CUE_STORAGE || 'https://rkinvrdjbmoozjzmqshn.supabase.co/storage/v1/object/public')}/live/${id}.js?v=${encodeURIComponent(v)}` : null
+  const fail = (msg) => { const r = document.getElementById('root'); r.innerHTML = ''; const p = document.createElement('p'); p.className = 'cue-run-error'; p.textContent = msg; r.appendChild(p); window.__cueRunError = msg }
+  // whole-page components: once it renders (however long its packages take), one at least as tall as the screen
+  // takes the full width; checked again as it settles and on resize
+  const fit = () => {
+    const r = document.getElementById('root'), el = r.firstElementChild
+    if (!el || r.classList.contains('cue-full')) return
+    const mh = parseFloat(getComputedStyle(el).minHeight) || 0
+    if (mh >= innerHeight - 1 || el.getBoundingClientRect().height >= innerHeight - 1) r.classList.add('cue-full')
+  }
+  const watch = () => {
+    const mo = new MutationObserver(fit)
+    mo.observe(document.getElementById('root'), { childList: true, subtree: true })
+    addEventListener('resize', fit)
+    addEventListener('load', fit)
+  }
+  if (!src) fail('No component to run.')
+  else { watch(); import(src).catch((e) => fail('This preview could not start. ' + (e && e.message ? e.message : ''))) }
+</script>
+<!-- Added to every live preview by build-live.mjs: the blue pointer from the videos in place of the system cursor
+     (mouse and trackpad only), and a soft tick and ring on each click. The pointer is a real CSS cursor, drawn by the
+     system like any cursor, so it moves with the mouse however busy the page is (a pointer drawn by script runs on
+     the page's main thread, which the library page and its previews share, and trailed behind); a cursor image also
+     keeps its size on screen however much the preview is scaled down. Where the component asks for the hand (its
+     own cursor: pointer for links, buttons, anything clickable; grab for anything to drag) the pointer becomes a
+     blue hand; in text fields the system's text cursor stays. -->
+<style>
+  html.cue-cur[data-cur="arrow"], html.cue-cur[data-cur="arrow"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 29.5 29.5'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.6' stdDeviation='1.4' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M4.6 3.1c-.6-.3-1.3.3-1 1l6 16.4c.3.7 1.3.7 1.5 0l2.2-6.2c.1-.3.4-.6.7-.7l6.2-2.2c.7-.2.7-1.2 0-1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto !important;
+  }
+  html.cue-cur[data-cur="hand"], html.cue-cur[data-cur="hand"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M7.6 4.3a1.6 1.6 0 0 1 3.2 0V9.6a1.4 1.4 0 0 1 2.8 0v.8a1.4 1.4 0 0 1 2.8 0v.8a1.3 1.3 0 0 1 2.6 0V15c0 3.6-2.6 6.5-6.2 6.5h-1.4c-2 0-3.3-.8-4.5-2.1L3.4 15.6a1.4 1.4 0 0 1 2.1-1.9l2.1 1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M10.8 9.8v3M13.6 10.6v2.6M16.4 11.4v2.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 9 3, pointer !important;
+  }
+  .cue-ring { position: fixed; z-index: 2147483646; pointer-events: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #3b6cf6; animation: cuering .5s ease-out forwards; }
+  @keyframes cuering { from { opacity: .8; transform: scale(.3); } to { opacity: 0; transform: scale(1.4); } }
+</style>
+<script>
+(function () {
+  // tell the page around the frame when the component is actually on screen (not just when the frame has loaded,
+  // which comes before a module has fetched its packages and rendered), so a card keeps its video until then
+  if (window.parent !== window) {
+    const t0 = Date.now();
+    const shown = () => {
+      if (window.__cueRunError) return 'cue-live-failed';
+      const r = document.getElementById('root');
+      const el = r && r.firstElementChild;
+      return el && r.getBoundingClientRect().height > 20 && el.getBoundingClientRect().height > 8 ? 'cue-live-ready' : '';
+    };
+    const look = () => {
+      const s = shown();
+      // two frames after it renders, so the first paint is done before the card swaps to it
+      if (s) requestAnimationFrame(() => requestAnimationFrame(() => { try { window.parent.postMessage({ type: s }, location.origin) } catch {} }));
+      else if (Date.now() - t0 < 20000) setTimeout(look, 50);
+    };
+    look();
+  }
+  // In a library card (?card) the wheel belongs to the library page, never to the component: hand every wheel
+  // turn to the page around the frame (its smooth scroll, or a plain scroll) before the component can catch it,
+  // so a card never stops the page from scrolling. Clicks, drags and hovers still reach the component.
+  if (/[?&]card\b/.test(location.search)) {
+    // (and a card shows what fits, never a scrollbar)
+    document.documentElement.style.overflow = 'hidden';
+    addEventListener('wheel', (e) => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      try {
+        const f = window.frameElement, P = window.parent;
+        const fwd = new P.WheelEvent('wheel', { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, bubbles: true, cancelable: true });
+        if (f && f.dispatchEvent(fwd)) P.scrollBy(e.deltaX, e.deltaY);
+      } catch {}
+    }, { capture: true, passive: false });
+  }
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const root = document.documentElement;
+  root.classList.add('cue-cur');
+  root.dataset.cur = 'arrow';
+  // which cursor the component itself asks for here: read with ours lifted for a moment (only when the pointer
+  // crosses into a new element, never on every move); a hand for anything clickable or draggable, the system's own
+  // cursor in text fields and for resize and the like, the blue arrow everywhere else
+  let over = null;
+  addEventListener('pointerover', (e) => {
+    const el = e.target;
+    if (el === over || !(el instanceof Element)) return;
+    over = el;
+    delete root.dataset.cur;
+    const asked = getComputedStyle(el).cursor;
+    const editable = el.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]),textarea,[contenteditable=""],[contenteditable=true]');
+    const next = /^(pointer|grab|grabbing)$/.test(asked) ? 'hand' : editable || !/^(auto|default)$/.test(asked) ? '' : 'arrow';
+    if (next) root.dataset.cur = next;
+  }, { capture: true, passive: true });
+
+  // a short, soft tick: a bright click on top of a low tap, made here so there is no file to load
+  let ctx = null;
+  const tick = () => {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const t = ctx.currentTime, out = ctx.createGain();
+      out.gain.value = 0.16; out.connect(ctx.destination);
+      const hi = ctx.createOscillator(), hg = ctx.createGain();
+      hi.type = 'triangle'; hi.frequency.setValueAtTime(2400, t); hi.frequency.exponentialRampToValueAtTime(1200, t + 0.03);
+      hg.gain.setValueAtTime(0.0001, t); hg.gain.exponentialRampToValueAtTime(0.5, t + 0.002); hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+      hi.connect(hg).connect(out); hi.start(t); hi.stop(t + 0.05);
+      const lo = ctx.createOscillator(), lg = ctx.createGain();
+      lo.type = 'sine'; lo.frequency.setValueAtTime(220, t); lo.frequency.exponentialRampToValueAtTime(110, t + 0.06);
+      lg.gain.setValueAtTime(0.0001, t); lg.gain.exponentialRampToValueAtTime(0.6, t + 0.003); lg.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+      lo.connect(lg).connect(out); lo.start(t); lo.stop(t + 0.08);
+    } catch {}
+  };
+  // the ring on a click, sized by the inverse of the preview's scale so it reads the same on screen (measured only
+  // here, on a click, never while the pointer moves)
+  addEventListener('pointerdown', (e) => {
+    let scale = 1;
+    try { const f = window.frameElement; if (f) scale = Math.max(0.1, f.getBoundingClientRect().width / innerWidth) } catch {}
+    const r = document.createElement('span'), s = 34 / scale;
+    r.className = 'cue-ring'; r.style.width = r.style.height = s + 'px';
+    r.style.left = e.clientX - s / 2 + 'px'; r.style.top = e.clientY - s / 2 + 'px'; r.style.borderWidth = 2 / scale + 'px';
+    document.body.appendChild(r); setTimeout(() => r.remove(), 600);
+    tick();
+  }, true);
+})();
+</script>
+
+
+</body></html>

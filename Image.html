@@ -1,0 +1,185 @@
+<html lang="en" class="cue-cur" data-cur="arrow"><script src="chrome-extension://oljchdcgmibnjbbopolafbjncfhdacjb/inpage.js"></script><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue — Image generation</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Inter+Tight:wght@300;400&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; font-family: Inter, system-ui, sans-serif; }
+</style>
+<link id="ig-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"></head>
+<body>
+<div id="root"><div class="ig bd"><style>/* kit-shield: undo Tailwind preflight inside the component (Kit) */
+:where(.ig) { line-height: normal; color: CanvasText; tab-size: 8; font-feature-settings: normal; font-variation-settings: normal; -webkit-text-size-adjust: auto; -webkit-tap-highlight-color: initial; }
+:where(.ig) :where(*), :where(.ig) :where(*)::before, :where(.ig) :where(*)::after { box-sizing: revert; margin: revert; padding: revert; border-width: revert; border-style: revert; border-color: revert; outline-color: revert; }
+:where(.ig) :where(ol, ul, menu) { list-style: revert; }
+:where(.ig) :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; }
+:where(.ig) :where(a) { color: revert; text-decoration: revert; }
+:where(.ig) :where(b, strong) { font-weight: revert; }
+:where(.ig) :where(small, sub, sup) { font-size: revert; }
+:where(.ig) :where(code, kbd, samp, pre) { font-family: revert; font-size: revert; font-feature-settings: revert; font-variation-settings: revert; }
+:where(.ig) :where(img, svg, video, canvas, audio, iframe, embed, object) { display: revert; vertical-align: revert; }
+:where(.ig) :where(img, video) { max-width: revert; height: revert; }
+:where(.ig) :where(button, input, select, optgroup, textarea) { font: revert; letter-spacing: revert; color: revert; border-radius: revert; background-color: revert; opacity: revert; }
+:where(.ig) :where(button, input[type="button"], input[type="reset"], input[type="submit"]) { appearance: revert; }
+:where(.ig) :where(textarea) { resize: revert; }
+:where(.ig) :where(table) { text-indent: revert; border-color: revert; border-collapse: revert; }
+:where(.ig) :where(summary) { display: revert; }
+:where(.ig) ::placeholder { color: revert; opacity: revert; }
+
+.ig{--ink:#1c1c1a;--mute:#8c8b86;--line:#ecebe6;--bg:#f9f8f5;position:relative;width:100%;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink);box-sizing:border-box}
+.ig *,.ig *::before,.ig *::after{box-sizing:border-box}
+:where(.ig) button,:where(.ig) input{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0}
+:where(.ig) button{cursor:pointer}
+.ig.bd{background:var(--bg);min-height:100vh;display:flex;justify-content:center;padding:clamp(20px,5vw,56px) 16px}
+.ig-col{width:100%;max-width:460px;display:flex;flex-direction:column}
+.ig-go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 15px;border-radius:12px;background:#1c1c1a;color:#fff;font-size:14px;font-weight:500;transition:background .15s,transform .15s}
+.ig-go:hover{background:#2f45e0}
+.ig-go:active{transform:translate(-50%,-50%) scale(.97)}
+.ig-go svg{width:15px;height:15px}
+.ig-think{display:inline-flex;align-items:center;gap:7px;margin-top:0;font-size:14px;color:#6c6b66;align-self:flex-start}
+.ig-think:hover{color:var(--ink)}
+.ig-star{width:15px;height:15px;color:#e07a5f}
+.ig-star.run{animation:ig-spin 2.4s linear infinite}
+@keyframes ig-spin{to{transform:rotate(360deg)}}
+.ig-think b{font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}
+.ig-think svg.ch{width:12px;height:12px;color:var(--mute);transition:transform .25s}
+.ig-think.open svg.ch{transform:rotate(90deg)}
+.ig-log{list-style:none;margin:8px 0 0 22px;padding:0;font-size:12.5px;color:var(--mute);display:grid;gap:4px}
+.ig-log li{display:flex;gap:8px;align-items:center}
+.ig-log li i{width:5px;height:5px;border-radius:50%;background:#cfcdc6}
+.ig-log li.done i{background:#7aa874}
+.ig-log li.now i{background:#e07a5f}
+.ig-tool{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px}
+.ig-tool .lg{width:20px;height:20px;border-radius:6px;background:#111;color:#fff;display:grid;place-items:center;font-size:10px;font-weight:600;letter-spacing:-.02em}
+.ig-tool b{font-weight:500}
+.ig-tool span{color:var(--mute)}
+.ig-meta{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:#77766f;width:min(100%,460px)}
+.ig-meta span:last-child{font-variant-numeric:tabular-nums}
+.ig-meta i{font-style:normal;margin:0 7px;color:#c5c4be}
+.ig-frame{position:relative;margin-top:10px;width:min(100%,460px);aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--bg)}
+.ig-dots{position:absolute;inset:0;width:100%;height:100%;transition:opacity .9s}
+.ig-img{position:absolute;inset:0;background:#d4d3cf center/cover no-repeat;will-change:filter,opacity}
+.ig-pill{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.66);border:1px solid rgba(0,0,0,.04);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:13px;color:#55544f;white-space:nowrap;transition:opacity .4s,background .4s,color .4s}
+.ig-pill.dark{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.18);color:#fff}
+.ig-pill svg{width:12px;height:12px;opacity:.7}
+.ig-pill em{font-style:normal;color:#a3a29c;filter:blur(.3px)}
+.ig-pill.dark em{color:rgba(255,255,255,.7)}
+.ig-swap{display:inline-block;animation:ig-fade .35s ease-out}
+@keyframes ig-fade{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+.ig-bar{position:absolute;left:14px;right:14px;bottom:12px;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden;transition:opacity .5s}
+.ig-bar i{display:block;height:100%;background:#fff;border-radius:2px;transition:width .25s linear}
+.ig-acts{display:flex;align-items:center;justify-content:space-between;margin-top:10px;width:min(100%,460px)}
+.ig-act{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 6px;border-radius:7px;font-size:12.5px;color:#77766f;transition:background .15s,color .15s}
+.ig-act:hover{background:#efeee9;color:var(--ink)}
+.ig-act svg{width:13px;height:13px}
+.ig :focus-visible{outline:2px solid #2f45e0;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ig *{animation:none!important;transition:none!important}}
+</style><div class="ig-col"><button class="ig-think" aria-expanded="false"><span class="ig-star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"></path></svg></span>Ready to picture<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button><div class="ig-tool"><span class="lg">C.</span><b>Cue</b><span>generate_image</span></div><div class="ig-meta"><span>Cue Image 1</span><span aria-live="polite">Ready</span></div><div class="ig-frame" role="img" aria-label="No image yet"><canvas class="ig-dots" aria-hidden="true" width="471" height="471" style="opacity: 1;"></canvas><div class="ig-img" style="opacity: 0;"></div><button class="ig-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"></path></svg>Generate image</button><span class="ig-bar" style="opacity: 0;"><i style="width: 0%;"></i></span></div><div class="ig-acts"><span class="ig-act" style="cursor: default;">Cue Image 1</span><button class="ig-act" aria-label="More"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button></div></div></div></div>
+<script src="demo.js"></script>
+<!-- Added to every live preview by build-live.mjs: the blue pointer from the videos in place of the system cursor
+     (mouse and trackpad only), and a soft tick and ring on each click. The pointer is a real CSS cursor, drawn by the
+     system like any cursor, so it moves with the mouse however busy the page is (a pointer drawn by script runs on
+     the page's main thread, which the library page and its previews share, and trailed behind); a cursor image also
+     keeps its size on screen however much the preview is scaled down. Where the component asks for the hand (its
+     own cursor: pointer for links, buttons, anything clickable; grab for anything to drag) the pointer becomes a
+     blue hand; in text fields the system's text cursor stays. -->
+<style>
+  html.cue-cur[data-cur="arrow"], html.cue-cur[data-cur="arrow"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 29.5 29.5'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.6' stdDeviation='1.4' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M4.6 3.1c-.6-.3-1.3.3-1 1l6 16.4c.3.7 1.3.7 1.5 0l2.2-6.2c.1-.3.4-.6.7-.7l6.2-2.2c.7-.2.7-1.2 0-1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto !important;
+  }
+  html.cue-cur[data-cur="hand"], html.cue-cur[data-cur="hand"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M7.6 4.3a1.6 1.6 0 0 1 3.2 0V9.6a1.4 1.4 0 0 1 2.8 0v.8a1.4 1.4 0 0 1 2.8 0v.8a1.3 1.3 0 0 1 2.6 0V15c0 3.6-2.6 6.5-6.2 6.5h-1.4c-2 0-3.3-.8-4.5-2.1L3.4 15.6a1.4 1.4 0 0 1 2.1-1.9l2.1 1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M10.8 9.8v3M13.6 10.6v2.6M16.4 11.4v2.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 9 3, pointer !important;
+  }
+  .cue-ring { position: fixed; z-index: 2147483646; pointer-events: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #3b6cf6; animation: cuering .5s ease-out forwards; }
+  @keyframes cuering { from { opacity: .8; transform: scale(.3); } to { opacity: 0; transform: scale(1.4); } }
+</style>
+<script>
+(function () {
+  // tell the page around the frame when the component is actually on screen (not just when the frame has loaded,
+  // which comes before a module has fetched its packages and rendered), so a card keeps its video until then
+  if (window.parent !== window) {
+    const t0 = Date.now();
+    const shown = () => {
+      if (window.__cueRunError) return 'cue-live-failed';
+      const r = document.getElementById('root');
+      const el = r && r.firstElementChild;
+      return el && r.getBoundingClientRect().height > 20 && el.getBoundingClientRect().height > 8 ? 'cue-live-ready' : '';
+    };
+    const look = () => {
+      const s = shown();
+      // two frames after it renders, so the first paint is done before the card swaps to it
+      if (s) requestAnimationFrame(() => requestAnimationFrame(() => { try { window.parent.postMessage({ type: s }, location.origin) } catch {} }));
+      else if (Date.now() - t0 < 20000) setTimeout(look, 50);
+    };
+    look();
+  }
+  // In a library card (?card) the wheel belongs to the library page, never to the component: hand every wheel
+  // turn to the page around the frame (its smooth scroll, or a plain scroll) before the component can catch it,
+  // so a card never stops the page from scrolling. Clicks, drags and hovers still reach the component.
+  if (/[?&]card\b/.test(location.search)) {
+    // (and a card shows what fits, never a scrollbar)
+    document.documentElement.style.overflow = 'hidden';
+    addEventListener('wheel', (e) => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      try {
+        const f = window.frameElement, P = window.parent;
+        const fwd = new P.WheelEvent('wheel', { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, bubbles: true, cancelable: true });
+        if (f && f.dispatchEvent(fwd)) P.scrollBy(e.deltaX, e.deltaY);
+      } catch {}
+    }, { capture: true, passive: false });
+  }
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const root = document.documentElement;
+  root.classList.add('cue-cur');
+  root.dataset.cur = 'arrow';
+  // which cursor the component itself asks for here: read with ours lifted for a moment (only when the pointer
+  // crosses into a new element, never on every move); a hand for anything clickable or draggable, the system's own
+  // cursor in text fields and for resize and the like, the blue arrow everywhere else
+  let over = null;
+  addEventListener('pointerover', (e) => {
+    const el = e.target;
+    if (el === over || !(el instanceof Element)) return;
+    over = el;
+    delete root.dataset.cur;
+    const asked = getComputedStyle(el).cursor;
+    const editable = el.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]),textarea,[contenteditable=""],[contenteditable=true]');
+    const next = /^(pointer|grab|grabbing)$/.test(asked) ? 'hand' : editable || !/^(auto|default)$/.test(asked) ? '' : 'arrow';
+    if (next) root.dataset.cur = next;
+  }, { capture: true, passive: true });
+
+  // a short, soft tick: a bright click on top of a low tap, made here so there is no file to load
+  let ctx = null;
+  const tick = () => {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const t = ctx.currentTime, out = ctx.createGain();
+      out.gain.value = 0.16; out.connect(ctx.destination);
+      const hi = ctx.createOscillator(), hg = ctx.createGain();
+      hi.type = 'triangle'; hi.frequency.setValueAtTime(2400, t); hi.frequency.exponentialRampToValueAtTime(1200, t + 0.03);
+      hg.gain.setValueAtTime(0.0001, t); hg.gain.exponentialRampToValueAtTime(0.5, t + 0.002); hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+      hi.connect(hg).connect(out); hi.start(t); hi.stop(t + 0.05);
+      const lo = ctx.createOscillator(), lg = ctx.createGain();
+      lo.type = 'sine'; lo.frequency.setValueAtTime(220, t); lo.frequency.exponentialRampToValueAtTime(110, t + 0.06);
+      lg.gain.setValueAtTime(0.0001, t); lg.gain.exponentialRampToValueAtTime(0.6, t + 0.003); lg.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+      lo.connect(lg).connect(out); lo.start(t); lo.stop(t + 0.08);
+    } catch {}
+  };
+  // the ring on a click, sized by the inverse of the preview's scale so it reads the same on screen (measured only
+  // here, on a click, never while the pointer moves)
+  addEventListener('pointerdown', (e) => {
+    let scale = 1;
+    try { const f = window.frameElement; if (f) scale = Math.max(0.1, f.getBoundingClientRect().width / innerWidth) } catch {}
+    const r = document.createElement('span'), s = 34 / scale;
+    r.className = 'cue-ring'; r.style.width = r.style.height = s + 'px';
+    r.style.left = e.clientX - s / 2 + 'px'; r.style.top = e.clientY - s / 2 + 'px'; r.style.borderWidth = 2 / scale + 'px';
+    document.body.appendChild(r); setTimeout(() => r.remove(), 600);
+    tick();
+  }, true);
+})();
+</script>
+
+
+</body></html>
+
+

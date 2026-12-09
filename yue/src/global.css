@@ -1,0 +1,32 @@
+/*
+ * Web-parity tokens (native reads src/constants/theme.ts). Inter first —
+ * every root HTML design file sets Inter. Colours mirror the indigo
+ * light/dark token sets in theme.ts.
+ */
+:root {
+  --font-display:
+    'TikTok Sans', ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
+    Segoe UI Symbol, Noto Color Emoji;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
+  --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
+  --font-serif: Georgia, 'Times New Roman', serif;
+
+  --color-text: #161616;
+  --color-background: #ffffff;
+  --color-surface: #f7f6f3;
+  --color-accent: #2a3bd8;
+  --color-accent-soft: #dfe3ff;
+  --color-border: rgba(22, 22, 22, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: #f5f4f0;
+    --color-background: #101012;
+    --color-surface: #17171a;
+    --color-accent: #8fa0ff;
+    --color-accent-soft: rgba(143, 160, 255, 0.16);
+    --color-border: rgba(255, 255, 255, 0.09);
+  }
+}

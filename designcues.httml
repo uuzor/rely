@@ -1,0 +1,1043 @@
+<html lang="en" class="cue-cur" data-cur="arrow"><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/extend-native-history-api.js"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/requests.js"></script><head>
+<script src="/live/backend.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue — live preview</title>
+<!-- React for every compiled preview (src/lib/liveCompile.js, REACT): fetched alongside the component's module
+     instead of after it, which was most of the wait before a preview appeared -->
+<link rel="preconnect" href="https://esm.sh" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/jsx-runtime" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/client" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/es2022/react.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/es2022/jsx-runtime.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/es2022/client.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/es2022/react-dom.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/scheduler@0.23.2/es2022/scheduler.mjs" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f3f3f2; }
+  #root { min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+  /* on a phone the component is the screen: it starts at the top and runs nearly edge to edge, as an app does,
+     instead of floating small in the middle of a padded page */
+  @media (max-width: 520px) { #root { place-items: start center; padding: 12px 10px 28px; } }
+  .cue-run-error { font: 500 13px Inter, sans-serif; color: #8a8984; }
+  /* a component that is a whole page (it fills the screen's height with its own background) gets the whole page,
+     as on its video, instead of shrinking to its content in the middle of this one */
+  #root.cue-full { display: block; padding: 0; }
+  #root.cue-full > :first-child { width: 100%; box-sizing: border-box; }
+</style>
+<script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="9c0c0790-ba9e-40b0-801c-5e6e735506cb" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/200.js"></script><link id="lp-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap"></head>
+<body __processed_d216f79f-0954-4585-9bfc-f50d9601b789__="true" bis_status="ok" bis_frame_id="1558">
+<div id="root" class="cue-full"><div class="lp"><style>/* kit-shield: undo Tailwind preflight inside the component (Kit) */
+:where(.lp) { line-height: normal; color: CanvasText; tab-size: 8; font-feature-settings: normal; font-variation-settings: normal; -webkit-text-size-adjust: auto; -webkit-tap-highlight-color: initial; }
+:where(.lp) :where(*), :where(.lp) :where(*)::before, :where(.lp) :where(*)::after { box-sizing: revert; margin: revert; padding: revert; border-width: revert; border-style: revert; border-color: revert; outline-color: revert; }
+:where(.lp) :where(ol, ul, menu) { list-style: revert; }
+:where(.lp) :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; }
+:where(.lp) :where(a) { color: revert; text-decoration: revert; }
+:where(.lp) :where(b, strong) { font-weight: revert; }
+:where(.lp) :where(small, sub, sup) { font-size: revert; }
+:where(.lp) :where(code, kbd, samp, pre) { font-family: revert; font-size: revert; font-feature-settings: revert; font-variation-settings: revert; }
+:where(.lp) :where(img, svg, video, canvas, audio, iframe, embed, object) { display: revert; vertical-align: revert; }
+:where(.lp) :where(img, video) { max-width: revert; height: revert; }
+:where(.lp) :where(button, input, select, optgroup, textarea) { font: revert; letter-spacing: revert; color: revert; border-radius: revert; background-color: revert; opacity: revert; }
+:where(.lp) :where(button, input[type="button"], input[type="reset"], input[type="submit"]) { appearance: revert; }
+:where(.lp) :where(textarea) { resize: revert; }
+:where(.lp) :where(table) { text-indent: revert; border-color: revert; border-collapse: revert; }
+:where(.lp) :where(summary) { display: revert; }
+:where(.lp) ::placeholder { color: revert; opacity: revert; }
+.lp{position: relative; width: 100%; text-align: left; font-family: Inter, system-ui, sans-serif; color: #151515; -webkit-font-smoothing: antialiased; background: #f8f6f3; min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 32px 16px;}
+.lp, .lp *{box-sizing: border-box;}
+.lp button, .lp input{font: inherit; color: inherit;}
+.lp button{background: none; border: 0; padding: 0; cursor: pointer;}
+.lp :focus-visible{outline: 2px solid #f29a2e; outline-offset: 3px;}
+.lp .lamp{--i: .64; --core: #ff9a3c; --mid: #ffc24a; --outer: #ffe2a3; --dot: #f7b733; position: relative; width: min(440px, 100%); height: 496px; border-radius: 28px; overflow: hidden; background: #f3efe9; box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 30px 60px -36px rgba(120, 80, 20, .35); isolation: isolate; user-select: none; -webkit-user-select: none;}
+.lp .lamp.off{--i: 0;}
+.lp .room{position: absolute; inset: 0; background: linear-gradient(180deg, #f3efe9 0 40%, color-mix(in srgb, var(--outer) calc(25% + var(--i) * 75%), #efebe5) 70%, color-mix(in srgb, var(--mid) calc(var(--i) * 80%), #efebe5) 100%); transition: background .4s; cursor: ns-resize; touch-action: none;}
+.lp .halo{position: absolute; left: 50%; top: 93%; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; background: radial-gradient(circle, var(--core) 0, color-mix(in srgb, var(--core) 55%, var(--mid)) 18%, var(--mid) 36%, color-mix(in srgb, var(--mid) 55%, var(--outer)) 50%, color-mix(in srgb, var(--outer) 70%, transparent) 60%, transparent 70%); filter: blur(10px); opacity: calc(.1 + var(--i) * .9); transform: scale(calc(.55 + var(--i) * .6)); transition: opacity .35s, transform .35s, background .5s;}
+.lp .halo::after{content: ""; position: absolute; inset: 15%; border-radius: 50%; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--mid) 80%, transparent) 0 6deg, transparent 6deg 12deg); -webkit-mask: radial-gradient(circle, transparent 58%, #000 64%, #000 68%, transparent 72%); mask: radial-gradient(circle, transparent 58%, #000 64%, #000 68%, transparent 72%); filter: blur(5px); opacity: .7; animation: lp-turn 60s linear infinite;}
+@keyframes lp-turn{to { transform: rotate(360deg); }}
+.lp .grain{position: absolute; inset: 0; opacity: .22; mix-blend-mode: soft-light; pointer-events: none;}
+.lp .lamp.drag .halo{transition: none;}
+.lp .face{position: absolute; left: 44%; top: 81%; transform: translate(calc(-50% + var(--fx, 0px)), calc(-50% + var(--fy, 0px))) rotate(calc(-6deg + var(--fr, 0deg))); cursor: pointer;}
+.lp .eyes{display: flex; gap: 11px; align-items: flex-end;}
+.lp .eye{--ey: calc((1 - var(--i)) * 9px); width: 32px; height: calc(16px + var(--i) * 34px); border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(255, 255, 255, .5); transform: translateY(var(--ey)) scale(var(--sx, 1), var(--sy, 1)); transform-origin: 50% 80%; transition: height .25s, border-radius .25s, transform .2s cubic-bezier(.3, 1.6, .5, 1);}
+.lp .eye + .eye{margin-bottom: -6px;}
+.lp .face.blink .eye{--sy: .08; transition-duration: .08s;}
+.lp .lamp.up .eye{--sx: 1.1; --sy: 1.12;}
+.lp .lamp.down .eye{--sx: 1.06; --sy: .8;}
+.lp .lamp.off .eye{height: 5px; border-radius: 3px; --ey: 14px; opacity: .85;}
+.lp .face.happy .eye{height: 18px; border-radius: 18px 18px 5px 5px; --ey: 6px; --sy: 1;}
+.lp .zz{position: absolute; left: calc(100% + 4px); top: -14px; display: flex; gap: 2px; font-size: 17px; font-weight: 500; color: rgba(110, 72, 24, .6); opacity: 0; pointer-events: none;}
+.lp .zz b{font-weight: 500; animation: lp-zz 2.4s ease-in-out infinite;}
+.lp .zz b:nth-child(2){font-size: 12px; animation-delay: .4s;}
+.lp .zz b:nth-child(3){font-size: 10px; animation-delay: .8s;}
+@keyframes lp-zz{0% { opacity: 0; transform: translate(0, 6px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -14px); }}
+.lp .lamp.sleepy .zz{opacity: 1;}
+.lp .panel{position: absolute; left: 4px; right: 4px; top: 4px; height: 230px; padding: 22px 24px 21px; border-radius: 24px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 10px 26px -18px rgba(0, 0, 0, .2); display: flex; flex-direction: column; z-index: 2;}
+.lp .crumbs{display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 15.5px; color: #a3a3a3; letter-spacing: -.01em;}
+.lp .crumbs i{width: 4px; height: 4px; border-radius: 50%; background: #c4c4c4;}
+.lp .crumbs button{border-radius: 6px; padding: 0 2px; margin: 0 -2px; transition: color .15s;}
+.lp .crumbs button:hover{color: #151515;}
+.lp h1{margin: auto 0 0; font-size: 36px; font-weight: 400; letter-spacing: -.035em; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.lp h1 input{width: 100%; border: 0; outline: 0; padding: 0; background: none; font-size: inherit; letter-spacing: inherit; border-bottom: 2px solid var(--dot);}
+.lp .meta{display: flex; align-items: center; gap: 18px; margin-top: 11px; font-size: 16.5px; letter-spacing: -.01em;}
+.lp .meta .col{display: inline-flex; align-items: center; gap: 7px;}
+.lp .meta .col span{width: 8px; height: 8px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 0 var(--dot); transition: background .3s, box-shadow .2s;}
+.lp .meta .col:hover span{box-shadow: 0 0 0 4px color-mix(in srgb, var(--dot) 25%, transparent);}
+.lp .meta output{font-variant-numeric: tabular-nums;}
+.lp .meta .edit{margin-left: auto; color: #a3a3a3; transition: color .15s;}
+.lp .meta .edit:hover{color: #151515;}
+.lp .menu{position: absolute; z-index: 5; padding: 8px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .05), 0 18px 40px -16px rgba(0, 0, 0, .3); display: none;}
+.lp .menu.open{display: block; animation: lp-pop .16s ease-out;}
+@keyframes lp-pop{from { opacity: 0; transform: translateY(-4px) scale(.98); }}
+.lp .swatches{gap: 8px;}
+.lp .swatches.open{display: flex;}
+.lp .swatches button{width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--b), var(--a)); box-shadow: 0 0 0 2px #fff, 0 0 0 3px transparent; transition: box-shadow .15s, transform .15s;}
+.lp .swatches button:hover{transform: scale(1.08);}
+.lp .swatches button[aria-checked="true"]{box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--a);}
+.lp .scenes{min-width: 210px;}
+.lp .scenes button{display: flex; align-items: center; gap: 10px; width: 100%; height: 38px; padding: 0 10px; border-radius: 11px; font-size: 15px; text-align: left;}
+.lp .scenes button:hover{background: #f6f4f1;}
+.lp .scenes button span{width: 10px; height: 10px; border-radius: 50%; background: var(--a);}
+.lp .scenes button small{margin-left: auto; color: #a3a3a3; font-size: 13px; font-variant-numeric: tabular-nums;}
+.lp .scenes button[aria-checked="true"]{background: #f6f4f1; font-weight: 500;}
+.lp .pct{position: absolute; right: 22px; bottom: 18px; z-index: 3; font-size: 13px; color: color-mix(in srgb, #151515 60%, transparent); opacity: 0; transition: opacity .2s; pointer-events: none;}
+.lp .lamp.drag .pct, .lp .lamp:focus-within .pct{opacity: 1;}
+.lp .hint{position: absolute; left: 0; right: 0; bottom: 18px; z-index: 3; text-align: center; font-size: 12.5px; color: color-mix(in srgb, #151515 45%, transparent); opacity: 0; transition: opacity .3s; pointer-events: none;}
+.lp .lamp:hover .hint{opacity: 1;}
+.lp .lamp.drag .hint{opacity: 0;}
+.lp .toast{position: fixed; left: 50%; bottom: 22px; z-index: 40; padding: 10px 16px; border-radius: 999px; background: #151515; color: #fff; font-size: 13.5px; font-weight: 500; transform: translate(-50%, 14px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;}
+.lp .toast.on{opacity: 1; transform: translate(-50%, 0);}
+@media (max-width: 480px){.lp .lamp{height: 460px; border-radius: 26px;}
+.lp .panel{height: 214px; padding: 20px 20px 19px; border-radius: 22px;}
+.lp .crumbs{font-size: 14.5px;}
+.lp h1{font-size: 31px;}
+.lp .meta{font-size: 15px; gap: 14px;}}
+@media (prefers-reduced-motion: reduce){.lp, .lp *, .lp *::before, .lp *::after{animation: none !important; transition: none !important;}}</style><article class="lamp" id="lamp" aria-label="Desk lamp" style="--core: #ff9a3c; --mid: #ffc24a; --outer: #ffe2a3; --dot: #f7b733; --i: 0.640;"><div class="room" id="room" role="slider" tabindex="0" aria-label="Brightness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-valuetext="64%"><div class="halo" id="halo"></div><svg class="grain" aria-hidden="true" width="100%" height="100%"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#grainF)"></rect></svg><button class="face" id="face" aria-label="Say hi" tabindex="-1" style="--fx: 0.06px; --fy: -0.04px; --fr: 0.02deg;"><span class="eyes"><span class="eye"></span><span class="eye"></span></span><span class="zz" aria-hidden="true"><b>z</b><b>z</b><b>z</b></span></button></div><div class="panel"><nav class="crumbs" aria-label="Lamp"><button id="cType">light</button><i></i><button id="cRoom">desk lamp</button><i></i><button id="cScene" aria-haspopup="menu" aria-expanded="false">cozy</button></nav><h1 id="name">mira’s reading nook</h1><div class="meta"><button class="col" id="colBtn" aria-haspopup="menu" aria-expanded="false">colour <span></span></button><span>intensity: <output id="val">64%</output></span><button class="edit" id="edit">edit</button></div></div><div class="menu swatches" id="colMenu" role="menu" aria-label="Colour" style="left: 20px; top: 204px;"><button role="menuitemradio" data-c="amber" aria-label="amber" title="amber" aria-checked="true" style="--a: #ff9a3c; --b: #ffc24a;"></button><button role="menuitemradio" data-c="coral" aria-label="coral" title="coral" aria-checked="false" style="--a: #ff6a55; --b: #ff9f6e;"></button><button role="menuitemradio" data-c="mint" aria-label="mint" title="mint" aria-checked="false" style="--a: #20c48f; --b: #7fe8bf;"></button><button role="menuitemradio" data-c="lilac" aria-label="lilac" title="lilac" aria-checked="false" style="--a: #8a6cff; --b: #bfa9ff;"></button><button role="menuitemradio" data-c="ice" aria-label="ice" title="ice" aria-checked="false" style="--a: #3f9dff; --b: #9ccfff;"></button></div><div class="menu scenes" id="sceneMenu" role="menu" aria-label="Scene" style="left: 130px; top: 52px;"><button role="menuitemradio" data-s="cozy" aria-checked="true" style="--a: #ff9a3c;"><span></span>cozy<small>64%</small></button><button role="menuitemradio" data-s="focus" aria-checked="false" style="--a: #3f9dff;"><span></span>focus<small>90%</small></button><button role="menuitemradio" data-s="reading" aria-checked="false" style="--a: #ff9a3c;"><span></span>reading<small>78%</small></button><button role="menuitemradio" data-s="calm" aria-checked="false" style="--a: #8a6cff;"><span></span>calm<small>42%</small></button><button role="menuitemradio" data-s="fresh" aria-checked="false" style="--a: #20c48f;"><span></span>fresh<small>72%</small></button><button role="menuitemradio" data-s="night" aria-checked="false" style="--a: #ff6a55;"><span></span>night<small>14%</small></button></div><span class="pct" id="pct">64%</span><span class="hint">drag up or down · double-click to switch off</span></article><div class="toast" id="toast" role="status"></div></div></div>
+<script>
+  /* inspect guard, as on the site (src/lib/inspectGuard.js): no right-click menu, no quick DevTools / view-source keys;
+     text fields keep their menu; off on localhost, for anyone with localStorage 'cue-inspect' = '1', and for Cue+ members
+     (the page around the preview says so) */
+  (function () {
+    function skip() { try { if (window.parent !== window && window.parent.__cueInspectOk) return true; } catch (e) { /* another site's page */ } try { return /^(localhost|127\.0\.0\.1|.*\.local)$/.test(location.hostname) || localStorage.getItem('cue-inspect') === '1'; } catch (e) { return false; } }
+    addEventListener('contextmenu', function (e) { if (skip() || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'))) return; e.preventDefault(); }, true);
+    addEventListener('keydown', function (e) {
+      if (skip()) return;
+      var k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
+      if (k === 'f12' || (mod && e.shiftKey && 'ijc'.indexOf(k) > -1 && k) || (e.metaKey && e.altKey && 'ijcu'.indexOf(k) > -1 && k) || (mod && !e.shiftKey && k === 'u')) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  })();
+</script>
+<!--
+  The live page for components published from Admin (Live preview → Build → Publish). It runs the component's
+  compiled module from the "live" storage bucket: ?id=<library id>&v=<publish version>. Admin's own preview passes
+  ?src=<blob url> to run a build before it is published. React and any other package come from esm.sh.
+-->
+<script type="module">
+  const q = new URLSearchParams(location.search)
+  const id = q.get('id'), v = q.get('v') || '', blob = q.get('src')
+  const src = blob && blob.startsWith('blob:') ? blob
+    : /^[a-z0-9_-]+$/i.test(id || '') ? `${(window.CUE_STORAGE || 'https://rkinvrdjbmoozjzmqshn.supabase.co/storage/v1/object/public')}/live/${id}.js?v=${encodeURIComponent(v)}` : null
+  const fail = (msg) => { const r = document.getElementById('root'); r.innerHTML = ''; const p = document.createElement('p'); p.className = 'cue-run-error'; p.textContent = msg; r.appendChild(p); window.__cueRunError = msg }
+  // whole-page components: once it renders (however long its packages take), one at least as tall as the screen
+  // takes the full width; checked again as it settles and on resize
+  const fit = () => {
+    const r = document.getElementById('root'), el = r.firstElementChild
+    if (!el || r.classList.contains('cue-full')) return
+    const mh = parseFloat(getComputedStyle(el).minHeight) || 0
+    if (mh >= innerHeight - 1 || el.getBoundingClientRect().height >= innerHeight - 1) r.classList.add('cue-full')
+  }
+  const watch = () => {
+    const mo = new MutationObserver(fit)
+    mo.observe(document.getElementById('root'), { childList: true, subtree: true })
+    addEventListener('resize', fit)
+    addEventListener('load', fit)
+  }
+  if (!src) fail('No component to run.')
+  else { watch(); import(src).catch((e) => fail('This preview could not start. ' + (e && e.message ? e.message : ''))) }
+</script>
+<!-- Added to every live preview by build-live.mjs: the blue pointer from the videos in place of the system cursor
+     (mouse and trackpad only), and a soft tick and ring on each click. The pointer is a real CSS cursor, drawn by the
+     system like any cursor, so it moves with the mouse however busy the page is (a pointer drawn by script runs on
+     the page's main thread, which the library page and its previews share, and trailed behind); a cursor image also
+     keeps its size on screen however much the preview is scaled down. Where the component asks for the hand (its
+     own cursor: pointer for links, buttons, anything clickable; grab for anything to drag) the pointer becomes a
+     blue hand; in text fields the system's text cursor stays. -->
+<style>
+  html.cue-cur[data-cur="arrow"], html.cue-cur[data-cur="arrow"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 29.5 29.5'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.6' stdDeviation='1.4' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M4.6 3.1c-.6-.3-1.3.3-1 1l6 16.4c.3.7 1.3.7 1.5 0l2.2-6.2c.1-.3.4-.6.7-.7l6.2-2.2c.7-.2.7-1.2 0-1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto !important;
+  }
+  html.cue-cur[data-cur="hand"], html.cue-cur[data-cur="hand"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M7.6 4.3a1.6 1.6 0 0 1 3.2 0V9.6a1.4 1.4 0 0 1 2.8 0v.8a1.4 1.4 0 0 1 2.8 0v.8a1.3 1.3 0 0 1 2.6 0V15c0 3.6-2.6 6.5-6.2 6.5h-1.4c-2 0-3.3-.8-4.5-2.1L3.4 15.6a1.4 1.4 0 0 1 2.1-1.9l2.1 1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M10.8 9.8v3M13.6 10.6v2.6M16.4 11.4v2.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 9 3, pointer !important;
+  }
+  .cue-ring { position: fixed; z-index: 2147483646; pointer-events: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #3b6cf6; animation: cuering .5s ease-out forwards; }
+  @keyframes cuering { from { opacity: .8; transform: scale(.3); } to { opacity: 0; transform: scale(1.4); } }
+</style>
+<script>
+(function () {
+  // tell the page around the frame when the component is actually on screen (not just when the frame has loaded,
+  // which comes before a module has fetched its packages and rendered), so a card keeps its video until then
+  if (window.parent !== window) {
+    const t0 = Date.now();
+    const shown = () => {
+      if (window.__cueRunError) return 'cue-live-failed';
+      const r = document.getElementById('root');
+      const el = r && r.firstElementChild;
+      return el && r.getBoundingClientRect().height > 20 && el.getBoundingClientRect().height > 8 ? 'cue-live-ready' : '';
+    };
+    const look = () => {
+      const s = shown();
+      // two frames after it renders, so the first paint is done before the card swaps to it
+      if (s) requestAnimationFrame(() => requestAnimationFrame(() => { try { window.parent.postMessage({ type: s }, location.origin) } catch {} }));
+      else if (Date.now() - t0 < 20000) setTimeout(look, 50);
+    };
+    look();
+  }
+  // In a library card (?card) the wheel belongs to the library page, never to the component: hand every wheel
+  // turn to the page around the frame (its smooth scroll, or a plain scroll) before the component can catch it,
+  // so a card never stops the page from scrolling. Clicks, drags and hovers still reach the component.
+  if (/[?&]card\b/.test(location.search)) {
+    // (and a card shows what fits, never a scrollbar)
+    document.documentElement.style.overflow = 'hidden';
+    addEventListener('wheel', (e) => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      try {
+        const f = window.frameElement, P = window.parent;
+        const fwd = new P.WheelEvent('wheel', { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, bubbles: true, cancelable: true });
+        if (f && f.dispatchEvent(fwd)) P.scrollBy(e.deltaX, e.deltaY);
+      } catch {}
+    }, { capture: true, passive: false });
+  }
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const root = document.documentElement;
+  root.classList.add('cue-cur');
+  root.dataset.cur = 'arrow';
+  // which cursor the component itself asks for here: read with ours lifted for a moment (only when the pointer
+  // crosses into a new element, never on every move); a hand for anything clickable or draggable, the system's own
+  // cursor in text fields and for resize and the like, the blue arrow everywhere else
+  let over = null;
+  addEventListener('pointerover', (e) => {
+    const el = e.target;
+    if (el === over || !(el instanceof Element)) return;
+    over = el;
+    delete root.dataset.cur;
+    const asked = getComputedStyle(el).cursor;
+    const editable = el.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]),textarea,[contenteditable=""],[contenteditable=true]');
+    const next = /^(pointer|grab|grabbing)$/.test(asked) ? 'hand' : editable || !/^(auto|default)$/.test(asked) ? '' : 'arrow';
+    if (next) root.dataset.cur = next;
+  }, { capture: true, passive: true });
+
+  // a short, soft tick: a bright click on top of a low tap, made here so there is no file to load
+  let ctx = null;
+  const tick = () => {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const t = ctx.currentTime, out = ctx.createGain();
+      out.gain.value = 0.16; out.connect(ctx.destination);
+      const hi = ctx.createOscillator(), hg = ctx.createGain();
+      hi.type = 'triangle'; hi.frequency.setValueAtTime(2400, t); hi.frequency.exponentialRampToValueAtTime(1200, t + 0.03);
+      hg.gain.setValueAtTime(0.0001, t); hg.gain.exponentialRampToValueAtTime(0.5, t + 0.002); hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+      hi.connect(hg).connect(out); hi.start(t); hi.stop(t + 0.05);
+      const lo = ctx.createOscillator(), lg = ctx.createGain();
+      lo.type = 'sine'; lo.frequency.setValueAtTime(220, t); lo.frequency.exponentialRampToValueAtTime(110, t + 0.06);
+      lg.gain.setValueAtTime(0.0001, t); lg.gain.exponentialRampToValueAtTime(0.6, t + 0.003); lg.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+      lo.connect(lg).connect(out); lo.start(t); lo.stop(t + 0.08);
+    } catch {}
+  };
+  // the ring on a click, sized by the inverse of the preview's scale so it reads the same on screen (measured only
+  // here, on a click, never while the pointer moves)
+  addEventListener('pointerdown', (e) => {
+    let scale = 1;
+    try { const f = window.frameElement; if (f) scale = Math.max(0.1, f.getBoundingClientRect().width / innerWidth) } catch {}
+    const r = document.createElement('span'), s = 34 / scale;
+    r.className = 'cue-ring'; r.style.width = r.style.height = s + 'px';
+    r.style.left = e.clientX - s / 2 + 'px'; r.style.top = e.clientY - s / 2 + 'px'; r.style.borderWidth = 2 / scale + 'px';
+    document.body.appendChild(r); setTimeout(() => r.remove(), 600);
+    tick();
+  }, true);
+})();
+</script>
+
+
+</body></html>
+
+
+
+<html lang="en" class="cue-cur" data-cur="arrow"><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/extend-native-history-api.js"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/requests.js"></script><head>
+<script src="/live/backend.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue — live preview</title>
+<!-- React for every compiled preview (src/lib/liveCompile.js, REACT): fetched alongside the component's module
+     instead of after it, which was most of the wait before a preview appeared -->
+<link rel="preconnect" href="https://esm.sh" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/jsx-runtime" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/client" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/es2022/react.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/es2022/jsx-runtime.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/es2022/client.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/es2022/react-dom.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/scheduler@0.23.2/es2022/scheduler.mjs" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f3f3f2; }
+  #root { min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+  /* on a phone the component is the screen: it starts at the top and runs nearly edge to edge, as an app does,
+     instead of floating small in the middle of a padded page */
+  @media (max-width: 520px) { #root { place-items: start center; padding: 12px 10px 28px; } }
+  .cue-run-error { font: 500 13px Inter, sans-serif; color: #8a8984; }
+  /* a component that is a whole page (it fills the screen's height with its own background) gets the whole page,
+     as on its video, instead of shrinking to its content in the middle of this one */
+  #root.cue-full { display: block; padding: 0; }
+  #root.cue-full > :first-child { width: 100%; box-sizing: border-box; }
+</style>
+<script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="9c0c0790-ba9e-40b0-801c-5e6e735506cb" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/200.js"></script></head>
+<body __processed_760faf41-358e-4e00-a276-eb38a42f3674__="true" bis_status="ok" bis_frame_id="1572">
+<div id="root"><style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+body {
+  height: 100vh;
+  background: #0A0A0B;
+  color: #FFFFFF;
+  font-family: 'Inter', -apple-system, sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Card row — fills viewport */
+.cc-cards {
+  display: flex; gap: 10px;
+  width: 100%; max-width: 1280px;
+  height: 100%;
+}
+
+.cc-card {
+  position: relative;
+  flex: 0.7;
+  min-width: 92px;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: flex 0.75s cubic-bezier(0.2, 1, 0.3, 1);
+  will-change: flex;
+  background: #1a1a1c;
+}
+.cc-card.active { flex: 2.6; }
+
+.cc-img {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.04);
+  transition: transform 0.9s cubic-bezier(0.2, 1, 0.3, 1),
+              filter    0.75s cubic-bezier(0.2, 1, 0.3, 1);
+  filter: grayscale(30%) brightness(0.75);
+}
+.cc-card.active .cc-img { transform: scale(1); filter: grayscale(0%) brightness(0.92); }
+
+.cc-card::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top,
+    rgba(0,0,0,0.65) 0%,
+    rgba(0,0,0,0.28) 35%,
+    rgba(0,0,0,0.10) 60%,
+    rgba(0,0,0,0.40) 100%);
+  pointer-events: none;
+}
+
+.cc-content {
+  position: relative; z-index: 2;
+  height: 100%;
+  padding: 22px;
+  display: flex; flex-direction: column;
+  color: #fff;
+}
+.cc-idx {
+  font-size: 11px; letter-spacing: 0.14em;
+  color: rgba(255,255,255,0.72); font-weight: 500;
+}
+.cc-meta {
+  margin-top: auto;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 12px;
+}
+.cc-title {
+  font-size: 22px; font-weight: 500;
+  letter-spacing: -0.015em;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease 0.15s,
+              transform 0.5s cubic-bezier(0.2, 1, 0.3, 1) 0.15s;
+}
+.cc-card.active .cc-title { opacity: 1; transform: translateY(0); }
+
+.cc-v-title {
+  position: absolute;
+  left: 22px; bottom: 22px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+.cc-card.active .cc-v-title { opacity: 0; }
+
+.cc-cta {
+  font-size: 11px; letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85); font-weight: 500;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease 0.2s,
+              transform 0.5s cubic-bezier(0.2, 1, 0.3, 1) 0.2s;
+}
+.cc-card.active .cc-cta { opacity: 1; transform: translateY(0); }
+.cc-cta svg { width: 12px; height: 12px; }
+
+@media (max-width: 900px) {
+  .cc-title { font-size: 18px; }
+}
+@media (max-width: 640px) {
+  body { padding: 16px; }
+  .cc-cards { flex-direction: column; gap: 6px; }
+  .cc-card { flex: 0.8; min-height: 0; }
+  .cc-card.active { flex: 3; }
+  .cc-v-title { writing-mode: horizontal-tb; transform: none; left: 16px; bottom: 14px; }
+  .cc-content { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-card, .cc-img, .cc-title, .cc-cta, .cc-v-title { transition-duration: 0.15s !important; }
+}
+</style><div class="cc-cards"><div class="cc-card "><div class="cc-img" style="background-image: url(&quot;https://i.pinimg.com/1200x/97/86/c7/9786c75cf0594852c0097f263268f1b9.jpg&quot;);"></div><div class="cc-v-title">Aether</div><div class="cc-content"><div class="cc-idx">01 / 05</div><div class="cc-meta"><div class="cc-title">Aether — a study in warmth</div><a href="#" class="cc-cta">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div></div></div><div class="cc-card "><div class="cc-img" style="background-image: url(&quot;https://i.pinimg.com/1200x/3d/2e/90/3d2e90b8d9f0f2212c4bb0d4cb00d1ab.jpg&quot;);"></div><div class="cc-v-title">Marrow</div><div class="cc-content"><div class="cc-idx">02 / 05</div><div class="cc-meta"><div class="cc-title">Marrow — texture and shadow</div><a href="#" class="cc-cta">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div></div></div><div class="cc-card "><div class="cc-img" style="background-image: url(&quot;https://i.pinimg.com/1200x/a7/2c/6b/a72c6b401485df6e19218348f3fb2130.jpg&quot;);"></div><div class="cc-v-title">Kite</div><div class="cc-content"><div class="cc-idx">03 / 05</div><div class="cc-meta"><div class="cc-title">Kite — light as a whisper</div><a href="#" class="cc-cta">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div></div></div><div class="cc-card "><div class="cc-img" style="background-image: url(&quot;https://i.pinimg.com/1200x/86/d7/70/86d77085718d949e7052ecc12a0d6114.jpg&quot;);"></div><div class="cc-v-title">Lume</div><div class="cc-content"><div class="cc-idx">04 / 05</div><div class="cc-meta"><div class="cc-title">Lume — a slow evening</div><a href="#" class="cc-cta">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div></div></div><div class="cc-card active"><div class="cc-img" style="background-image: url(&quot;https://i.pinimg.com/736x/e8/89/cc/e889ccd45a9edd0642d42b53b6d597d0.jpg&quot;);"></div><div class="cc-v-title">Halo</div><div class="cc-content"><div class="cc-idx">05 / 05</div><div class="cc-meta"><div class="cc-title">Halo — reaching for calm</div><a href="#" class="cc-cta">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></a></div></div></div></div></div>
+<script>
+  /* inspect guard, as on the site (src/lib/inspectGuard.js): no right-click menu, no quick DevTools / view-source keys;
+     text fields keep their menu; off on localhost, for anyone with localStorage 'cue-inspect' = '1', and for Cue+ members
+     (the page around the preview says so) */
+  (function () {
+    function skip() { try { if (window.parent !== window && window.parent.__cueInspectOk) return true; } catch (e) { /* another site's page */ } try { return /^(localhost|127\.0\.0\.1|.*\.local)$/.test(location.hostname) || localStorage.getItem('cue-inspect') === '1'; } catch (e) { return false; } }
+    addEventListener('contextmenu', function (e) { if (skip() || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'))) return; e.preventDefault(); }, true);
+    addEventListener('keydown', function (e) {
+      if (skip()) return;
+      var k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
+      if (k === 'f12' || (mod && e.shiftKey && 'ijc'.indexOf(k) > -1 && k) || (e.metaKey && e.altKey && 'ijcu'.indexOf(k) > -1 && k) || (mod && !e.shiftKey && k === 'u')) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  })();
+</script>
+<!--
+  The live page for components published from Admin (Live preview → Build → Publish). It runs the component's
+  compiled module from the "live" storage bucket: ?id=<library id>&v=<publish version>. Admin's own preview passes
+  ?src=<blob url> to run a build before it is published. React and any other package come from esm.sh.
+-->
+<script type="module">
+  const q = new URLSearchParams(location.search)
+  const id = q.get('id'), v = q.get('v') || '', blob = q.get('src')
+  const src = blob && blob.startsWith('blob:') ? blob
+    : /^[a-z0-9_-]+$/i.test(id || '') ? `${(window.CUE_STORAGE || 'https://rkinvrdjbmoozjzmqshn.supabase.co/storage/v1/object/public')}/live/${id}.js?v=${encodeURIComponent(v)}` : null
+  const fail = (msg) => { const r = document.getElementById('root'); r.innerHTML = ''; const p = document.createElement('p'); p.className = 'cue-run-error'; p.textContent = msg; r.appendChild(p); window.__cueRunError = msg }
+  // whole-page components: once it renders (however long its packages take), one at least as tall as the screen
+  // takes the full width; checked again as it settles and on resize
+  const fit = () => {
+    const r = document.getElementById('root'), el = r.firstElementChild
+    if (!el || r.classList.contains('cue-full')) return
+    const mh = parseFloat(getComputedStyle(el).minHeight) || 0
+    if (mh >= innerHeight - 1 || el.getBoundingClientRect().height >= innerHeight - 1) r.classList.add('cue-full')
+  }
+  const watch = () => {
+    const mo = new MutationObserver(fit)
+    mo.observe(document.getElementById('root'), { childList: true, subtree: true })
+    addEventListener('resize', fit)
+    addEventListener('load', fit)
+  }
+  if (!src) fail('No component to run.')
+  else { watch(); import(src).catch((e) => fail('This preview could not start. ' + (e && e.message ? e.message : ''))) }
+</script>
+<!-- Added to every live preview by build-live.mjs: the blue pointer from the videos in place of the system cursor
+     (mouse and trackpad only), and a soft tick and ring on each click. The pointer is a real CSS cursor, drawn by the
+     system like any cursor, so it moves with the mouse however busy the page is (a pointer drawn by script runs on
+     the page's main thread, which the library page and its previews share, and trailed behind); a cursor image also
+     keeps its size on screen however much the preview is scaled down. Where the component asks for the hand (its
+     own cursor: pointer for links, buttons, anything clickable; grab for anything to drag) the pointer becomes a
+     blue hand; in text fields the system's text cursor stays. -->
+<style>
+  html.cue-cur[data-cur="arrow"], html.cue-cur[data-cur="arrow"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 29.5 29.5'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.6' stdDeviation='1.4' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M4.6 3.1c-.6-.3-1.3.3-1 1l6 16.4c.3.7 1.3.7 1.5 0l2.2-6.2c.1-.3.4-.6.7-.7l6.2-2.2c.7-.2.7-1.2 0-1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto !important;
+  }
+  html.cue-cur[data-cur="hand"], html.cue-cur[data-cur="hand"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M7.6 4.3a1.6 1.6 0 0 1 3.2 0V9.6a1.4 1.4 0 0 1 2.8 0v.8a1.4 1.4 0 0 1 2.8 0v.8a1.3 1.3 0 0 1 2.6 0V15c0 3.6-2.6 6.5-6.2 6.5h-1.4c-2 0-3.3-.8-4.5-2.1L3.4 15.6a1.4 1.4 0 0 1 2.1-1.9l2.1 1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M10.8 9.8v3M13.6 10.6v2.6M16.4 11.4v2.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 9 3, pointer !important;
+  }
+  .cue-ring { position: fixed; z-index: 2147483646; pointer-events: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #3b6cf6; animation: cuering .5s ease-out forwards; }
+  @keyframes cuering { from { opacity: .8; transform: scale(.3); } to { opacity: 0; transform: scale(1.4); } }
+</style>
+<script>
+(function () {
+  // tell the page around the frame when the component is actually on screen (not just when the frame has loaded,
+  // which comes before a module has fetched its packages and rendered), so a card keeps its video until then
+  if (window.parent !== window) {
+    const t0 = Date.now();
+    const shown = () => {
+      if (window.__cueRunError) return 'cue-live-failed';
+      const r = document.getElementById('root');
+      const el = r && r.firstElementChild;
+      return el && r.getBoundingClientRect().height > 20 && el.getBoundingClientRect().height > 8 ? 'cue-live-ready' : '';
+    };
+    const look = () => {
+      const s = shown();
+      // two frames after it renders, so the first paint is done before the card swaps to it
+      if (s) requestAnimationFrame(() => requestAnimationFrame(() => { try { window.parent.postMessage({ type: s }, location.origin) } catch {} }));
+      else if (Date.now() - t0 < 20000) setTimeout(look, 50);
+    };
+    look();
+  }
+  // In a library card (?card) the wheel belongs to the library page, never to the component: hand every wheel
+  // turn to the page around the frame (its smooth scroll, or a plain scroll) before the component can catch it,
+  // so a card never stops the page from scrolling. Clicks, drags and hovers still reach the component.
+  if (/[?&]card\b/.test(location.search)) {
+    // (and a card shows what fits, never a scrollbar)
+    document.documentElement.style.overflow = 'hidden';
+    addEventListener('wheel', (e) => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      try {
+        const f = window.frameElement, P = window.parent;
+        const fwd = new P.WheelEvent('wheel', { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, bubbles: true, cancelable: true });
+        if (f && f.dispatchEvent(fwd)) P.scrollBy(e.deltaX, e.deltaY);
+      } catch {}
+    }, { capture: true, passive: false });
+  }
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const root = document.documentElement;
+  root.classList.add('cue-cur');
+  root.dataset.cur = 'arrow';
+  // which cursor the component itself asks for here: read with ours lifted for a moment (only when the pointer
+  // crosses into a new element, never on every move); a hand for anything clickable or draggable, the system's own
+  // cursor in text fields and for resize and the like, the blue arrow everywhere else
+  let over = null;
+  addEventListener('pointerover', (e) => {
+    const el = e.target;
+    if (el === over || !(el instanceof Element)) return;
+    over = el;
+    delete root.dataset.cur;
+    const asked = getComputedStyle(el).cursor;
+    const editable = el.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]),textarea,[contenteditable=""],[contenteditable=true]');
+    const next = /^(pointer|grab|grabbing)$/.test(asked) ? 'hand' : editable || !/^(auto|default)$/.test(asked) ? '' : 'arrow';
+    if (next) root.dataset.cur = next;
+  }, { capture: true, passive: true });
+
+  // a short, soft tick: a bright click on top of a low tap, made here so there is no file to load
+  let ctx = null;
+  const tick = () => {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const t = ctx.currentTime, out = ctx.createGain();
+      out.gain.value = 0.16; out.connect(ctx.destination);
+      const hi = ctx.createOscillator(), hg = ctx.createGain();
+      hi.type = 'triangle'; hi.frequency.setValueAtTime(2400, t); hi.frequency.exponentialRampToValueAtTime(1200, t + 0.03);
+      hg.gain.setValueAtTime(0.0001, t); hg.gain.exponentialRampToValueAtTime(0.5, t + 0.002); hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+      hi.connect(hg).connect(out); hi.start(t); hi.stop(t + 0.05);
+      const lo = ctx.createOscillator(), lg = ctx.createGain();
+      lo.type = 'sine'; lo.frequency.setValueAtTime(220, t); lo.frequency.exponentialRampToValueAtTime(110, t + 0.06);
+      lg.gain.setValueAtTime(0.0001, t); lg.gain.exponentialRampToValueAtTime(0.6, t + 0.003); lg.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+      lo.connect(lg).connect(out); lo.start(t); lo.stop(t + 0.08);
+    } catch {}
+  };
+  // the ring on a click, sized by the inverse of the preview's scale so it reads the same on screen (measured only
+  // here, on a click, never while the pointer moves)
+  addEventListener('pointerdown', (e) => {
+    let scale = 1;
+    try { const f = window.frameElement; if (f) scale = Math.max(0.1, f.getBoundingClientRect().width / innerWidth) } catch {}
+    const r = document.createElement('span'), s = 34 / scale;
+    r.className = 'cue-ring'; r.style.width = r.style.height = s + 'px';
+    r.style.left = e.clientX - s / 2 + 'px'; r.style.top = e.clientY - s / 2 + 'px'; r.style.borderWidth = 2 / scale + 'px';
+    document.body.appendChild(r); setTimeout(() => r.remove(), 600);
+    tick();
+  }, true);
+})();
+</script>
+
+
+</body></html>
+
+
+<html lang="en" class="cue-cur" data-cur="arrow"><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/extend-native-history-api.js"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/requests.js"></script><head>
+<script src="/live/backend.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue — live preview</title>
+<!-- React for every compiled preview (src/lib/liveCompile.js, REACT): fetched alongside the component's module
+     instead of after it, which was most of the wait before a preview appeared -->
+<link rel="preconnect" href="https://esm.sh" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/jsx-runtime" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/client" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/es2022/react.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/es2022/jsx-runtime.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/es2022/client.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/es2022/react-dom.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/scheduler@0.23.2/es2022/scheduler.mjs" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f3f3f2; }
+  #root { min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+  /* on a phone the component is the screen: it starts at the top and runs nearly edge to edge, as an app does,
+     instead of floating small in the middle of a padded page */
+  @media (max-width: 520px) { #root { place-items: start center; padding: 12px 10px 28px; } }
+  .cue-run-error { font: 500 13px Inter, sans-serif; color: #8a8984; }
+  /* a component that is a whole page (it fills the screen's height with its own background) gets the whole page,
+     as on its video, instead of shrinking to its content in the middle of this one */
+  #root.cue-full { display: block; padding: 0; }
+  #root.cue-full > :first-child { width: 100%; box-sizing: border-box; }
+</style>
+<script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="9c0c0790-ba9e-40b0-801c-5e6e735506cb" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/200.js"></script><link id="si-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"></head>
+<body __processed_3ca990b4-5781-459a-bdc0-b1bc14f3078d__="true" bis_status="ok" bis_frame_id="1578">
+<div id="root" class="cue-full"><div class="si-page "><div class="si-col"><div class="si-tog" data-on="blue" role="radiogroup" aria-label="Colour"><span class="si-tog-thumb" aria-hidden="true"></span><button type="button" role="radio" aria-checked="true" class="on"><i class="si-orb blue" aria-hidden="true"></i>Blue</button><button type="button" role="radio" aria-checked="false" class=""><i class="si-orb orange" aria-hidden="true"></i>Orange</button></div><div class="si is-success is-armed" style="--si-w: 380px; --si-bg: #05061a; --si-conic: conic-gradient(from var(--si-a), #dfe4ff, #b4bcff, #c4b8ff, #eeeaff, #ffffff, #ebe6ff, #8fa6ff, #3d8bff, #7f95ff, #dfe4ff); --si-halo: conic-gradient(from var(--si-a), #7d93ff, #6a5cff, #8a6cff, #a99bff, #d6d0ff, #9b84ff, #3b6bff, #1f6dff, #3a5cff, #7d93ff); --si-glow: 150,170,255; --si-p1: 150,170,255; --si-p2: 70,95,255; --si-p3: 40,60,230; --si-tray: 205,200,255; --si-ink: #4b5cff; --si-sh1: #7e93ff; --si-sh2: #b9c4ff; --si-fa: 255,80,120; --si-fb: 70,215,255; --si-gap: 88px; --si-y: -326; --si-x: 326; --si-p: 1.000;"><span class="si-foot" aria-hidden="true"><span class="si-b2"><i></i></span><span class="si-b3"><i></i></span><span class="si-b1"><i></i></span><i class="si-line"></i></span><span class="si-pool" aria-hidden="true"></span><span class="si-tray" aria-hidden="true"></span><canvas class="si-gl" aria-hidden="true" width="236" height="491"></canvas><div class="si-head" aria-hidden="true">Invitation</div><div class="si-who"><span class="si-face" aria-hidden="true"><span class="si-halo"></span><i style="background-image: url(&quot;https://i.pinimg.com/1200x/97/74/a2/9774a25474053d6bd67379e12230762c.jpg&quot;);"></i></span><span class="si-names">Maya invited you</span><span class="si-sub">to join <b>Northline Studio</b> as <b>Designer</b></span><span class="si-team"><span class="si-stack xs"><span class="si-av" style="z-index: 3; background-image: url(&quot;https://i.pinimg.com/1200x/97/74/a2/9774a25474053d6bd67379e12230762c.jpg&quot;);"></span><span class="si-av" style="z-index: 2; background-image: url(&quot;https://i.pinimg.com/1200x/23/25/e5/2325e553ce868f505b75a74dc07dc8fe.jpg&quot;);"></span><span class="si-av" style="z-index: 1; background-image: url(&quot;https://i.pinimg.com/1200x/11/d2/71/11d271057d7aa92e44bcd133754ead0a.jpg&quot;);"></span></span>12 members</span><div class="si-card"><span class="si-card-hd"><span>Invite code</span><button type="button" class="si-paste" disabled="">Paste</button></span><label class="si-code ok"><input maxlength="10" autocomplete="one-time-code" spellcheck="false" autocapitalize="characters" aria-label="Enter your invite code" value="7Q4KX2" disabled=""><span class="si-box on">7</span><span class="si-box on">Q</span><span class="si-box on">4</span><span class="si-box on gap">K</span><span class="si-box on">X</span><span class="si-box on">2</span></label><span class="si-codemsg ok" aria-live="polite">Code works · Northline Studio</span></div></div><div class="si-sendtitle" aria-live="polite"></div><span class="si-hint ok" aria-hidden="true">Code checks out — slide to take your seat</span><div class="si-slide ready"><span class="si-slide-fill" aria-hidden="true"></span><span class="si-slide-t" aria-hidden="true">Let go to join</span><button type="button" class="si-knob" aria-label="Slide to accept: Northline Studio" disabled=""><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.6 3.8 12.8 8l-4.2 4.2"></path></svg></button></div><span class="si-ring" aria-hidden="true" style="background: radial-gradient(circle closest-side, transparent 0%, transparent 50%, rgb(31, 59, 255) 56%, rgb(77, 107, 255) 63%, rgb(143, 176, 255) 70%, rgb(217, 228, 255) 77%, rgb(90, 125, 255) 84%, transparent 100%);"></span><span class="si-edge" aria-hidden="true"><span class="si-b2"><i></i></span><span class="si-b3"><i></i></span><span class="si-b1"><i></i></span><i class="si-line"></i></span><div class="si-done" role="status"><svg class="si-check" viewBox="0 0 48 40" aria-hidden="true"><defs><linearGradient id="si-ck" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5d78ff"></stop><stop offset=".55" stop-color="#a9a2ff"></stop><stop offset="1" stop-color="#e8e6ff"></stop></linearGradient></defs><path d="M6 21 L18 32 L42 6"></path></svg><span class="si-sent">Welcome to<br>Northline Studio</span><span class="si-stack sm"><span class="si-av" style="z-index: 3; background-image: url(&quot;https://i.pinimg.com/1200x/97/74/a2/9774a25474053d6bd67379e12230762c.jpg&quot;);"></span><span class="si-av" style="z-index: 2; background-image: url(&quot;https://i.pinimg.com/1200x/23/25/e5/2325e553ce868f505b75a74dc07dc8fe.jpg&quot;);"></span><span class="si-av" style="z-index: 1; background-image: url(&quot;https://i.pinimg.com/1200x/11/d2/71/11d271057d7aa92e44bcd133754ead0a.jpg&quot;);"></span></span><span class="si-date">You joined as <b>Designer</b></span><span class="si-btns"><button type="button" class="si-got">Open workspace</button></span></div><style>/* kit-shield: undo Tailwind preflight inside the component (Kit) */
+:where(.si-col) { line-height: normal; color: CanvasText; tab-size: 8; font-feature-settings: normal; font-variation-settings: normal; -webkit-text-size-adjust: auto; -webkit-tap-highlight-color: initial; }
+:where(.si-col) :where(*), :where(.si-col) :where(*)::before, :where(.si-col) :where(*)::after { box-sizing: revert; margin: revert; padding: revert; border-width: revert; border-style: revert; border-color: revert; outline-color: revert; }
+:where(.si-col) :where(ol, ul, menu) { list-style: revert; }
+:where(.si-col) :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; }
+:where(.si-col) :where(a) { color: revert; text-decoration: revert; }
+:where(.si-col) :where(b, strong) { font-weight: revert; }
+:where(.si-col) :where(small, sub, sup) { font-size: revert; }
+:where(.si-col) :where(code, kbd, samp, pre) { font-family: revert; font-size: revert; font-feature-settings: revert; font-variation-settings: revert; }
+:where(.si-col) :where(img, svg, video, canvas, audio, iframe, embed, object) { display: revert; vertical-align: revert; }
+:where(.si-col) :where(img, video) { max-width: revert; height: revert; }
+:where(.si-col) :where(button, input, select, optgroup, textarea) { font: revert; letter-spacing: revert; color: revert; border-radius: revert; background-color: revert; opacity: revert; }
+:where(.si-col) :where(button, input[type="button"], input[type="reset"], input[type="submit"]) { appearance: revert; }
+:where(.si-col) :where(textarea) { resize: revert; }
+:where(.si-col) :where(table) { text-indent: revert; border-color: revert; border-collapse: revert; }
+:where(.si-col) :where(summary) { display: revert; }
+:where(.si-col) ::placeholder { color: revert; opacity: revert; }
+
+.si-col { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+.si-tog { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid #e2e2e7; isolation: isolate; }
+.si-tog-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; z-index: 0;
+  background: linear-gradient(135deg, #6a86ff 0%, #3141ff 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform .5s cubic-bezier(.3, 1.15, .45, 1), background .45s ease; }
+.si-tog[data-on="orange"] .si-tog-thumb { transform: translateX(100%); background: linear-gradient(135deg, #ffb066 0%, #ff5a14 100%); }
+.si-tog button { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 34px; min-width: 104px; padding: 0 16px; border: 0; margin: 0; border-radius: 999px; background: transparent; color: #6b6f7b;
+  font: 500 13.5px/1 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; cursor: pointer; transition: color .3s ease; }
+.si-tog button:hover:not(.on) { color: #17181a; }
+.si-tog button.on { color: #fff; cursor: default; }
+.si-orb { width: 10px; height: 10px; border-radius: 50%; transition: box-shadow .3s ease, transform .3s ease; }
+.si-orb.blue { background: linear-gradient(135deg, #8aa0ff, #3141ff); }
+.si-orb.orange { background: linear-gradient(135deg, #ffc08a, #ff5a14); }
+.si-tog button.on .si-orb { background: #fff; transform: scale(.8); }
+.si-tog button:focus-visible { outline: 2px solid #8fa0ff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .si-tog-thumb, .si-tog button, .si-orb { transition: none; } }
+@property --si-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.si-page { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; background: #ececef; }
+.si { --si-y: 0; --si-p: 0; position: relative; box-sizing: border-box; width: min(var(--si-w), 100%, calc((100svh - var(--si-gap)) * .4634)); aspect-ratio: 380 / 820;
+  border-radius: 12.1% / 5.61%; overflow: hidden; overflow: clip; background: var(--si-bg); color: #fff; isolation: isolate; user-select: none; -webkit-user-select: none;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 400; -webkit-font-smoothing: antialiased; container-type: inline-size; }
+.si * { box-sizing: border-box; --u: calc(100cqw / 380); }
+
+/* idle bottom light + the pool under the pill */
+.si-foot, .si-edge { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1; }
+.si-foot i, .si-edge i { position: absolute; inset: 0; border-radius: inherit; background: var(--si-conic); animation: si-sway 7s ease-in-out infinite alternate; padding: calc(3.5 * var(--u));
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.si-b1, .si-b2, .si-b3 { position: absolute; inset: 0; border-radius: inherit; mix-blend-mode: plus-lighter; }
+.si-line { mix-blend-mode: plus-lighter; }
+.si-b1 { filter: blur(calc(4 * var(--u))); }
+.si-b1 i { padding: calc(7 * var(--u)); background: var(--si-conic); }
+.si-b3 { filter: blur(calc(10 * var(--u))); }
+.si-b3 i { padding: calc(10 * var(--u)); background: var(--si-halo); }
+.si-b2 { filter: blur(calc(20 * var(--u))); }
+.si-b2 i { padding: calc(22 * var(--u)); opacity: .85; background: var(--si-halo); }
+.si-line { opacity: 1; }
+.si-foot { -webkit-mask: linear-gradient(to top, #000 0%, #000 7%, transparent 22%); mask: linear-gradient(to top, #000 0%, #000 7%, transparent 22%);
+  opacity: calc(.8 + var(--si-p) * .2); transition: opacity .5s; }
+.si.is-sending .si-foot, .si.is-leaving .si-foot, .si.is-success .si-foot { opacity: 0; }
+.si-pool { position: absolute; left: -10%; right: -10%; bottom: -14%; height: 44%; z-index: 1; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--si-p1),.95), rgba(var(--si-p2),.75) 38%, rgba(var(--si-p3),.35) 66%, transparent);
+  filter: blur(calc(10 * var(--u))); opacity: calc(var(--si-p) * .95); transform: translateY(calc(30% - var(--si-p) * 30%)); transition: opacity .35s; }
+.si.is-drag .si-pool { transition: none; }
+.si-tray { position: absolute; left: calc(8 * var(--u)); right: calc(8 * var(--u)); bottom: calc(8 * var(--u)); height: calc(112 * var(--u)); z-index: 2; pointer-events: none;
+  border-radius: calc(26 * var(--u)) calc(26 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u)); border: calc(1.5 * var(--u)) solid rgba(var(--si-tray),.85);
+  background: linear-gradient(to bottom, rgba(var(--si-p2),0), rgba(var(--si-p2),.35) 45%, rgba(var(--si-p1),.5));
+  box-shadow: inset 0 calc(-10 * var(--u)) calc(30 * var(--u)) rgba(var(--si-glow),.45); opacity: calc(var(--si-p) * 1); transition: opacity .35s; }
+.si.is-drag .si-tray { transition: none; }
+.si.is-sending .si-tray, .si.is-leaving .si-tray, .si.is-success .si-tray { opacity: 0; transition: opacity .4s; }
+.si.is-sending .si-pool, .si.is-leaving .si-pool, .si.is-success .si-pool { opacity: 0; transition: opacity .6s; }
+@keyframes si-sway { from { --si-a: -24deg; } to { --si-a: 24deg; } }
+
+.si-gl, .si-cloud-css { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.si-gl { filter: blur(calc(3.5 * var(--u))); inset: calc(-14 * var(--u)); width: calc(100% + 28 * var(--u)); height: calc(100% + 28 * var(--u)); }
+.si-cloud-css { background: radial-gradient(120% 70% at 50% 100%, #6a5cff, #2230d8 45%, transparent 75%); opacity: 0; transition: opacity .5s; }
+.si.is-sending .si-cloud-css { opacity: 1; }
+
+/* the invite */
+.si-stack { display: inline-flex; align-items: center; }
+.si-stack .si-av { margin: 0 0 0 calc(-12 * var(--u)); border: calc(2.5 * var(--u)) solid var(--si-bg); box-sizing: content-box; }
+.si-stack .si-av:first-child { margin-left: 0; }
+.si-stack.lg .si-av { width: calc(52 * var(--u)); height: calc(52 * var(--u)); }
+.si-stack.sm { margin-top: calc(14 * var(--u)); }
+.si-stack.sm .si-av { width: calc(34 * var(--u)); height: calc(34 * var(--u)); margin-bottom: 0; }
+.si-av.more { display: grid; place-items: center; background: #2a2d3d; font: 600 calc(13 * var(--u)) Inter, sans-serif; color: #cfd3ff; }
+.si-names { margin-top: calc(16 * var(--u)); font-size: calc(19 * var(--u)); font-weight: 600; letter-spacing: -.01em; color: #fff; text-align: center; }
+.si-role { margin-top: calc(5 * var(--u)); font-size: calc(12.5 * var(--u)); color: rgba(255,255,255,.62); }
+.si-ws { display: inline-flex; align-items: center; gap: calc(8 * var(--u)); margin-top: calc(18 * var(--u)); font-size: calc(13 * var(--u)); font-weight: 500; color: rgba(255,255,255,.86); }
+.si-ws i { display: grid; place-items: center; width: calc(20 * var(--u)); height: calc(20 * var(--u)); border-radius: calc(6 * var(--u)); background: rgba(var(--si-glow), .9); color: var(--si-bg); font: 700 calc(11 * var(--u)) Inter, sans-serif; font-style: normal; }
+.si-msg { display: block; max-width: calc(270 * var(--u)); margin-top: calc(14 * var(--u)); font-size: calc(12.5 * var(--u)); line-height: 1.5; color: rgba(255,255,255,.55); text-align: center; }
+.si-sent { font-size: calc(26 * var(--u)); font-weight: 600; letter-spacing: -.02em; color: #fff; }
+.si-btns { display: flex; gap: calc(8 * var(--u)); margin-top: calc(22 * var(--u)); }
+.si-btns .si-got { margin: 0; }
+.si-got.ghost { background: transparent; color: rgba(255,255,255,.85); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.si-got.ghost:hover { background: rgba(255,255,255,.08); }
+.si-got.ok { color: #2f8f4f; }
+/* sending and sent: the whole invite blurs away (names, role, workspace, message, avatars) */
+.si.is-sending .si-who > *, .si.is-leaving .si-who > *, .si.is-success .si-who > * { opacity: 0; filter: blur(calc(8 * var(--u))); transform: translateY(calc(-6 * var(--u))); }
+/* the code + the slider */
+.si-logo { display: grid; place-items: center; width: calc(58 * var(--u)); height: calc(58 * var(--u)); border-radius: calc(18 * var(--u));
+  background: linear-gradient(135deg, rgba(var(--si-p1), 1), rgba(var(--si-p2), 1)); color: #fff; font: 600 calc(24 * var(--u)) Inter, sans-serif; }
+.si-role { display: inline-flex; align-items: center; margin-top: calc(8 * var(--u)) !important; }
+.si-role b { font-weight: 600; color: #fff; }
+.si-by { width: calc(18 * var(--u)); height: calc(18 * var(--u)); margin-right: calc(7 * var(--u)); border-radius: 50%; background: #262a3a center / cover no-repeat; }
+.si-enter { margin-top: calc(34 * var(--u)); font-size: calc(12.5 * var(--u)); color: rgba(255,255,255,.6); }
+.si-code { position: relative; display: flex; gap: calc(8 * var(--u)); margin-top: calc(12 * var(--u)); cursor: text; }
+.si-code input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; font-size: 16px; cursor: text; }
+.si-box { display: grid; place-items: center; width: calc(42 * var(--u)); height: calc(52 * var(--u)); border-radius: calc(12 * var(--u)); background: rgba(255,255,255,.05);
+  border: calc(1 * var(--u)) solid rgba(255,255,255,.12); font: 600 calc(22 * var(--u)) 'JetBrains Mono', ui-monospace, monospace; color: #fff;
+  transition: border-color .2s, background .2s, transform .25s cubic-bezier(.3,1.6,.5,1); }
+.si-box.on { background: rgba(255,255,255,.09); transform: translateY(calc(-2 * var(--u))); }
+.si-code:focus-within .si-box.at { border-color: rgba(var(--si-glow), .9); box-shadow: 0 0 0 calc(3 * var(--u)) rgba(var(--si-glow), .18); }
+.si-code.ok .si-box { border-color: rgba(var(--si-glow), .85); background: rgba(var(--si-glow), .12); transform: none; }
+.si-code.bad .si-box { border-color: rgba(255,110,130,.8); }
+.si-code.bad { animation: si-shake .42s cubic-bezier(.36,.07,.19,.97); }
+@keyframes si-shake { 20%, 60% { transform: translateX(calc(-6 * var(--u))); } 40%, 80% { transform: translateX(calc(6 * var(--u))); } }
+.si-codemsg { margin-top: calc(12 * var(--u)); min-height: calc(16 * var(--u)); font-size: calc(12.5 * var(--u)); color: rgba(255,255,255,.55); }
+.si-codemsg.ok { color: rgb(var(--si-glow)); font-weight: 500; }
+.si-codemsg.bad { color: #ff9aa8; }
+.si-slide { position: absolute; left: calc(18 * var(--u)); right: calc(18 * var(--u)); bottom: calc(34 * var(--u)); height: calc(56 * var(--u)); z-index: 5; border-radius: 999px;
+  background: rgba(255,255,255,.07); border: calc(1 * var(--u)) solid rgba(255,255,255,.12); overflow: hidden; opacity: .4; transition: opacity .4s, transform .5s, filter .4s; }
+.si-slide.ready { opacity: 1; }
+.si-slide-fill { position: absolute; left: 0; top: 0; bottom: 0; width: calc((var(--si-x) + 56) * var(--u)); border-radius: inherit;
+  background: linear-gradient(90deg, rgba(var(--si-p2), .15), rgba(var(--si-glow), .5)); opacity: calc(.4 + var(--si-p) * .6); }
+.si-slide-t { position: absolute; inset: 0; display: grid; place-items: center; padding-left: calc(40 * var(--u)); font: 500 calc(14.5 * var(--u)) Inter, sans-serif; color: rgba(255,255,255,.75);
+  background: linear-gradient(90deg, rgba(255,255,255,.45) 0%, #fff 45%, rgba(255,255,255,.45) 60%) 0 0 / 220% 100%; -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; opacity: calc(1 - var(--si-p) * .5); }
+.si-slide.ready .si-slide-t { animation: si-slide-shine 2.4s linear infinite; }
+@keyframes si-slide-shine { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+.si-knob { position: absolute; left: calc(5 * var(--u)); top: calc(5 * var(--u)); width: calc(46 * var(--u)); height: calc(46 * var(--u)); margin: 0; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; background: #fff; color: var(--si-ink); cursor: grab; touch-action: none; transform: translateX(calc(var(--si-x) * var(--u)));
+  box-shadow: 0 0 calc(var(--si-p) * calc(30 * var(--u))) rgba(var(--si-glow), calc(var(--si-p) * .9));
+  transition: transform .5s cubic-bezier(.3,1.4,.5,1), box-shadow .3s; }
+.si-knob svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.si-knob:disabled { cursor: default; color: #a3a6b4; }
+.si-knob:focus-visible { outline: calc(2 * var(--u)) solid #8fa0ff; outline-offset: calc(3 * var(--u)); }
+.si.is-drag .si-knob { transition: box-shadow .2s; cursor: grabbing; }
+.si.is-sending .si-slide, .si.is-leaving .si-slide { opacity: 0; transform: translateY(calc(14 * var(--u))); filter: blur(calc(8 * var(--u))); }
+.si.is-success .si-slide { opacity: 0; pointer-events: none; }
+.si-hint { position: absolute; left: 0; right: 0; bottom: calc(108 * var(--u)); z-index: 5; text-align: center; font: 500 calc(15 * var(--u)) Inter, sans-serif; letter-spacing: -.01em; color: rgba(255,255,255,.45); transition: color .4s, opacity .4s, filter .4s; }
+.si-hint.ok { color: #fff; }
+.si.is-sending .si-hint, .si.is-leaving .si-hint, .si.is-success .si-hint { opacity: 0; filter: blur(calc(8 * var(--u))); }
+.si-tray, .si-pool { display: none; }
+.si-sent { text-align: center; line-height: 1.15; }
+.si-date b { font-weight: 600; color: #fff; }
+/* the invite, v3: halo logo, members, a glass card holding the code */
+.si-who { gap: 0; }
+.si-logo { position: relative; isolation: isolate; width: calc(64 * var(--u)) !important; height: calc(64 * var(--u)) !important; border-radius: calc(20 * var(--u)) !important; font-size: calc(26 * var(--u)) !important; }
+.si-halo { position: absolute; inset: calc(-34 * var(--u)); z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, rgba(var(--si-glow), .45), transparent 70%); filter: blur(calc(6 * var(--u))); animation: si-halo 4s ease-in-out infinite; }
+@keyframes si-halo { 50% { transform: scale(1.12); opacity: .7; } }
+.si-names { margin-top: calc(20 * var(--u)) !important; font-size: calc(24 * var(--u)) !important; }
+.si-team { margin-top: calc(14 * var(--u)) !important; }
+.si-team { display: inline-flex; align-items: center; gap: calc(8 * var(--u)); margin-top: calc(8 * var(--u)); font-size: calc(12.5 * var(--u)); color: rgba(255,255,255,.6); }
+.si-stack.xs .si-av { width: calc(20 * var(--u)); height: calc(20 * var(--u)); margin-left: calc(-7 * var(--u)); border-width: calc(2 * var(--u)); }
+.si-stack.xs .si-av:first-child { margin-left: 0; }
+.si-card { width: calc(330 * var(--u)); margin-top: calc(26 * var(--u)); padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(14 * var(--u)); box-sizing: border-box; border-radius: calc(22 * var(--u));
+  background: rgba(255,255,255,.045); border: calc(1 * var(--u)) solid rgba(255,255,255,.09); display: flex; flex-direction: column; align-items: stretch; }
+.si-card .si-role { margin: 0 !important; padding-bottom: calc(14 * var(--u)); border-bottom: calc(1 * var(--u)) solid rgba(255,255,255,.08); font-size: calc(13 * var(--u)); color: rgba(255,255,255,.7); }
+.si-card-hd { display: flex; align-items: center; justify-content: space-between; margin-top: 0; font-size: calc(12 * var(--u)); color: rgba(255,255,255,.55); }
+.si-paste { border: 0; margin: 0; padding: calc(4 * var(--u)) calc(10 * var(--u)); border-radius: 999px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.85); font: 500 calc(12 * var(--u)) Inter, sans-serif; cursor: pointer; }
+.si-paste:hover { background: rgba(255,255,255,.14); }
+.si-card .si-code { margin-top: calc(10 * var(--u)); justify-content: center; }
+.si-card .si-box { width: calc(40 * var(--u)); height: calc(50 * var(--u)); }
+.si-box.gap { margin-left: calc(14 * var(--u)); position: relative; }
+.si-box.gap::before { content: ''; position: absolute; left: calc(-15 * var(--u)); top: 50%; width: calc(8 * var(--u)); height: calc(2 * var(--u)); border-radius: 2px; background: rgba(255,255,255,.25); }
+.si-card .si-codemsg { margin-top: calc(12 * var(--u)); text-align: center; }
+/* one panel, no boxes: the code reads as plain letters, empty slots are dots, the next slot blinks */
+.si-card { transition: border-color .4s, background .4s; }
+.si-card:has(.si-code.ok) { border-color: rgba(var(--si-glow), .55); background: rgba(var(--si-glow), .07); }
+.si-card:has(.si-code.bad) { border-color: rgba(255,110,130,.55); }
+.si-card .si-code { gap: calc(4 * var(--u)); margin-top: calc(14 * var(--u)); }
+.si-card .si-box, .si-card .si-code .si-box.on, .si-card .si-code.ok .si-box, .si-card .si-code.bad .si-box { position: relative; width: calc(34 * var(--u)); height: calc(44 * var(--u)); border: 0 !important; border-radius: 0; background: none !important; box-shadow: none !important; transform: none;
+  font: 500 calc(30 * var(--u)) Inter, sans-serif; letter-spacing: 0; color: #fff; }
+.si-card .si-box:empty::after { content: ''; width: calc(6 * var(--u)); height: calc(6 * var(--u)); border-radius: 50%; background: rgba(255,255,255,.22); }
+.si-card .si-code:focus-within .si-box.at:empty::after, .si-card .si-box.at:empty::after { width: calc(2 * var(--u)); height: calc(30 * var(--u)); border-radius: 2px; background: rgb(var(--si-glow)); animation: si-caret 1s steps(1) infinite; }
+@keyframes si-caret { 50% { opacity: 0; } }
+.si-card .si-box.on { animation: si-pop .25s ease-out; }
+@keyframes si-pop { from { opacity: 0; transform: translateY(calc(6 * var(--u))); } }
+.si-card .si-box.gap { margin-left: calc(18 * var(--u)); }
+.si-card .si-box.gap::before { left: calc(-13 * var(--u)); width: calc(8 * var(--u)); background: rgba(255,255,255,.3); }
+.si-card .si-code.ok .si-box { color: rgb(var(--si-glow)); }
+.si-card .si-code.ok .si-box { color: #fff; }
+/* no glass: the card is open space; one hairline under the code carries the state */
+.si-card, .si-card:has(.si-code.ok), .si-card:has(.si-code.bad) { background: none !important; border: 0 !important; border-radius: 0; padding-left: 0; padding-right: 0; }
+.si-card .si-code { padding-bottom: calc(4 * var(--u)); }
+.si-card .si-code input { height: 100%; }
+.si-enter { display: none; }
+.si-face { position: relative; isolation: isolate; display: grid; place-items: center; width: calc(92 * var(--u)); height: calc(92 * var(--u)); border-radius: 50%; padding: calc(3 * var(--u)); box-sizing: border-box;
+  background: conic-gradient(from 200deg, rgb(var(--si-glow)), rgba(255,255,255,.85), rgb(var(--si-glow)) 60%, rgba(255,255,255,.2), rgb(var(--si-glow))); }
+.si-face > i { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; border: calc(3 * var(--u)) solid #070916; box-sizing: border-box; background: #262a3a center / cover no-repeat; font: 600 calc(30 * var(--u)) Inter, sans-serif; font-style: normal; color: #fff; }
+.si-face .si-halo { inset: calc(-40 * var(--u)); }
+.si-sub { margin-top: calc(6 * var(--u)); font-size: calc(14 * var(--u)); color: rgba(255,255,255,.62); text-align: center; }
+.si-sub b { color: #fff; font-weight: 500; }
+/* the welcome keeps its avatars (the invite's own blur them away while joining) */
+.si.is-success .si-done .si-av { opacity: 1 !important; filter: none !important; transform: none !important; }
+/* confirm */
+.si-head { position: absolute; top: 6.4%; left: 0; right: 0; text-align: center; font-size: calc(12.5 * var(--u)); font-weight: 500; color: rgba(255,255,255,.82); z-index: 3; transition: opacity .3s, filter .3s; }
+.si-who { position: absolute; top: 15%; left: calc(16 * var(--u)); right: calc(16 * var(--u)); display: flex; flex-direction: column; align-items: center; z-index: 3; }
+.si-av { width: calc(46 * var(--u)); height: calc(46 * var(--u)); border-radius: 50%; overflow: hidden; background: #262a3a center / cover no-repeat; display: grid; place-items: center; }
+
+.si-av b { font-weight: 500; font-size: calc(18 * var(--u)); color: #cfd3ff; }
+.si-to { font-size: calc(12.5 * var(--u)); color: rgba(255,255,255,.78); margin-bottom: calc(6 * var(--u)); }
+.si-to b, .si-paid b { font-weight: 600; color: #fff; }
+.si-amt { font-size: calc(42 * var(--u)); font-weight: 600; letter-spacing: -.035em; line-height: 1.05; font-variant-numeric: tabular-nums; color: #fff; }
+.si-cents { color: rgba(214,220,240,.72); }
+.si-note { font-size: calc(12.5 * var(--u)); color: rgba(255,255,255,.72); margin-top: calc(7 * var(--u)); }
+.si-who > * { transition: opacity .32s ease, filter .32s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+.si.is-sending .si-head, .si.is-leaving .si-head, .si.is-success .si-head { opacity: 0; filter: blur(calc(6 * var(--u))); }
+.si.is-sending .si-av, .si.is-leaving .si-av, .si.is-success .si-av,
+.si.is-sending .si-to, .si.is-leaving .si-to, .si.is-success .si-to { opacity: 0; filter: blur(calc(8 * var(--u))); transform: translateY(calc(-6 * var(--u))); }
+.si.is-sending .si-amt, .si.is-leaving .si-amt { opacity: 0; filter: blur(calc(10 * var(--u))); transform: translateY(calc(6 * var(--u))) scale(.96); transition-delay: .18s; }
+.si.is-sending .si-note, .si.is-leaving .si-note, .si.is-success .si-who > .si-amt, .si.is-success .si-note { opacity: 0; filter: blur(calc(8 * var(--u))); }
+.si.is-success .si-who { visibility: hidden; transition: visibility 0s .3s; }
+
+.si-sendtitle { position: absolute; top: 30%; left: 0; right: 0; text-align: center; z-index: 4; font-size: calc(16 * var(--u)); font-weight: 600; letter-spacing: -.01em;
+  color: #fff; opacity: 0; filter: blur(calc(6 * var(--u))); transform: translateY(calc(8 * var(--u))); transition: opacity .45s ease .12s, filter .45s ease .12s, transform .6s cubic-bezier(.2,.7,.2,1) .12s; pointer-events: none; }
+.si-sendtitle.on { opacity: 1; filter: none; transform: none;
+  background: linear-gradient(90deg, #fff 0%, #fff 38%, var(--si-sh1) 47%, var(--si-sh2) 52%, #fff 60%, #fff 100%) 0 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: si-shine 1.7s linear infinite; }
+.si.is-leaving .si-sendtitle { opacity: 0; filter: blur(calc(8 * var(--u))); transition-delay: 0s; transition-duration: .45s; }
+@keyframes si-shine { from { background-position: 100% 0; } to { background-position: -60% 0; } }
+
+/* the arrow */
+.si-arrow { position: absolute; left: 50%; top: 61%; width: 46%; aspect-ratio: 2 / 1; margin-left: -23%; z-index: 3; pointer-events: none; opacity: 0;
+  transform: translateY(240%) scale(.8); }
+.si-arrow svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.si-arrow path { fill: none; stroke: #e6e9ff; stroke-width: 30; stroke-linecap: round; stroke-linejoin: round; filter: blur(calc(14 * var(--u))); opacity: .8; }
+.si-arrow .si-arrow-mid path { stroke: #fff; stroke-width: 24; filter: blur(calc(5 * var(--u))); opacity: .9; }
+.si-arrow .si-arrow-core path { stroke: #fff; stroke-width: 15; filter: blur(calc(1.5 * var(--u))); opacity: 1; }
+.si-trail { position: absolute; left: 50%; top: 22%; width: 22%; height: 260%; transform: translateX(-50%); border-radius: 50%;
+  background: linear-gradient(to bottom, #fff, rgba(215,222,255,.75) 30%, rgba(150,170,255,0)); filter: blur(calc(12 * var(--u))); }
+.si.is-sending .si-arrow { animation: si-rise 1.1s cubic-bezier(.2,.75,.25,1) .35s forwards, si-float 2.4s ease-in-out 1.45s infinite; }
+.si.is-leaving .si-arrow { opacity: 0; transform: translateY(-40%) scale(1.06); filter: blur(calc(10 * var(--u))); transition: opacity .38s ease, transform .38s ease, filter .38s ease; }
+@keyframes si-rise { 0% { opacity: 0; transform: translateY(240%) scale(.8); } 30% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes si-float { 0%, 100% { opacity: 1; transform: none; } 50% { opacity: .82; transform: translateY(-7%); } }
+
+/* rows, pill */
+.si-rows { position: absolute; left: calc(26 * var(--u)); right: calc(26 * var(--u)); bottom: calc(15% + calc(0 * var(--u))); margin: 0; z-index: 3; display: flex; flex-direction: column; gap: calc(13 * var(--u));
+  opacity: calc(1 - var(--si-p) * .85); transition: opacity .3s; }
+.si.is-drag .si-rows { transition: none; }
+.si-rows > div { display: flex; justify-content: space-between; font-size: calc(12.5 * var(--u)); }
+.si-rows dt { color: rgba(255,255,255,.5); }
+.si-rows dd { margin: 0; color: rgba(255,255,255,.9); font-weight: 500; }
+.si.is-sending .si-rows, .si.is-leaving .si-rows, .si.is-success .si-rows { opacity: 0; filter: blur(calc(6 * var(--u))); transition: opacity .3s, filter .3s; }
+.si-pill { position: absolute; left: calc(18 * var(--u)); right: calc(18 * var(--u)); bottom: calc(34 * var(--u)); height: calc(54 * var(--u)); z-index: 5; border: 0; border-radius: calc(27 * var(--u)); margin: 0; padding: 0;
+  display: flex; align-items: center; justify-content: center; gap: calc(8 * var(--u)); cursor: grab; touch-action: none; font: 500 calc(15 * var(--u))/1 Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #6f7384; background: #f6f7fb; transform: translateY(calc(var(--si-y) * var(--u)));
+  box-shadow: 0 0 calc(var(--si-p) * calc(46 * var(--u))) calc(var(--si-p) * calc(10 * var(--u))) rgba(var(--si-glow),calc(var(--si-p) * .9)), 0 0 0 calc(var(--si-p) * calc(3 * var(--u))) rgba(255,255,255,calc(var(--si-p) * .7));
+  transition: transform .55s cubic-bezier(.3,1.5,.5,1), box-shadow .4s, opacity .4s, filter .4s; }
+.si-pill svg { width: calc(15 * var(--u)); height: calc(15 * var(--u)); fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.si-pill:focus-visible { outline: calc(2 * var(--u)) solid #8fa0ff; outline-offset: calc(3 * var(--u)); }
+.si.is-drag .si-pill { transition: box-shadow .2s; cursor: grabbing; }
+.si.is-armed .si-pill { color: var(--si-ink); background: #fff; }
+.si.is-sending .si-pill, .si.is-leaving .si-pill { transform: translateY(-260%) scale(.9); opacity: 0; filter: blur(calc(12 * var(--u))); transition: transform .6s cubic-bezier(.3,.6,.2,1), opacity .45s ease, filter .45s ease; }
+.si.is-success .si-pill { opacity: 0; transform: translateY(calc(30 * var(--u))); transition: opacity .2s; pointer-events: none; }
+.si-release { position: absolute; left: 0; right: 0; bottom: calc(14 * var(--u)); z-index: 4; text-align: center; font-size: calc(11.5 * var(--u)); font-weight: 500; color: rgba(var(--si-tray),.9);
+  opacity: 0; transform: translateY(calc(6 * var(--u))); transition: opacity .25s, transform .25s; pointer-events: none; }
+.si.is-armed.is-drag .si-release { opacity: 1; transform: none; }
+.si-err { position: absolute; left: 0; right: 0; bottom: calc(12 * var(--u)); margin: 0; z-index: 4; text-align: center; font-size: calc(11.5 * var(--u)); color: #ff9aa8; animation: si-in .3s ease; }
+@keyframes si-in { from { opacity: 0; transform: translateY(calc(4 * var(--u))); } }
+
+/* receipt */
+.si-ring { position: absolute; left: 50%; top: 41%; width: calc(300 * var(--u)); height: calc(300 * var(--u)); margin: calc(-150 * var(--u)) 0 0 calc(-150 * var(--u)); border-radius: 50%; z-index: 2; pointer-events: none;
+  filter: blur(calc(9 * var(--u))); opacity: 0; animation: si-ring 1.35s cubic-bezier(.3,.55,.3,1) forwards; }
+@keyframes si-ring { 0% { opacity: 0; transform: scale(.25); } 10% { opacity: 1; } 78% { opacity: 1; } 100% { opacity: 0; transform: scale(3.9); } }
+.si-edge { opacity: 0; animation: si-edge 1.1s ease .8s forwards; }
+@keyframes si-edge { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+.si-done { position: absolute; top: 30%; left: calc(16 * var(--u)); right: calc(16 * var(--u)); z-index: 4; display: flex; flex-direction: column; align-items: center;
+  animation: si-lens 1.3s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes si-lens {
+  0% { opacity: 0; transform: scale(1.38); filter: blur(calc(10 * var(--u))); text-shadow: calc(-7 * var(--u)) 0 rgba(var(--si-fa),.95), calc(7 * var(--u)) 0 rgba(var(--si-fb),.95); }
+  30% { opacity: 1; }
+  70% { filter: blur(0); text-shadow: calc(-1.5 * var(--u)) 0 rgba(var(--si-fa),.4), calc(1.5 * var(--u)) 0 rgba(var(--si-fb),.4); }
+  100% { opacity: 1; transform: none; filter: none; text-shadow: 0 0 rgba(var(--si-fa),0), 0 0 rgba(var(--si-fb),0); } }
+.si-check { width: calc(60 * var(--u)); height: calc(50 * var(--u)); margin-bottom: calc(22 * var(--u)); overflow: visible; }
+.si-check path { fill: none; stroke: url(#si-ck); stroke-width: 5.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; animation: si-draw .7s cubic-bezier(.5,0,.2,1) .4s forwards; }
+@keyframes si-draw { to { stroke-dashoffset: 0; } }
+.si-done .si-amt { font-size: calc(48 * var(--u)); }
+.si-paid { font-size: calc(12.5 * var(--u)); color: rgba(255,255,255,.78); margin-top: calc(9 * var(--u)); }
+.si-date { font-size: calc(12 * var(--u)); color: rgba(255,255,255,.62); margin-top: calc(6 * var(--u)); font-variant-numeric: tabular-nums; }
+.si-got { margin: calc(22 * var(--u)) 0 0; border: 0; border-radius: calc(999 * var(--u)); height: calc(36 * var(--u)); padding: 0 calc(20 * var(--u)); background: #f6f7fb; color: #3f4352; cursor: pointer;
+  font: 500 calc(13 * var(--u))/1 Inter, ui-sans-serif, system-ui, sans-serif; transition: background .2s, transform .15s; }
+.si-got:hover { background: #fff; }
+.si-got:active { transform: scale(.96); }
+.si-got:focus-visible { outline: calc(2 * var(--u)) solid #8fa0ff; outline-offset: calc(3 * var(--u)); }
+
+.si-still *, .si-still *::before, .si-still *::after { animation: none !important; transition: none !important; }
+.si-still .si-edge, .si-still .si-done { opacity: 1; }
+.si-still .si-check path { stroke-dashoffset: 0; }
+.si-still .si-ring { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .si-edge-line, .si-edge-soft, .si-sendtitle.on, .si.is-sending .si-arrow { animation-duration: 0s !important; animation-iteration-count: 1 !important; }
+}
+</style></div></div></div></div>
+<script>
+  /* inspect guard, as on the site (src/lib/inspectGuard.js): no right-click menu, no quick DevTools / view-source keys;
+     text fields keep their menu; off on localhost, for anyone with localStorage 'cue-inspect' = '1', and for Cue+ members
+     (the page around the preview says so) */
+  (function () {
+    function skip() { try { if (window.parent !== window && window.parent.__cueInspectOk) return true; } catch (e) { /* another site's page */ } try { return /^(localhost|127\.0\.0\.1|.*\.local)$/.test(location.hostname) || localStorage.getItem('cue-inspect') === '1'; } catch (e) { return false; } }
+    addEventListener('contextmenu', function (e) { if (skip() || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'))) return; e.preventDefault(); }, true);
+    addEventListener('keydown', function (e) {
+      if (skip()) return;
+      var k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
+      if (k === 'f12' || (mod && e.shiftKey && 'ijc'.indexOf(k) > -1 && k) || (e.metaKey && e.altKey && 'ijcu'.indexOf(k) > -1 && k) || (mod && !e.shiftKey && k === 'u')) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  })();
+</script>
+<!--
+  The live page for components published from Admin (Live preview → Build → Publish). It runs the component's
+  compiled module from the "live" storage bucket: ?id=<library id>&v=<publish version>. Admin's own preview passes
+  ?src=<blob url> to run a build before it is published. React and any other package come from esm.sh.
+-->
+<script type="module">
+  const q = new URLSearchParams(location.search)
+  const id = q.get('id'), v = q.get('v') || '', blob = q.get('src')
+  const src = blob && blob.startsWith('blob:') ? blob
+    : /^[a-z0-9_-]+$/i.test(id || '') ? `${(window.CUE_STORAGE || 'https://rkinvrdjbmoozjzmqshn.supabase.co/storage/v1/object/public')}/live/${id}.js?v=${encodeURIComponent(v)}` : null
+  const fail = (msg) => { const r = document.getElementById('root'); r.innerHTML = ''; const p = document.createElement('p'); p.className = 'cue-run-error'; p.textContent = msg; r.appendChild(p); window.__cueRunError = msg }
+  // whole-page components: once it renders (however long its packages take), one at least as tall as the screen
+  // takes the full width; checked again as it settles and on resize
+  const fit = () => {
+    const r = document.getElementById('root'), el = r.firstElementChild
+    if (!el || r.classList.contains('cue-full')) return
+    const mh = parseFloat(getComputedStyle(el).minHeight) || 0
+    if (mh >= innerHeight - 1 || el.getBoundingClientRect().height >= innerHeight - 1) r.classList.add('cue-full')
+  }
+  const watch = () => {
+    const mo = new MutationObserver(fit)
+    mo.observe(document.getElementById('root'), { childList: true, subtree: true })
+    addEventListener('resize', fit)
+    addEventListener('load', fit)
+  }
+  if (!src) fail('No component to run.')
+  else { watch(); import(src).catch((e) => fail('This preview could not start. ' + (e && e.message ? e.message : ''))) }
+</script>
+<!-- Added to every live preview by build-live.mjs: the blue pointer from the videos in place of the system cursor
+     (mouse and trackpad only), and a soft tick and ring on each click. The pointer is a real CSS cursor, drawn by the
+     system like any cursor, so it moves with the mouse however busy the page is (a pointer drawn by script runs on
+     the page's main thread, which the library page and its previews share, and trailed behind); a cursor image also
+     keeps its size on screen however much the preview is scaled down. Where the component asks for the hand (its
+     own cursor: pointer for links, buttons, anything clickable; grab for anything to drag) the pointer becomes a
+     blue hand; in text fields the system's text cursor stays. -->
+<style>
+  html.cue-cur[data-cur="arrow"], html.cue-cur[data-cur="arrow"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 29.5 29.5'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.6' stdDeviation='1.4' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M4.6 3.1c-.6-.3-1.3.3-1 1l6 16.4c.3.7 1.3.7 1.5 0l2.2-6.2c.1-.3.4-.6.7-.7l6.2-2.2c.7-.2.7-1.2 0-1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto !important;
+  }
+  html.cue-cur[data-cur="hand"], html.cue-cur[data-cur="hand"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M7.6 4.3a1.6 1.6 0 0 1 3.2 0V9.6a1.4 1.4 0 0 1 2.8 0v.8a1.4 1.4 0 0 1 2.8 0v.8a1.3 1.3 0 0 1 2.6 0V15c0 3.6-2.6 6.5-6.2 6.5h-1.4c-2 0-3.3-.8-4.5-2.1L3.4 15.6a1.4 1.4 0 0 1 2.1-1.9l2.1 1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M10.8 9.8v3M13.6 10.6v2.6M16.4 11.4v2.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 9 3, pointer !important;
+  }
+  .cue-ring { position: fixed; z-index: 2147483646; pointer-events: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #3b6cf6; animation: cuering .5s ease-out forwards; }
+  @keyframes cuering { from { opacity: .8; transform: scale(.3); } to { opacity: 0; transform: scale(1.4); } }
+</style>
+<script>
+(function () {
+  // tell the page around the frame when the component is actually on screen (not just when the frame has loaded,
+  // which comes before a module has fetched its packages and rendered), so a card keeps its video until then
+  if (window.parent !== window) {
+    const t0 = Date.now();
+    const shown = () => {
+      if (window.__cueRunError) return 'cue-live-failed';
+      const r = document.getElementById('root');
+      const el = r && r.firstElementChild;
+      return el && r.getBoundingClientRect().height > 20 && el.getBoundingClientRect().height > 8 ? 'cue-live-ready' : '';
+    };
+    const look = () => {
+      const s = shown();
+      // two frames after it renders, so the first paint is done before the card swaps to it
+      if (s) requestAnimationFrame(() => requestAnimationFrame(() => { try { window.parent.postMessage({ type: s }, location.origin) } catch {} }));
+      else if (Date.now() - t0 < 20000) setTimeout(look, 50);
+    };
+    look();
+  }
+  // In a library card (?card) the wheel belongs to the library page, never to the component: hand every wheel
+  // turn to the page around the frame (its smooth scroll, or a plain scroll) before the component can catch it,
+  // so a card never stops the page from scrolling. Clicks, drags and hovers still reach the component.
+  if (/[?&]card\b/.test(location.search)) {
+    // (and a card shows what fits, never a scrollbar)
+    document.documentElement.style.overflow = 'hidden';
+    addEventListener('wheel', (e) => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      try {
+        const f = window.frameElement, P = window.parent;
+        const fwd = new P.WheelEvent('wheel', { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, bubbles: true, cancelable: true });
+        if (f && f.dispatchEvent(fwd)) P.scrollBy(e.deltaX, e.deltaY);
+      } catch {}
+    }, { capture: true, passive: false });
+  }
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const root = document.documentElement;
+  root.classList.add('cue-cur');
+  root.dataset.cur = 'arrow';
+  // which cursor the component itself asks for here: read with ours lifted for a moment (only when the pointer
+  // crosses into a new element, never on every move); a hand for anything clickable or draggable, the system's own
+  // cursor in text fields and for resize and the like, the blue arrow everywhere else
+  let over = null;
+  addEventListener('pointerover', (e) => {
+    const el = e.target;
+    if (el === over || !(el instanceof Element)) return;
+    over = el;
+    delete root.dataset.cur;
+    const asked = getComputedStyle(el).cursor;
+    const editable = el.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]),textarea,[contenteditable=""],[contenteditable=true]');
+    const next = /^(pointer|grab|grabbing)$/.test(asked) ? 'hand' : editable || !/^(auto|default)$/.test(asked) ? '' : 'arrow';
+    if (next) root.dataset.cur = next;
+  }, { capture: true, passive: true });
+
+  // a short, soft tick: a bright click on top of a low tap, made here so there is no file to load
+  let ctx = null;
+  const tick = () => {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const t = ctx.currentTime, out = ctx.createGain();
+      out.gain.value = 0.16; out.connect(ctx.destination);
+      const hi = ctx.createOscillator(), hg = ctx.createGain();
+      hi.type = 'triangle'; hi.frequency.setValueAtTime(2400, t); hi.frequency.exponentialRampToValueAtTime(1200, t + 0.03);
+      hg.gain.setValueAtTime(0.0001, t); hg.gain.exponentialRampToValueAtTime(0.5, t + 0.002); hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+      hi.connect(hg).connect(out); hi.start(t); hi.stop(t + 0.05);
+      const lo = ctx.createOscillator(), lg = ctx.createGain();
+      lo.type = 'sine'; lo.frequency.setValueAtTime(220, t); lo.frequency.exponentialRampToValueAtTime(110, t + 0.06);
+      lg.gain.setValueAtTime(0.0001, t); lg.gain.exponentialRampToValueAtTime(0.6, t + 0.003); lg.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+      lo.connect(lg).connect(out); lo.start(t); lo.stop(t + 0.08);
+    } catch {}
+  };
+  // the ring on a click, sized by the inverse of the preview's scale so it reads the same on screen (measured only
+  // here, on a click, never while the pointer moves)
+  addEventListener('pointerdown', (e) => {
+    let scale = 1;
+    try { const f = window.frameElement; if (f) scale = Math.max(0.1, f.getBoundingClientRect().width / innerWidth) } catch {}
+    const r = document.createElement('span'), s = 34 / scale;
+    r.className = 'cue-ring'; r.style.width = r.style.height = s + 'px';
+    r.style.left = e.clientX - s / 2 + 'px'; r.style.top = e.clientY - s / 2 + 'px'; r.style.borderWidth = 2 / scale + 'px';
+    document.body.appendChild(r); setTimeout(() => r.remove(), 600);
+    tick();
+  }, true);
+})();
+</script>
+
+
+</body></html>

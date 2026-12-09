@@ -1,0 +1,557 @@
+<html lang="en" class="cue-cur" data-cur="arrow" data-alf-theme="dark"><script src="chrome-extension://oljchdcgmibnjbbopolafbjncfhdacjb/inpage.js"></script><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue — live preview</title>
+<!-- React for every compiled preview (src/lib/liveCompile.js, REACT): fetched alongside the component's module
+     instead of after it, which was most of the wait before a preview appeared -->
+<link rel="preconnect" href="https://esm.sh" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/jsx-runtime" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/client" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/es2022/react.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/es2022/jsx-runtime.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/es2022/client.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/es2022/react-dom.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/scheduler@0.23.2/es2022/scheduler.mjs" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f3f3f2; }
+  #root { min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+  /* on a phone the component is the screen: it starts at the top and runs nearly edge to edge, as an app does,
+     instead of floating small in the middle of a padded page */
+  @media (max-width: 520px) { #root { place-items: start center; padding: 12px 10px 28px; } }
+  .cue-run-error { font: 500 13px Inter, sans-serif; color: #8a8984; }
+  /* a component that is a whole page (it fills the screen's height with its own background) gets the whole page,
+     as on its video, instead of shrinking to its content in the middle of this one */
+  #root.cue-full { display: block; padding: 0; }
+  #root.cue-full > :first-child { width: 100%; box-sizing: border-box; }
+</style>
+</head>
+<body>
+<div id="root"><style>
+.alf-scope {
+  --alf-bg-body: #F4F4F5;
+  --alf-card-bg: #FFFFFF;
+  --alf-border-light: #E4E4E7;
+  --alf-grid-line: #FFFFFF;
+  --alf-grid-bg-base: #F3F1ED;
+  --alf-grid-cell-dark: #EAE6DF;
+  --alf-accent-orange: #FF6B4A;
+  --alf-accent-glow: rgba(255, 107, 74, 0.15);
+  --alf-text-main: #0F172A;
+  --alf-text-muted: #64748B;
+  --alf-btn-bg: #000000;
+  --alf-btn-text: #FFFFFF;
+  --alf-blur-bg: rgba(255, 255, 255, 0.7);
+  --alf-skeleton-bg: #EAE6DF;
+
+  font-family: 'Inter', sans-serif;
+  background: var(--alf-bg-body);
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 80px 40px;
+  flex-direction: column;
+  position: relative;
+}
+.alf-scope[data-alf-theme="dark"] {
+  --alf-bg-body: #050505;
+  --alf-card-bg: #111111;
+  --alf-border-light: #2A2A2A;
+  --alf-grid-line: #1A1A1A;
+  --alf-grid-bg-base: #0A0A0A;
+  --alf-grid-cell-dark: #141414;
+  --alf-accent-glow: rgba(255, 107, 74, 0.2);
+  --alf-text-main: #FFFFFF;
+  --alf-text-muted: #9CA3AF;
+  --alf-btn-bg: #FFFFFF;
+  --alf-btn-text: #000000;
+  --alf-blur-bg: rgba(10, 10, 10, 0.7);
+  --alf-skeleton-bg: #333333;
+}
+.alf-scope, .alf-scope * { box-sizing: border-box; margin: 0; padding: 0; }
+
+.alf-theme-toggle {
+  position: absolute; top: 24px; right: 40px;
+  background: var(--alf-card-bg);
+  border: 1px solid var(--alf-border-light);
+  color: var(--alf-text-main);
+  padding: 8px 14px; border-radius: 20px;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.85rem; font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+  z-index: 100; font-family: inherit;
+}
+.alf-theme-toggle:hover { transform: translateY(-2px); }
+.alf-theme-toggle svg { width: 16px; height: 16px; }
+
+.alf-features-section { width: 100%; max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; }
+.alf-features-header { margin-bottom: 48px; }
+.alf-features-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--alf-card-bg); border: 1px solid var(--alf-border-light);
+  border-radius: 20px; padding: 6px 14px;
+  font-size: 0.75rem; font-weight: 500;
+  color: #64748B; letter-spacing: 1px; font-family: monospace;
+}
+.alf-features-badge svg { width: 14px; height: 14px; color: var(--alf-accent-orange); fill: var(--alf-accent-orange); }
+
+.alf-features-title {
+  font-size: 3rem; font-weight: 400;
+  color: var(--alf-text-main);
+  margin-top: 24px;
+  line-height: 1.1; letter-spacing: -1px;
+  max-width: 650px; min-height: 2.2em;
+}
+.alf-cursor {
+  display: inline-block; width: 4px; height: 0.9em;
+  background: var(--alf-accent-orange);
+  vertical-align: -5%;
+  animation: alf-blink 1s step-end infinite;
+  margin-left: 2px;
+}
+@keyframes alf-blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+.alf-features-desc { font-size: 1.1rem; color: #64748B; margin-top: 16px; line-height: 1.6; max-width: 600px; }
+
+.alf-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  width: 100%; max-width: 1100px;
+}
+
+.alf-card {
+  background: var(--alf-card-bg);
+  border-radius: 16px;
+  width: 100%; overflow: hidden;
+  border: 1px solid var(--alf-border-light);
+  box-shadow: 0 10px 40px -10px rgba(0,0,0,0.05);
+  display: flex; flex-direction: column;
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.alf-card.alf-in-view { opacity: 1; transform: translateY(0); }
+.alf-card-1 { grid-column: span 2; }
+.alf-card-2 { grid-column: span 3; }
+.alf-card-3 { grid-column: span 3; }
+.alf-card-4 { grid-column: span 2; }
+
+.alf-graphic-area {
+  position: relative;
+  width: 100%; height: 320px;
+  background: var(--alf-card-bg);
+  padding: 5px;
+}
+.alf-graphic-inner {
+  position: relative; width: 100%; height: 100%;
+  border-radius: 11px 11px 0 0;
+  overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--alf-grid-bg-base);
+}
+
+.alf-grid-pattern {
+  position: absolute; inset: 0;
+  display: grid;
+  gap: 1.5px;
+  background: var(--alf-grid-line);
+  z-index: 1;
+}
+.alf-grid-cell { background: var(--alf-grid-bg-base); }
+.alf-grid-cell.alf-dark { background: var(--alf-grid-cell-dark); }
+.alf-grid-pattern::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at center, transparent 30%, rgba(255,255,255,0.4) 100%);
+  pointer-events: none;
+}
+
+/* --- Card 1 --- */
+.alf-workflow-stack {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+  width: 100%; padding: 0 40px;
+}
+.alf-pill {
+  background: var(--alf-card-bg);
+  width: 100%; max-width: 280px;
+  padding: 14px 20px; border-radius: 8px;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 0.9rem; font-weight: 500; color: var(--alf-text-main);
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  border: 1px solid rgba(255,107,74,0.4);
+}
+.alf-pill::before {
+  content: ''; position: absolute; inset: 0;
+  border-radius: 8px;
+  box-shadow: 0 0 15px var(--alf-accent-glow);
+  pointer-events: none;
+}
+.alf-pill svg { width: 16px; height: 16px; color: var(--alf-accent-orange); stroke-width: 2.5; }
+.alf-arrow { color: var(--alf-accent-orange); margin: 4px 0; display: flex; align-items: center; justify-content: center; }
+.alf-arrow svg { width: 16px; height: 16px; stroke-width: 2; }
+
+/* --- Card 2 --- */
+.alf-adaptive-stack {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+  width: 100%; height: 100%; padding-top: 36px;
+}
+.alf-search-pill {
+  background: var(--alf-card-bg); width: 100%; max-width: 280px;
+  padding: 14px 20px; border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  border: 1px solid var(--alf-border-light);
+  display: flex; align-items: center; gap: 12px;
+  font-size: 1.05rem; font-weight: 500; color: var(--alf-text-main);
+}
+.alf-search-pill svg {
+  width: 20px; height: 20px;
+  color: var(--alf-accent-orange);
+  stroke-width: 2;
+  animation: alf-spin 6s linear infinite;
+}
+@keyframes alf-spin { 100% { transform: rotate(360deg); } }
+
+.alf-svg-lines { margin: 0; display: block; }
+.alf-industry-row { display: flex; gap: 10px; justify-content: center; width: 400px; }
+.alf-industry-pill {
+  background: var(--alf-card-bg);
+  width: 85px; height: 80px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  border: 1px solid var(--alf-border-light);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 12px 10px;
+}
+.alf-industry-pill .alf-dot { width: 6px; height: 6px; background: var(--alf-accent-orange); border-radius: 50%; }
+.alf-industry-pill .alf-label { font-size: 0.8rem; font-weight: 500; color: var(--alf-text-main); }
+
+/* --- Card 3 --- */
+.alf-sales-outreach-stack { position: relative; z-index: 2; width: 100%; height: 100%; }
+.alf-email-container {
+  position: absolute; top: 25px; right: 40px;
+  background: var(--alf-card-bg); width: 290px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  border: 1px solid var(--alf-border-light);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.alf-email-header { padding: 16px 20px; border-bottom: 1px solid var(--alf-border-light); display: flex; flex-direction: column; gap: 12px; }
+.alf-email-row { display: flex; gap: 16px; font-size: 0.85rem; }
+.alf-email-label { color: #9CA3AF; width: 40px; }
+.alf-email-value { color: var(--alf-text-main); font-weight: 500; }
+.alf-email-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.alf-email-greeting { font-size: 1rem; font-weight: 500; color: var(--alf-text-main); margin-bottom: 6px; }
+.alf-skeleton-line { height: 8px; background: var(--alf-skeleton-bg); border-radius: 4px; }
+.alf-w-full { width: 100%; }
+.alf-w-3-4  { width: 75%; }
+.alf-w-5-6  { width: 85%; }
+.alf-w-4-5  { width: 80%; }
+
+.alf-ai-popover {
+  position: absolute; top: 140px; left: 40px;
+  background: var(--alf-card-bg); width: 280px;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+  border: 1px solid var(--alf-border-light);
+  padding: 16px;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.alf-ai-popover svg { width: 22px; height: 22px; color: var(--alf-accent-orange); flex-shrink: 0; margin-top: 2px; }
+.alf-ai-popover-content { display: flex; flex-direction: column; gap: 14px; }
+.alf-ai-popover-text { font-size: 0.95rem; color: var(--alf-text-main); line-height: 1.4; font-weight: 400; }
+.alf-ai-popover-btn {
+  background: var(--alf-btn-bg); color: var(--alf-btn-text);
+  font-size: 0.8rem; font-weight: 500;
+  padding: 8px 16px; border-radius: 6px; border: none;
+  cursor: pointer; align-self: flex-start; font-family: inherit;
+}
+
+/* --- Card 4 --- */
+.alf-predictive-analytics-stack {
+  position: relative; z-index: 2; width: 100%; height: 100%;
+  display: flex; justify-content: center; align-items: center;
+}
+.alf-blur-overlay {
+  position: absolute; top: 70px; left: -20px;
+  width: 180px; height: 120px;
+  background: var(--alf-blur-bg);
+  filter: blur(15px); border-radius: 50%;
+  z-index: 3; pointer-events: none;
+}
+.alf-agent-container {
+  background: var(--alf-card-bg); width: 290px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  border: 1px solid var(--alf-border-light);
+  display: flex; flex-direction: column; overflow: hidden;
+  z-index: 2;
+}
+.alf-agent-header {
+  padding: 14px 16px; border-bottom: 1px solid var(--alf-border-light);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.alf-agent-title { font-size: 0.85rem; color: var(--alf-text-main); font-weight: 500; }
+.alf-agent-status { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--alf-text-main); font-weight: 500; }
+.alf-agent-status .alf-dot {
+  width: 6px; height: 6px; background: var(--alf-accent-orange); border-radius: 50%;
+  animation: alf-pulse 2s infinite;
+}
+@keyframes alf-pulse {
+  0%   { box-shadow: 0 0 0 0    rgba(255,107,74,0.4); }
+  70%  { box-shadow: 0 0 0 6px  rgba(255,107,74,0); }
+  100% { box-shadow: 0 0 0 0    rgba(255,107,74,0); }
+}
+
+.alf-agent-stats { display: flex; gap: 12px; padding: 16px; }
+.alf-stat-box {
+  flex: 1;
+  border: 1px solid var(--alf-border-light);
+  border-radius: 6px; padding: 12px 14px;
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: 65px;
+}
+.alf-stat-blur { filter: blur(3px); opacity: 0.5; }
+.alf-stat-value { font-size: 1.3rem; font-weight: 500; color: var(--alf-text-main); margin-bottom: 8px; letter-spacing: -0.5px; }
+.alf-stat-line { height: 4px; width: 50%; background: var(--alf-skeleton-bg); border-radius: 2px; }
+.alf-stat-label { height: 4px; width: 80%; background: var(--alf-skeleton-bg); border-radius: 2px; }
+
+.alf-agent-list { padding: 0 16px 16px; display: flex; flex-direction: column; gap: 8px; }
+.alf-agent-list-item {
+  border: 1px solid var(--alf-border-light);
+  border-radius: 6px; padding: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.alf-agent-list-item .alf-dot { width: 6px; height: 6px; background: var(--alf-accent-orange); border-radius: 50%; }
+.alf-agent-list-item .alf-line { height: 5px; width: 60%; background: var(--alf-skeleton-bg); border-radius: 3px; }
+
+/* --- Text Area --- */
+.alf-text-area { padding: 24px 32px 32px; }
+.alf-text-area h2 { font-size: 1.5rem; font-weight: 500; color: var(--alf-text-main); margin-bottom: 12px; letter-spacing: -0.5px; }
+.alf-text-area p { font-size: 0.95rem; color: var(--alf-text-muted); line-height: 1.5; }
+
+/* --- Animations --- */
+.alf-card-1 .alf-pill { transform: translateY(20px); opacity: 0; }
+.alf-card-1.alf-in-view .alf-pill { animation: alf-fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) forwards; }
+.alf-card-1.alf-in-view .alf-pill:nth-child(1) { animation-delay: 0.2s; }
+.alf-card-1.alf-in-view .alf-pill:nth-child(3) { animation-delay: 0.4s; }
+.alf-card-1.alf-in-view .alf-pill:nth-child(5) { animation-delay: 0.6s; }
+.alf-card-1 .alf-arrow { opacity: 0; transform: scaleY(0); transform-origin: top; }
+.alf-card-1.alf-in-view .alf-arrow { animation: alf-drawArrow 0.4s cubic-bezier(0.22,1,0.36,1) forwards; }
+.alf-card-1.alf-in-view .alf-arrow:nth-child(2) { animation-delay: 0.35s; }
+.alf-card-1.alf-in-view .alf-arrow:nth-child(4) { animation-delay: 0.55s; }
+
+.alf-card-2 .alf-search-pill { transform: scale(0.9); opacity: 0; }
+.alf-card-2.alf-in-view .alf-search-pill { animation: alf-scaleIn 0.5s cubic-bezier(0.22,1,0.36,1) forwards 0.2s; }
+.alf-card-2 .alf-svg-lines path { stroke-dasharray: 200; stroke-dashoffset: 200; opacity: 0; }
+.alf-card-2.alf-in-view .alf-svg-lines path { animation: alf-drawPath 1s cubic-bezier(0.4,0,0.2,1) forwards 0.5s; }
+.alf-card-2 .alf-industry-pill { transform: translateY(15px); opacity: 0; }
+.alf-card-2.alf-in-view .alf-industry-pill { animation: alf-fadeUp 0.5s cubic-bezier(0.22,1,0.36,1) forwards; }
+.alf-card-2.alf-in-view .alf-industry-pill:nth-child(1) { animation-delay: 1.0s; }
+.alf-card-2.alf-in-view .alf-industry-pill:nth-child(2) { animation-delay: 1.1s; }
+.alf-card-2.alf-in-view .alf-industry-pill:nth-child(3) { animation-delay: 1.2s; }
+.alf-card-2.alf-in-view .alf-industry-pill:nth-child(4) { animation-delay: 1.3s; }
+
+.alf-card-3 .alf-email-container { transform: translateY(40px); opacity: 0; }
+.alf-card-3.alf-in-view .alf-email-container { animation: alf-fadeUp 0.8s cubic-bezier(0.22,1,0.36,1) forwards 0.2s; }
+.alf-card-3 .alf-skeleton-line { transform: scaleX(0); transform-origin: left; opacity: 0; }
+.alf-card-3.alf-in-view .alf-skeleton-line { animation: alf-wipeIn 0.5s cubic-bezier(0.22,1,0.36,1) forwards; }
+.alf-card-3.alf-in-view .alf-skeleton-line:nth-child(2) { animation-delay: 0.7s; }
+.alf-card-3.alf-in-view .alf-skeleton-line:nth-child(3) { animation-delay: 0.8s; }
+.alf-card-3.alf-in-view .alf-skeleton-line:nth-child(4) { animation-delay: 0.9s; }
+.alf-card-3.alf-in-view .alf-skeleton-line:nth-child(5) { animation-delay: 1.0s; }
+.alf-card-3 .alf-ai-popover { transform: scale(0.9); opacity: 0; }
+.alf-card-3.alf-in-view .alf-ai-popover { animation: alf-popIn 0.6s cubic-bezier(0.175,0.885,0.32,1.275) forwards 1.4s; }
+
+.alf-card-4 .alf-agent-container { transform: translateY(20px); opacity: 0; }
+.alf-card-4.alf-in-view .alf-agent-container { animation: alf-fadeUp 0.6s cubic-bezier(0.22,1,0.36,1) forwards 0.2s; }
+.alf-card-4 .alf-stat-line-fill {
+  width: 0%; height: 100%; border-radius: 2px;
+  background: var(--alf-text-main);
+  transition: width 1.5s cubic-bezier(0.22,1,0.36,1) 0.6s;
+}
+.alf-card-4.alf-in-view .alf-stat-line-fill { width: 99%; }
+
+@keyframes alf-fadeUp    { to { opacity: 1; transform: translateY(0); } }
+@keyframes alf-drawArrow { to { opacity: 1; transform: scaleY(1); } }
+@keyframes alf-scaleIn   { to { opacity: 1; transform: scale(1); } }
+@keyframes alf-popIn     { to { opacity: 1; transform: scale(1); } }
+@keyframes alf-wipeIn    { to { opacity: 1; transform: scaleX(1); } }
+@keyframes alf-drawPath  { to { stroke-dashoffset: 0; opacity: 1; } }
+
+@media (max-width: 900px) {
+  .alf-bento-grid { grid-template-columns: 1fr; }
+  .alf-card-1, .alf-card-2, .alf-card-3, .alf-card-4 { grid-column: span 1; }
+  .alf-features-title { font-size: clamp(2rem, 6vw, 3rem); }
+  .alf-theme-toggle { top: 16px; right: 16px; }
+}
+@media (max-width: 700px) {
+  .alf-scope { padding: 60px 20px; }
+  .alf-graphic-area { height: 260px; }
+  .alf-adaptive-stack { padding-top: 24px; }
+  .alf-email-container { width: min(290px, 90%); right: 16px; }
+  .alf-ai-popover { left: 16px; width: min(260px, 82%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alf-card, .alf-card.alf-in-view * { animation: none !important; transition: none !important; }
+  .alf-card { opacity: 1; transform: none; }
+  .alf-pill, .alf-arrow, .alf-search-pill, .alf-industry-pill,
+  .alf-email-container, .alf-skeleton-line, .alf-ai-popover,
+  .alf-agent-container { opacity: 1 !important; transform: none !important; }
+  .alf-svg-lines path { stroke-dasharray: 0; stroke-dashoffset: 0; opacity: 1; }
+  .alf-stat-line-fill { width: 99%; }
+  .alf-search-pill svg { animation: none; }
+  .alf-agent-status .alf-dot { animation: none; }
+  .alf-cursor { animation: none; }
+}
+</style><div class="alf-scope" data-alf-theme="dark"><button class="alf-theme-toggle" aria-label="Toggle Theme" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><span>Light Mode</span></button><div class="alf-features-section"><div class="alf-features-header"><div class="alf-features-badge"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path></svg>AI-POWERED PLATFORM</div><h1 class="alf-features-title">Automate your entire<br>business with AI agen<span class="alf-cursor"></span></h1><p class="alf-features-desc">AgentLab allows you to deploy autonomous agents that handle repetitive tasks, sync your data, and scale your operations 24/7.</p></div><div class="alf-bento-grid"><div class="alf-card alf-card-1 alf-in-view"><div class="alf-graphic-area"><div class="alf-graphic-inner"><div class="alf-grid-pattern" style="grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr);"><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div></div><div class="alf-workflow-stack"><div class="alf-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>Incoming Data</div><div class="alf-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></div><div class="alf-pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path></svg>Analyze Context</div><div class="alf-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg></div><div class="alf-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Execute Task</div></div></div></div><div class="alf-text-area"><h2>Workflow Automation</h2><p>Chain multiple AI actions together. Set a trigger, define the logic, and let the agents handle the outcome automatically.</p></div></div><div class="alf-card alf-card-2 alf-in-view"><div class="alf-graphic-area"><div class="alf-graphic-inner"><div class="alf-grid-pattern" style="grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 1fr);"><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div></div><div class="alf-adaptive-stack"><div class="alf-search-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"></line><line x1="12" y1="18" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="6" y2="12"></line><line x1="18" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line></svg>Search company data</div><svg class="alf-svg-lines" width="400" height="70" viewBox="0 0 400 70" style="overflow: visible;"><path d="M 200 0 V 25" stroke="#D1D5DB" stroke-width="1.5" fill="none"></path><path d="M 200 25 H 77 A 10 10 0 0 0 67 35 V 60" stroke="#D1D5DB" stroke-width="1.5" fill="none"></path><path d="M 67 60 V 70" stroke="#FF6B4A" stroke-width="1.5" fill="none"></path><path d="M 200 25 H 172 A 10 10 0 0 0 162 35 V 60" stroke="#D1D5DB" stroke-width="1.5" fill="none"></path><path d="M 162 60 V 70" stroke="#FF6B4A" stroke-width="1.5" fill="none"></path><path d="M 200 25 H 228 A 10 10 0 0 1 238 35 V 60" stroke="#D1D5DB" stroke-width="1.5" fill="none"></path><path d="M 238 60 V 70" stroke="#FF6B4A" stroke-width="1.5" fill="none"></path><path d="M 200 25 H 323 A 10 10 0 0 1 333 35 V 60" stroke="#D1D5DB" stroke-width="1.5" fill="none"></path><path d="M 333 60 V 70" stroke="#FF6B4A" stroke-width="1.5" fill="none"></path></svg><div class="alf-industry-row"><div class="alf-industry-pill"><span class="alf-dot"></span><span class="alf-label">Docs</span></div><div class="alf-industry-pill"><span class="alf-dot"></span><span class="alf-label">Slack</span></div><div class="alf-industry-pill"><span class="alf-dot"></span><span class="alf-label">Jira</span></div><div class="alf-industry-pill"><span class="alf-dot"></span><span class="alf-label">Notion</span></div></div></div></div></div><div class="alf-text-area"><h2>Intelligent Search</h2><p>Query your entire knowledge base in natural language. The AI instantly retrieves and synthesizes relevant data.</p></div></div><div class="alf-card alf-card-3"><div class="alf-graphic-area"><div class="alf-graphic-inner"><div class="alf-grid-pattern" style="grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(4, 1fr);"><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div></div><div class="alf-sales-outreach-stack"><div class="alf-email-container"><div class="alf-email-header"><div class="alf-email-row"><span class="alf-email-label">From</span><span class="alf-email-value">agent@agentlab.ai</span></div><div class="alf-email-row"><span class="alf-email-label">To</span><span class="alf-email-value">client@acme.com</span></div></div><div class="alf-email-body"><div class="alf-email-greeting">Hi Alex</div><div class="alf-skeleton-line alf-w-full"></div><div class="alf-skeleton-line alf-w-5-6"></div><div class="alf-skeleton-line alf-w-full"></div><div class="alf-skeleton-line alf-w-4-5"></div></div></div><div class="alf-ai-popover"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path></svg><div class="alf-ai-popover-content"><div class="alf-ai-popover-text">I've reviewed the proposal and it looks great.</div><button class="alf-ai-popover-btn" type="button">Approve Document</button></div></div></div></div></div><div class="alf-text-area"><h2>Automated Outreach</h2><p>Generate hyper-personalized responses at scale. Agents read previous context and draft perfect replies instantly.</p></div></div><div class="alf-card alf-card-4"><div class="alf-graphic-area"><div class="alf-graphic-inner"><div class="alf-grid-pattern" style="grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr);"><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div><div class="alf-grid-cell "></div><div class="alf-grid-cell "></div><div class="alf-grid-cell alf-dark"></div></div><div class="alf-predictive-analytics-stack"><div class="alf-blur-overlay"></div><div class="alf-agent-container"><div class="alf-agent-header"><span class="alf-agent-title">Fleet Overview</span><div class="alf-agent-status"><span class="alf-dot"></span> Active</div></div><div class="alf-agent-stats"><div class="alf-stat-box"><div class="alf-stat-blur"><div class="alf-stat-value">2,450</div><div class="alf-stat-label"></div></div></div><div class="alf-stat-box"><div class="alf-stat-value alf-counter" data-target="99.9">0.0%</div><div class="alf-stat-line"><div class="alf-stat-line-fill"></div></div></div></div><div class="alf-agent-list"><div class="alf-agent-list-item"><span class="alf-dot"></span><div class="alf-line"></div></div><div class="alf-agent-list-item"><span class="alf-dot"></span><div class="alf-line"></div></div><div class="alf-agent-list-item"><span class="alf-dot"></span><div class="alf-line"></div></div></div></div></div></div></div><div class="alf-text-area"><h2>Real-time Monitoring</h2><p>Track your agents' performance in real-time. View success rates, active tasks, and automated actions at a glance.</p></div></div></div></div></div></div>
+<script>
+  /* inspect guard, as on the site (src/lib/inspectGuard.js): no right-click menu, no quick DevTools / view-source keys;
+     text fields keep their menu; off on localhost, for anyone with localStorage 'cue-inspect' = '1', and for Cue+ members
+     (the page around the preview says so) */
+  (function () {
+    function skip() { try { if (window.parent !== window && window.parent.__cueInspectOk) return true; } catch (e) { /* another site's page */ } try { return /^(localhost|127\.0\.0\.1|.*\.local)$/.test(location.hostname) || localStorage.getItem('cue-inspect') === '1'; } catch (e) { return false; } }
+    addEventListener('contextmenu', function (e) { if (skip() || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'))) return; e.preventDefault(); }, true);
+    addEventListener('keydown', function (e) {
+      if (skip()) return;
+      var k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
+      if (k === 'f12' || (mod && e.shiftKey && 'ijc'.indexOf(k) > -1 && k) || (e.metaKey && e.altKey && 'ijcu'.indexOf(k) > -1 && k) || (mod && !e.shiftKey && k === 'u')) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  })();
+</script>
+<!--
+  The live page for components published from Admin (Live preview → Build → Publish). It runs the component's
+  compiled module from the "live" storage bucket: ?id=<library id>&v=<publish version>. Admin's own preview passes
+  ?src=<blob url> to run a build before it is published. React and any other package come from esm.sh.
+-->
+<script type="module">
+  const q = new URLSearchParams(location.search)
+  const id = q.get('id'), v = q.get('v') || '', blob = q.get('src')
+  const src = blob && blob.startsWith('blob:') ? blob
+    : /^[a-z0-9_-]+$/i.test(id || '') ? `https://rkinvrdjbmoozjzmqshn.supabase.co/storage/v1/object/public/live/${id}.js?v=${encodeURIComponent(v)}` : null
+  const fail = (msg) => { const r = document.getElementById('root'); r.innerHTML = ''; const p = document.createElement('p'); p.className = 'cue-run-error'; p.textContent = msg; r.appendChild(p); window.__cueRunError = msg }
+  // whole-page components: once it renders (however long its packages take), one at least as tall as the screen
+  // takes the full width; checked again as it settles and on resize
+  const fit = () => {
+    const r = document.getElementById('root'), el = r.firstElementChild
+    if (!el || r.classList.contains('cue-full')) return
+    const mh = parseFloat(getComputedStyle(el).minHeight) || 0
+    if (mh >= innerHeight - 1 || el.getBoundingClientRect().height >= innerHeight - 1) r.classList.add('cue-full')
+  }
+  const watch = () => {
+    const mo = new MutationObserver(fit)
+    mo.observe(document.getElementById('root'), { childList: true, subtree: true })
+    addEventListener('resize', fit)
+    addEventListener('load', fit)
+  }
+  if (!src) fail('No component to run.')
+  else { watch(); import(src).catch((e) => fail('This preview could not start. ' + (e && e.message ? e.message : ''))) }
+</script>
+<!-- Added to every live preview by build-live.mjs: the blue pointer from the videos in place of the system cursor
+     (mouse and trackpad only), and a soft tick and ring on each click. The pointer is a real CSS cursor, drawn by the
+     system like any cursor, so it moves with the mouse however busy the page is (a pointer drawn by script runs on
+     the page's main thread, which the library page and its previews share, and trailed behind); a cursor image also
+     keeps its size on screen however much the preview is scaled down. Where the component asks for the hand (its
+     own cursor: pointer for links, buttons, anything clickable; grab for anything to drag) the pointer becomes a
+     blue hand; in text fields the system's text cursor stays. -->
+<style>
+  html.cue-cur[data-cur="arrow"], html.cue-cur[data-cur="arrow"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 29.5 29.5'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.6' stdDeviation='1.4' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M4.6 3.1c-.6-.3-1.3.3-1 1l6 16.4c.3.7 1.3.7 1.5 0l2.2-6.2c.1-.3.4-.6.7-.7l6.2-2.2c.7-.2.7-1.2 0-1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto !important;
+  }
+  html.cue-cur[data-cur="hand"], html.cue-cur[data-cur="hand"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M7.6 4.3a1.6 1.6 0 0 1 3.2 0V9.6a1.4 1.4 0 0 1 2.8 0v.8a1.4 1.4 0 0 1 2.8 0v.8a1.3 1.3 0 0 1 2.6 0V15c0 3.6-2.6 6.5-6.2 6.5h-1.4c-2 0-3.3-.8-4.5-2.1L3.4 15.6a1.4 1.4 0 0 1 2.1-1.9l2.1 1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M10.8 9.8v3M13.6 10.6v2.6M16.4 11.4v2.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 9 3, pointer !important;
+  }
+  .cue-ring { position: fixed; z-index: 2147483646; pointer-events: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #3b6cf6; animation: cuering .5s ease-out forwards; }
+  @keyframes cuering { from { opacity: .8; transform: scale(.3); } to { opacity: 0; transform: scale(1.4); } }
+</style>
+<script>
+(function () {
+  // tell the page around the frame when the component is actually on screen (not just when the frame has loaded,
+  // which comes before a module has fetched its packages and rendered), so a card keeps its video until then
+  if (window.parent !== window) {
+    const t0 = Date.now();
+    const shown = () => {
+      if (window.__cueRunError) return 'cue-live-failed';
+      const r = document.getElementById('root');
+      const el = r && r.firstElementChild;
+      return el && r.getBoundingClientRect().height > 20 && el.getBoundingClientRect().height > 8 ? 'cue-live-ready' : '';
+    };
+    const look = () => {
+      const s = shown();
+      // two frames after it renders, so the first paint is done before the card swaps to it
+      if (s) requestAnimationFrame(() => requestAnimationFrame(() => { try { window.parent.postMessage({ type: s }, location.origin) } catch {} }));
+      else if (Date.now() - t0 < 20000) setTimeout(look, 50);
+    };
+    look();
+  }
+  // In a library card (?card) the wheel belongs to the library page, never to the component: hand every wheel
+  // turn to the page around the frame (its smooth scroll, or a plain scroll) before the component can catch it,
+  // so a card never stops the page from scrolling. Clicks, drags and hovers still reach the component.
+  if (/[?&]card\b/.test(location.search)) {
+    // (and a card shows what fits, never a scrollbar)
+    document.documentElement.style.overflow = 'hidden';
+    addEventListener('wheel', (e) => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      try {
+        const f = window.frameElement, P = window.parent;
+        const fwd = new P.WheelEvent('wheel', { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, bubbles: true, cancelable: true });
+        if (f && f.dispatchEvent(fwd)) P.scrollBy(e.deltaX, e.deltaY);
+      } catch {}
+    }, { capture: true, passive: false });
+  }
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const root = document.documentElement;
+  root.classList.add('cue-cur');
+  root.dataset.cur = 'arrow';
+  // which cursor the component itself asks for here: read with ours lifted for a moment (only when the pointer
+  // crosses into a new element, never on every move); a hand for anything clickable or draggable, the system's own
+  // cursor in text fields and for resize and the like, the blue arrow everywhere else
+  let over = null;
+  addEventListener('pointerover', (e) => {
+    const el = e.target;
+    if (el === over || !(el instanceof Element)) return;
+    over = el;
+    delete root.dataset.cur;
+    const asked = getComputedStyle(el).cursor;
+    const editable = el.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]),textarea,[contenteditable=""],[contenteditable=true]');
+    const next = /^(pointer|grab|grabbing)$/.test(asked) ? 'hand' : editable || !/^(auto|default)$/.test(asked) ? '' : 'arrow';
+    if (next) root.dataset.cur = next;
+  }, { capture: true, passive: true });
+
+  // a short, soft tick: a bright click on top of a low tap, made here so there is no file to load
+  let ctx = null;
+  const tick = () => {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const t = ctx.currentTime, out = ctx.createGain();
+      out.gain.value = 0.16; out.connect(ctx.destination);
+      const hi = ctx.createOscillator(), hg = ctx.createGain();
+      hi.type = 'triangle'; hi.frequency.setValueAtTime(2400, t); hi.frequency.exponentialRampToValueAtTime(1200, t + 0.03);
+      hg.gain.setValueAtTime(0.0001, t); hg.gain.exponentialRampToValueAtTime(0.5, t + 0.002); hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+      hi.connect(hg).connect(out); hi.start(t); hi.stop(t + 0.05);
+      const lo = ctx.createOscillator(), lg = ctx.createGain();
+      lo.type = 'sine'; lo.frequency.setValueAtTime(220, t); lo.frequency.exponentialRampToValueAtTime(110, t + 0.06);
+      lg.gain.setValueAtTime(0.0001, t); lg.gain.exponentialRampToValueAtTime(0.6, t + 0.003); lg.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+      lo.connect(lg).connect(out); lo.start(t); lo.stop(t + 0.08);
+    } catch {}
+  };
+  // the ring on a click, sized by the inverse of the preview's scale so it reads the same on screen (measured only
+  // here, on a click, never while the pointer moves)
+  addEventListener('pointerdown', (e) => {
+    let scale = 1;
+    try { const f = window.frameElement; if (f) scale = Math.max(0.1, f.getBoundingClientRect().width / innerWidth) } catch {}
+    const r = document.createElement('span'), s = 34 / scale;
+    r.className = 'cue-ring'; r.style.width = r.style.height = s + 'px';
+    r.style.left = e.clientX - s / 2 + 'px'; r.style.top = e.clientY - s / 2 + 'px'; r.style.borderWidth = 2 / scale + 'px';
+    document.body.appendChild(r); setTimeout(() => r.remove(), 600);
+    tick();
+  }, true);
+})();
+</script>
+
+
+</body></html>

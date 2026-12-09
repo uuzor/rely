@@ -1,0 +1,195 @@
+@import 'tailwindcss';
+@import 'uniwind';
+@import 'panelui-native/theme.css';
+
+/* Tailwind only generates the classes it can see, and the components live in
+   the package rather than in this project — without this line every one of
+   them renders unstyled, which reads like a broken install. */
+@source './node_modules/panelui-native/src';
+
+/*
+ * App design tokens — sourced from the root HTML design files (see
+ * docs/07-html-design-tokens-analysis.md), NOT the PanelUI defaults.
+ *
+ * System: Inter everywhere · warm-neutral greys · near-black ink buttons ·
+ * INDIGO accent (Email.html --sa-ai #4a5cff / --sa-link #2a3bd8;
+ * authdesign.html selection tint; designcues.httml #8fa0ff on dark) ·
+ * light + dark variants (bento.html light/dark token pairing) ·
+ * radius: cards 22px, rows 14px, controls 12px, pills full.
+ *
+ * These blocks must come AFTER the panelui-native/theme.css import:
+ * same-layer, same-specificity rules win by source order.
+ */
+
+/* Inter faces. PanelUI deliberately leaves --font-normal/medium/semibold/bold
+   undefined: defining them here flips `font-medium` etc. from a weight to a
+   registered face, which is what React Native needs (each weight is a
+   separately loaded font file — see @expo-google-fonts/inter in _layout). */
+@theme {
+  --font-normal: Inter_400Regular;
+  --font-medium: Inter_500Medium;
+  --font-semibold: Inter_600SemiBold;
+  --font-bold: Inter_700Bold;
+}
+
+@layer theme {
+  :root {
+    /* ---------------- LIGHT (Email --sa-* / authdesign --ct-* / Board --aip-*) ---------------- */
+    @variant light {
+      --color-background: #ffffff;
+      --color-foreground: #161616;
+
+      --color-card: #ffffff;
+      --color-card-foreground: #161616;
+      --color-popover: #ffffff;
+      --color-popover-foreground: #161616;
+      --color-overlay: #ffffff;
+      --color-overlay-foreground: #161616;
+      --color-inset: rgba(22, 22, 22, 0.035);
+
+      /* Ink buttons, exactly as the HTML solid buttons (#0c0c0c / #111). */
+      --color-primary: #111111;
+      --color-primary-foreground: #f7f6f3;
+
+      --color-secondary: #f1f0ec;
+      --color-secondary-foreground: #161616;
+
+      /* The soft grey box lifted off a white page (account-choice boxes). */
+      --color-muted: rgba(22, 22, 22, 0.05);
+      /* Deliberately darker than the HTML #8d8d86 (3.3:1) — body text floor. */
+      --color-muted-foreground: #686868;
+
+      /* INDIGO accent: selection tint (auth #f3f5fe family) + #2a3bd8 text. */
+      --color-accent: rgba(74, 92, 255, 0.08);
+      --color-accent-foreground: #2a3bd8;
+
+      --color-destructive: #e5484d;
+      --color-destructive-foreground: #b91c1c;
+      --color-destructive-solid-foreground: #171717;
+
+      --color-info: #4a5cff;
+      --color-info-foreground: #2a3bd8;
+      --color-info-solid-foreground: #171717;
+
+      --color-success: #10b981;
+      --color-success-foreground: #047857;
+      --color-success-solid-foreground: #171717;
+
+      --color-warning: #f59e0b;
+      --color-warning-foreground: #b45309;
+      --color-warning-solid-foreground: #171717;
+
+      --color-border: rgba(22, 22, 22, 0.08);
+      --color-input: rgba(22, 22, 22, 0.12);
+      --color-ring: #2a3bd8;
+
+      /* Warm surfaces (Email page #f7f6f3, chip #f1f0ec, line #ececea). */
+      --color-surface: #f7f6f3;
+      --color-surface-secondary: #f1f0ec;
+      --color-surface-tertiary: #ececea;
+      --color-skeleton: rgba(22, 22, 22, 0.08);
+
+      --color-info-soft: rgba(74, 92, 255, 0.1);
+      --color-info-subtle: rgba(74, 92, 255, 0.08);
+      --color-success-soft: rgba(16, 185, 129, 0.1);
+      --color-success-subtle: rgba(16, 185, 129, 0.08);
+      --color-warning-soft: rgba(245, 158, 11, 0.1);
+      --color-warning-subtle: rgba(245, 158, 11, 0.08);
+      --color-destructive-soft: rgba(229, 72, 77, 0.1);
+      --color-destructive-subtle: rgba(229, 72, 77, 0.08);
+
+      /* Charts: body journey = indigo, water = sky, categories reuse the
+         HTML category hues sparingly (designcues green/amber/violet). */
+      --color-chart-1: #2a3bd8;
+      --color-chart-2: #4a5cff;
+      --color-chart-3: #10b981;
+      --color-chart-4: #ff9a3c;
+      --color-chart-5: #8a6cff;
+
+      /* HTML radius scale: controls 12 · buttons 14 · cards 18–22 · shells 28. */
+      --radius-xs: 6px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --radius-2xl: 22px;
+      --radius-3xl: 28px;
+    }
+
+    /* ---------------- DARK (bento.html dark pairing + Email/auth darkened) ---------------- */
+    @variant dark {
+      --color-background: #101012;
+      --color-foreground: #f5f4f0;
+
+      --color-card: #17171a;
+      --color-card-foreground: #f5f4f0;
+      --color-popover: #1b1b1f;
+      --color-popover-foreground: #f5f4f0;
+      --color-overlay: #1b1b1f;
+      --color-overlay-foreground: #f5f4f0;
+      --color-inset: rgba(0, 0, 0, 0.22);
+
+      /* Buttons invert in dark, as in bento.html (.alf-btn white on dark). */
+      --color-primary: #f5f5f5;
+      --color-primary-foreground: #111111;
+
+      --color-secondary: rgba(255, 255, 255, 0.08);
+      --color-secondary-foreground: #f5f4f0;
+
+      --color-muted: rgba(255, 255, 255, 0.07);
+      --color-muted-foreground: #9ca3af;
+
+      /* Indigo lifts for dark: designcues #8fa0ff family. */
+      --color-accent: rgba(143, 160, 255, 0.16);
+      --color-accent-foreground: #aeb8ff;
+
+      --color-destructive: #f15757;
+      --color-destructive-foreground: #f87171;
+      --color-destructive-solid-foreground: #171717;
+
+      --color-info: #8fa0ff;
+      --color-info-foreground: #aeb8ff;
+      --color-info-solid-foreground: #171717;
+
+      --color-success: #34d399;
+      --color-success-foreground: #34d399;
+      --color-success-solid-foreground: #171717;
+
+      --color-warning: #fbbf24;
+      --color-warning-foreground: #fbbf24;
+      --color-warning-solid-foreground: #171717;
+
+      --color-border: rgba(255, 255, 255, 0.09);
+      --color-input: rgba(255, 255, 255, 0.12);
+      --color-ring: #8fa0ff;
+
+      --color-surface: #17171a;
+      --color-surface-secondary: #1f1f23;
+      --color-surface-tertiary: #2a2a2e;
+      --color-skeleton: rgba(255, 255, 255, 0.1);
+
+      --color-info-soft: rgba(143, 160, 255, 0.12);
+      --color-info-subtle: rgba(143, 160, 255, 0.09);
+      --color-success-soft: rgba(52, 211, 153, 0.12);
+      --color-success-subtle: rgba(52, 211, 153, 0.09);
+      --color-warning-soft: rgba(251, 191, 36, 0.12);
+      --color-warning-subtle: rgba(251, 191, 36, 0.09);
+      --color-destructive-soft: rgba(241, 87, 87, 0.12);
+      --color-destructive-subtle: rgba(241, 87, 87, 0.09);
+
+      --color-chart-1: #8fa0ff;
+      --color-chart-2: #6a86ff;
+      --color-chart-3: #34d399;
+      --color-chart-4: #ffb15e;
+      --color-chart-5: #a78bfa;
+
+      --radius-xs: 6px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --radius-2xl: 22px;
+      --radius-3xl: 28px;
+    }
+  }
+}

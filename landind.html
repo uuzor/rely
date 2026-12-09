@@ -1,0 +1,257 @@
+<html lang="en" class="cue-cur" data-cur="arrow"><script src="chrome-extension://oljchdcgmibnjbbopolafbjncfhdacjb/inpage.js"></script><head>
+<script src="/live/backend.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue — live preview</title>
+<!-- React for every compiled preview (src/lib/liveCompile.js, REACT): fetched alongside the component's module
+     instead of after it, which was most of the wait before a preview appeared -->
+<link rel="preconnect" href="https://esm.sh" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/jsx-runtime" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/client" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/es2022/react.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/es2022/jsx-runtime.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/es2022/client.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/es2022/react-dom.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/scheduler@0.23.2/es2022/scheduler.mjs" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f3f3f2; }
+  #root { min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+  /* on a phone the component is the screen: it starts at the top and runs nearly edge to edge, as an app does,
+     instead of floating small in the middle of a padded page */
+  @media (max-width: 520px) { #root { place-items: start center; padding: 12px 10px 28px; } }
+  .cue-run-error { font: 500 13px Inter, sans-serif; color: #8a8984; }
+  /* a component that is a whole page (it fills the screen's height with its own background) gets the whole page,
+     as on its video, instead of shrinking to its content in the middle of this one */
+  #root.cue-full { display: block; padding: 0; }
+  #root.cue-full > :first-child { width: 100%; box-sizing: border-box; }
+</style>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.16 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.bottom-6{bottom:1.5rem}.bottom-\[70px\]{bottom:70px}.right-10{right:2.5rem}.right-4{right:1rem}.right-6{right:1.5rem}.top-\[100px\]{top:100px}.top-\[130px\]{top:130px}.top-\[50px\]{top:50px}.top-\[80px\]{top:80px}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-\[1\]{z-index:1}.z-\[2\]{z-index:2}.z-\[3\]{z-index:3}.z-\[4\]{z-index:4}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-14{margin-bottom:3.5rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.ml-8{margin-left:2rem}.ml-9{margin-left:2.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-10{margin-top:2.5rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.h-1{height:0.25rem}.h-1\.5{height:0.375rem}.h-2{height:0.5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-\[100px\]{height:100px}.h-\[300px\]{height:300px}.h-\[500px\]{height:500px}.min-h-screen{min-height:100vh}.w-1{width:0.25rem}.w-1\.5{width:0.375rem}.w-2{width:0.5rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-\[220px\]{width:220px}.w-\[260px\]{width:260px}.w-\[290px\]{width:290px}.w-\[300px\]{width:300px}.w-full{width:100%}.max-w-\[500px\]{max-width:500px}.max-w-\[600px\]{max-width:600px}.max-w-none{max-width:none}.flex-grow{flex-grow:1}.-translate-x-4{--tw-translate-x:-1rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-6{--tw-translate-y:1.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-\[12px\]{gap:12px}.-space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(-0.5rem * var(--tw-space-x-reverse));margin-left:calc(-0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-hidden{overflow-x:hidden}.rounded{border-radius:0.25rem}.rounded-\[12px\]{border-radius:12px}.rounded-\[16px\]{border-radius:16px}.rounded-\[20px\]{border-radius:20px}.rounded-\[4px\]{border-radius:4px}.rounded-\[6px\]{border-radius:6px}.rounded-full{border-radius:9999px}.rounded-md{border-radius:0.375rem}.rounded-b-none{border-bottom-right-radius:0px;border-bottom-left-radius:0px}.rounded-t-\[36px\]{border-top-left-radius:36px;border-top-right-radius:36px}.border{border-width:1px}.border-2{border-width:2px}.border-\[7px\]{border-width:7px}.border-\[\#111111\]{--tw-border-opacity:1;border-color:rgb(17 17 17 / var(--tw-border-opacity, 1))}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-gray-100\/80{border-color:rgb(243 244 246 / 0.8)}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.border-white\/60{border-color:rgb(255 255 255 / 0.6)}.border-white\/80{border-color:rgb(255 255 255 / 0.8)}.bg-\[\#10B981\]{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-\[\#10B981\]\/40{background-color:rgb(16 185 129 / 0.4)}.bg-\[\#DCFCE7\]{--tw-bg-opacity:1;background-color:rgb(220 252 231 / var(--tw-bg-opacity, 1))}.bg-\[\#DCFCE7\]\/80{background-color:rgb(220 252 231 / 0.8)}.bg-\[\#F8FAFC\]{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-blue-300{--tw-bg-opacity:1;background-color:rgb(147 197 253 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/70{background-color:rgb(255 255 255 / 0.7)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.from-white{--tw-gradient-from:#fff var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 255 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-\[\#D0E8FF\]{--tw-gradient-to:#D0E8FF var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.p-1\.5{padding:0.375rem}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-\[30px\]{padding-left:30px;padding-right:30px}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.pb-12{padding-bottom:3rem}.pb-\[30px\]{padding-bottom:30px}.pr-1{padding-right:0.25rem}.pt-10{padding-top:2.5rem}.pt-12{padding-top:3rem}.pt-20{padding-top:5rem}.pt-8{padding-top:2rem}.text-center{text-align:center}.font-sans{font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"}.font-serif{font-family:ui-serif, Georgia, Cambria, "Times New Roman", Times, serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[42px\]{font-size:42px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.05\]{line-height:1.05}.leading-\[1\.6\]{line-height:1.6}.leading-none{line-height:1}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#0F0F0F\]{--tw-text-opacity:1;color:rgb(15 15 15 / var(--tw-text-opacity, 1))}.text-\[\#0F172A\]{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-\[\#22C55E\]{--tw-text-opacity:1;color:rgb(34 197 94 / var(--tw-text-opacity, 1))}.text-\[\#475569\]{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-\[\#64748B\]{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-orange-400{--tw-text-opacity:1;color:rgb(251 146 60 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.opacity-60{opacity:0.6}.shadow-\[0_15px_35px_rgba\(0\2c 0\2c 0\2c 0\.12\)\]{--tw-shadow:0 15px 35px rgba(0,0,0,0.12);--tw-shadow-colored:0 15px 35px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.blur-xl{--tw-blur:blur(24px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.selection\:bg-blue-100 *::selection{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.selection\:bg-blue-100::selection{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:text-\[54px\]{font-size:54px}}</style></head>
+<body>
+<div id="root" class="cue-full"><div class="min-h-screen bg-white flex flex-col items-center pt-20 pb-[30px] px-[30px] overflow-x-hidden selection:bg-blue-100 font-sans text-[#0F0F0F]"><style>
+        .font-serif { font-family: 'Instrument Serif', serif; }
+        .float-shadow { box-shadow: 0 20px 40px -10px rgba(0,0,0,0.08); }
+
+        .notch {
+          position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+          width: 70px; height: 18px; background-color: #111;
+          border-radius: 12px; z-index: 10;
+        }
+
+        .mg-fan-top    { animation: fan-top    6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+        .mg-fan-bottom { animation: fan-bottom 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+        .mg-fan-main   { animation: fan-main   6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+        @keyframes fan-main   { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes fan-top    { 0%,20% { transform: scale(0.95) translateY(10px)  rotate(0deg); }
+                                40%,80%{ transform: scale(0.95) translateY(-35px) rotate(-6deg); }
+                                100%   { transform: scale(0.95) translateY(10px)  rotate(0deg); } }
+        @keyframes fan-bottom { 0%,20% { transform: scale(0.95) translateY(-10px) rotate(0deg); }
+                                40%,80%{ transform: scale(0.95) translateY(35px)  rotate(6deg); }
+                                100%   { transform: scale(0.95) translateY(-10px) rotate(0deg); } }
+
+        .mg-tooltip   { animation: pop-tooltip 6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-origin: left center; }
+        .mg-task-item { animation: slide-task  6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+        @keyframes pop-tooltip {
+          0%,20%   { transform: scale(0.8) translateX(-10px); opacity: 0; }
+          30%,85%  { transform: scale(1)   translateX(0);     opacity: 1; }
+          95%,100% { transform: scale(0.8) translateX(-10px); opacity: 0; }
+        }
+        @keyframes slide-task {
+          0%,15%   { transform: translateX(10px); opacity: 0; }
+          25%,85%  { transform: translateX(0);    opacity: 1; }
+          95%,100% { transform: translateX(10px); opacity: 0; }
+        }
+
+        .mg-avatar-1 { animation: spread-avatar-1 5s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+        .mg-avatar-2 { animation: spread-avatar-2 5s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+        .mg-avatar-3 { animation: spread-avatar-3 5s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+        .mg-avatar-4 { animation: spread-avatar-4 5s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+        @keyframes spread-avatar-1 { 0%,20%,100% { transform: translateX(0); } 40%,80% { transform: translateX(-18px); } }
+        @keyframes spread-avatar-2 { 0%,20%,100% { transform: translateX(0); } 40%,80% { transform: translateX(-6px);  } }
+        @keyframes spread-avatar-3 { 0%,20%,100% { transform: translateX(0); } 40%,80% { transform: translateX(6px);   } }
+        @keyframes spread-avatar-4 { 0%,20%,100% { transform: translateX(0); } 40%,80% { transform: translateX(18px);  } }
+
+        .mg-cursor       { animation: cursor-action 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; z-index: 50; }
+        .mg-widget-react { animation: widget-click  6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+        .mg-ripple       { animation: ripple-effect 6s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+        .mg-stat-pop     { animation: stat-pop      6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; }
+        @keyframes cursor-action {
+          0%,20%    { transform: translate(60px,80px) scale(0.8); opacity: 0; }
+          30%,40%   { transform: translate(10px,10px) scale(1);   opacity: 1; }
+          43%,48%   { transform: translate(0,0)       scale(0.9); opacity: 1; }
+          52%,80%   { transform: translate(10px,10px) scale(1);   opacity: 1; }
+          90%,100%  { transform: translate(60px,80px) scale(0.8); opacity: 0; }
+        }
+        @keyframes widget-click {
+          0%,40%   { transform: translateY(0) scale(1);    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.08); }
+          43%,48%  { transform: translateY(0) scale(0.96); box-shadow: 0 10px 20px -5px  rgba(0,0,0,0.10); }
+          52%,100% { transform: translateY(0) scale(1);    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.08); }
+        }
+        @keyframes ripple-effect {
+          0%,43%   { transform: scale(0.9); opacity: 0; }
+          48%      { transform: scale(1.1); opacity: 1; }
+          60%,100% { transform: scale(1.3); opacity: 0; }
+        }
+        @keyframes stat-pop {
+          0%,45%   { transform: scale(1);    color: inherit; }
+          48%,60%  { transform: scale(1.15); color: #10B981; }
+          65%,100% { transform: scale(1);    color: inherit; }
+        }
+
+        .reveal-up   { opacity: 0; transform: translateY(40px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+        .reveal-fade { opacity: 0; transform: translateY(15px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+        .reveal-up.in-view, .reveal-fade.in-view { opacity: 1; transform: translateY(0); }
+
+        .mask-fade-bottom {
+          -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 95%);
+                  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 95%);
+        }
+      </style><div class="text-center max-w-[600px] mb-14"><h2 class="font-serif text-[42px] md:text-[54px] leading-[1.05] tracking-tight mb-5 text-[#0F172A] reveal-up in-view">Powerful features to boost<br>productivity</h2><p class="text-[15px] text-[#64748B] leading-[1.6] max-w-[500px] mx-auto reveal-up in-view" style="transition-delay: 0.15s;">Designed to simplify your workflow, our powerful features help you manage tasks effortlessly and efficiently.</p></div><div class="grid grid-cols-1 md:grid-cols-2 gap-[12px] w-full max-w-none"><div class="bg-gradient-to-b from-white to-[#D0E8FF] rounded-[4px] flex flex-col overflow-hidden h-[500px] border border-gray-100/80 reveal-up in-view" style="transition-delay: 0.1s;"><div class="relative flex-grow flex items-center justify-center pt-8 perspective-1000"><div class="absolute top-[50px] w-[260px] bg-white/70 backdrop-blur-sm rounded-[16px] p-4 shadow-sm border border-white mg-fan-top"><div class="flex justify-between items-center opacity-60"><div class="flex items-center gap-2"><div class="w-5 h-5 rounded-full bg-[#10B981]/40 flex items-center justify-center text-white text-[12px]">✓</div><span class="text-[14px] font-medium text-gray-600">User Testing</span></div><span class="text-[11px] font-medium bg-blue-50 text-blue-500 px-2 py-1 rounded">Feb 10</span></div></div><div class="absolute bottom-[70px] w-[260px] bg-white/70 backdrop-blur-sm rounded-[16px] p-4 shadow-sm border border-white mg-fan-bottom"><div class="flex justify-between items-center opacity-60 ml-8 mt-6"><div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-blue-300"></div><span class="text-[13px] font-medium text-blue-400">Normal</span></div></div></div><div class="relative z-10 w-[300px] bg-white rounded-[20px] p-5 border border-white/80 mg-fan-main float-shadow"><div class="flex justify-between items-start mb-2"><div class="flex items-center gap-3"><div class="w-6 h-6 rounded-full bg-[#10B981] flex items-center justify-center text-white text-[13px] shadow-sm">✓</div><span class="text-[16px] font-bold text-gray-900 tracking-tight">Wireframe Homepage</span></div><span class="text-[11px] font-bold text-blue-600 bg-blue-50 px-2 py-1 rounded-md">Feb 20</span></div><p class="text-[13px] text-gray-400 ml-9 mb-4 font-medium">Temlis</p><div class="ml-9 flex items-center gap-2"><div class="flex items-center gap-2 bg-gray-50 border border-gray-100 px-2.5 py-1.5 rounded-md"><div class="w-1.5 h-1.5 rounded-full bg-red-500"></div><span class="text-[11px] font-semibold text-gray-600">High Priority</span></div></div></div></div><div class="p-8 px-10 text-center pb-12 relative z-30 reveal-fade in-view" style="transition-delay: 0.4s;"><p class="text-[15px] text-[#475569] leading-[1.6]"><strong class="text-[#0F172A] font-bold">Simple Task Management</strong> Effortlessly create, organize, and prioritize tasks with an intuitive interface.</p></div></div><div class="bg-gradient-to-b from-white to-[#D0E8FF] rounded-[4px] flex flex-col overflow-hidden h-[500px] border border-gray-100/80 reveal-up in-view" style="transition-delay: 0.2s;"><div class="relative flex-grow flex justify-center items-end pt-12 overflow-hidden"><div class="relative w-[220px] h-[300px] bg-white border-[7px] border-[#111111] rounded-t-[36px] rounded-b-none shadow-xl transform translate-y-6 mask-fade-bottom"><div class="notch"></div><div class="p-4 pt-10"><p class="text-[9px] text-gray-400 font-medium tracking-wide mb-0.5">Thu, 26 February</p><h3 class="text-[14px] font-bold text-gray-900 mb-4 flex items-center gap-1">Good morning, Rona <span class="text-orange-400 text-[12px]">🔥</span></h3><div class="bg-white border border-gray-100 rounded-[12px] p-3 mb-4 shadow-sm"><div class="flex items-center gap-2 mb-3"><div class="w-5 h-5 bg-emerald-100 rounded-[6px] flex items-center justify-center text-emerald-500"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 13l4 4L19 7"></path></svg></div><div class="leading-none mt-0.5"><p class="text-[11px] font-bold text-gray-900">App Projects</p><p class="text-[9px] text-gray-400 mt-1">Rona</p></div></div><div class="grid grid-cols-3 gap-2"><div class="bg-[#F8FAFC] border border-gray-100 rounded-[6px] py-1.5 text-center"><p class="text-[8px] text-gray-400 mb-0.5">Completed</p><p class="text-[12px] font-bold text-gray-900 leading-none">10</p></div><div class="bg-[#F8FAFC] border border-gray-100 rounded-[6px] py-1.5 text-center"><p class="text-[8px] text-gray-400 mb-0.5">In Progress</p><p class="text-[12px] font-bold text-gray-900 leading-none">0</p></div><div class="bg-[#F8FAFC] border border-gray-100 rounded-[6px] py-1.5 text-center"><p class="text-[8px] text-gray-400 mb-0.5">Total</p><p class="text-[12px] font-bold text-gray-900 leading-none">4</p></div></div></div><p class="text-[10px] font-bold text-gray-900 mb-2 uppercase tracking-wider">MY TASKS</p><div class="space-y-3 relative mg-task-item"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-3.5 h-3.5 rounded-full bg-emerald-500 flex items-center justify-center text-white"><svg width="6" height="6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 13l4 4L19 7"></path></svg></div><span class="text-[11px] font-bold text-gray-600">Final Design Review</span></div><span class="text-[9px] text-red-500 bg-red-50 px-1.5 py-0.5 rounded-md font-semibold">Feb 20</span></div></div></div></div><div class="absolute right-4 top-[80px] bg-white rounded-[16px] p-2.5 px-3 shadow-[0_15px_35px_rgba(0,0,0,0.12)] border border-white/60 flex items-center gap-3 z-30 opacity-0 mg-tooltip"><div class="w-7 h-7 rounded-full bg-black flex items-center justify-center text-white"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3"></path></svg></div><div class="pr-1"><p class="text-[9px] text-gray-400 font-medium leading-tight mb-0.5">Work this week</p><p class="text-[13px] font-bold text-gray-900 tracking-tight leading-none">12:09:07</p></div></div></div><div class="p-8 px-10 text-center pb-12 relative z-30 reveal-fade in-view" style="transition-delay: 0.5s;"><p class="text-[15px] text-[#475569] leading-[1.6]"><strong class="text-[#0F172A] font-bold">Smart Scheduling</strong> Set due dates, recurring tasks, and get automated reminders to stay on track.</p></div></div><div class="bg-gradient-to-b from-white to-[#D0E8FF] rounded-[4px] flex flex-col overflow-hidden h-[500px] border border-gray-100/80 reveal-up" style="transition-delay: 0.1s;"><div class="relative flex-grow flex justify-center items-end pt-12 overflow-hidden"><div class="relative w-[220px] h-[300px] bg-white border-[7px] border-[#111111] rounded-t-[36px] rounded-b-none shadow-xl transform translate-y-6 -translate-x-4 mask-fade-bottom"><div class="notch"></div><div class="p-4 pt-12"><h3 class="text-[16px] font-bold text-gray-900 mb-4 tracking-tight">My tasks</h3><p class="text-[9px] font-bold text-gray-400 mb-3 uppercase tracking-wider">TOP PRIORITY</p><div class="space-y-4"><div class="flex items-start justify-between mg-task-item"><div class="flex items-start gap-2.5"><div class="w-4 h-4 rounded-full bg-[#10B981] flex items-center justify-center text-white mt-0.5"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 13l4 4L19 7"></path></svg></div><div><span class="text-[11px] font-bold text-gray-900 block leading-tight mb-1">Final Design<br>Review</span><span class="text-[9px] text-gray-400 block mb-1.5 font-medium">Products App</span><span class="inline-flex items-center gap-1 bg-red-50 text-red-500 px-1.5 py-0.5 rounded-[4px] text-[8px] font-semibold"><div class="w-1 h-1 rounded-full bg-red-500"></div> High Priority</span></div></div><span class="text-[9px] font-bold text-gray-400 bg-gray-50 px-1.5 py-0.5 rounded-md mt-0.5">Feb<br>20</span></div></div></div></div><div class="absolute right-6 top-[130px] bg-white rounded-full p-1.5 shadow-[0_15px_35px_rgba(0,0,0,0.12)] border border-white flex items-center z-30"><div class="flex -space-x-2"><img class="w-7 h-7 rounded-full border-2 border-white object-cover relative z-[4] mg-avatar-1" src="https://i.pravatar.cc/100?img=1" alt="User 1"><img class="w-7 h-7 rounded-full border-2 border-white object-cover relative z-[3] mg-avatar-2" src="https://i.pravatar.cc/100?img=2" alt="User 2"><img class="w-7 h-7 rounded-full border-2 border-white object-cover relative z-[2] mg-avatar-3" src="https://i.pravatar.cc/100?img=3" alt="User 3"><div class="w-7 h-7 rounded-full border-2 border-white bg-blue-50 text-blue-600 flex items-center justify-center relative z-[1] mg-avatar-4"><span class="text-[9px] font-bold">+2</span></div></div></div></div><div class="p-8 px-10 text-center pb-12 relative z-30 reveal-fade" style="transition-delay: 0.4s;"><p class="text-[15px] text-[#475569] leading-[1.6]"><strong class="text-[#0F172A] font-bold">Seamless Collaboration</strong> Assign tasks, share progress, and communicate effortlessly with your team.</p></div></div><div class="bg-gradient-to-b from-white to-[#D0E8FF] rounded-[4px] flex flex-col overflow-hidden h-[500px] border border-gray-100/80 reveal-up" style="transition-delay: 0.2s;"><div class="relative flex-grow flex items-center justify-center pt-8"><div class="absolute top-[100px] w-[260px] h-[100px] bg-[#DCFCE7]/80 rounded-[20px] filter blur-xl opacity-0 mg-ripple"></div><div class="relative z-10 w-[290px] bg-white rounded-[20px] p-6 border border-white/80 mt-10 mg-widget-react"><div class="flex items-center gap-3 mb-6"><div class="w-8 h-8 rounded-full bg-[#DCFCE7] flex items-center justify-center text-[#22C55E]"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"></path></svg></div><div><p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest leading-none mb-1">Goals</p><p class="text-[15px] font-bold text-gray-900 leading-none">Rona Zepri</p></div></div><div class="grid grid-cols-3 gap-3"><div class="bg-white border border-gray-100 shadow-sm rounded-[12px] p-3 text-center"><p class="text-[10px] text-gray-500 font-semibold mb-2">Task</p><p class="text-[16px] font-bold text-gray-900 leading-none inline-block mg-stat-pop">10<span class="text-[11px] text-gray-400 font-medium">/20</span></p></div><div class="bg-white border border-gray-100 shadow-sm rounded-[12px] p-3 text-center"><p class="text-[10px] text-gray-500 font-semibold mb-2">Time</p><p class="text-[16px] font-bold text-gray-900 leading-none inline-block mg-stat-pop">10h<span class="text-[11px] text-gray-400 font-medium">/20h</span></p></div><div class="bg-white border border-gray-100 shadow-sm rounded-[12px] p-3 text-center"><p class="text-[10px] text-gray-500 font-semibold mb-2">Projects</p><p class="text-[16px] font-bold text-gray-900 leading-none inline-block mg-stat-pop">5<span class="text-[11px] text-gray-400 font-medium">/10</span></p></div></div></div><div class="absolute bottom-6 right-10 drop-shadow-md z-20 opacity-0 mg-cursor"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.25 4.25L10.25 19.25L13.25 13.25L19.25 10.25L4.25 4.25Z" fill="black" stroke="white" stroke-width="2" stroke-linejoin="round"></path></svg></div></div><div class="p-8 px-10 text-center pb-12 relative z-30 reveal-fade" style="transition-delay: 0.5s;"><p class="text-[15px] text-[#475569] leading-[1.6]"><strong class="text-[#0F172A] font-bold">Real-Time Notifications</strong> Stay informed with instant alerts on task updates, deadlines, and team activities.</p></div></div></div></div></div>
+<script>
+  /* inspect guard, as on the site (src/lib/inspectGuard.js): no right-click menu, no quick DevTools / view-source keys;
+     text fields keep their menu; off on localhost, for anyone with localStorage 'cue-inspect' = '1', and for Cue+ members
+     (the page around the preview says so) */
+  (function () {
+    function skip() { try { if (window.parent !== window && window.parent.__cueInspectOk) return true; } catch (e) { /* another site's page */ } try { return /^(localhost|127\.0\.0\.1|.*\.local)$/.test(location.hostname) || localStorage.getItem('cue-inspect') === '1'; } catch (e) { return false; } }
+    addEventListener('contextmenu', function (e) { if (skip() || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'))) return; e.preventDefault(); }, true);
+    addEventListener('keydown', function (e) {
+      if (skip()) return;
+      var k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
+      if (k === 'f12' || (mod && e.shiftKey && 'ijc'.indexOf(k) > -1 && k) || (e.metaKey && e.altKey && 'ijcu'.indexOf(k) > -1 && k) || (mod && !e.shiftKey && k === 'u')) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  })();
+</script>
+<!--
+  The live page for components published from Admin (Live preview → Build → Publish). It runs the component's
+  compiled module from the "live" storage bucket: ?id=<library id>&v=<publish version>. Admin's own preview passes
+  ?src=<blob url> to run a build before it is published. React and any other package come from esm.sh.
+-->
+<script type="module">
+  const q = new URLSearchParams(location.search)
+  const id = q.get('id'), v = q.get('v') || '', blob = q.get('src')
+  const src = blob && blob.startsWith('blob:') ? blob
+    : /^[a-z0-9_-]+$/i.test(id || '') ? `${(window.CUE_STORAGE || 'https://rkinvrdjbmoozjzmqshn.supabase.co/storage/v1/object/public')}/live/${id}.js?v=${encodeURIComponent(v)}` : null
+  const fail = (msg) => { const r = document.getElementById('root'); r.innerHTML = ''; const p = document.createElement('p'); p.className = 'cue-run-error'; p.textContent = msg; r.appendChild(p); window.__cueRunError = msg }
+  // whole-page components: once it renders (however long its packages take), one at least as tall as the screen
+  // takes the full width; checked again as it settles and on resize
+  const fit = () => {
+    const r = document.getElementById('root'), el = r.firstElementChild
+    if (!el || r.classList.contains('cue-full')) return
+    const mh = parseFloat(getComputedStyle(el).minHeight) || 0
+    if (mh >= innerHeight - 1 || el.getBoundingClientRect().height >= innerHeight - 1) r.classList.add('cue-full')
+  }
+  const watch = () => {
+    const mo = new MutationObserver(fit)
+    mo.observe(document.getElementById('root'), { childList: true, subtree: true })
+    addEventListener('resize', fit)
+    addEventListener('load', fit)
+  }
+  if (!src) fail('No component to run.')
+  else { watch(); import(src).catch((e) => fail('This preview could not start. ' + (e && e.message ? e.message : ''))) }
+</script>
+<!-- Added to every live preview by build-live.mjs: the blue pointer from the videos in place of the system cursor
+     (mouse and trackpad only), and a soft tick and ring on each click. The pointer is a real CSS cursor, drawn by the
+     system like any cursor, so it moves with the mouse however busy the page is (a pointer drawn by script runs on
+     the page's main thread, which the library page and its previews share, and trailed behind); a cursor image also
+     keeps its size on screen however much the preview is scaled down. Where the component asks for the hand (its
+     own cursor: pointer for links, buttons, anything clickable; grab for anything to drag) the pointer becomes a
+     blue hand; in text fields the system's text cursor stays. -->
+<style>
+  html.cue-cur[data-cur="arrow"], html.cue-cur[data-cur="arrow"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 29.5 29.5'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.6' stdDeviation='1.4' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M4.6 3.1c-.6-.3-1.3.3-1 1l6 16.4c.3.7 1.3.7 1.5 0l2.2-6.2c.1-.3.4-.6.7-.7l6.2-2.2c.7-.2.7-1.2 0-1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto !important;
+  }
+  html.cue-cur[data-cur="hand"], html.cue-cur[data-cur="hand"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M7.6 4.3a1.6 1.6 0 0 1 3.2 0V9.6a1.4 1.4 0 0 1 2.8 0v.8a1.4 1.4 0 0 1 2.8 0v.8a1.3 1.3 0 0 1 2.6 0V15c0 3.6-2.6 6.5-6.2 6.5h-1.4c-2 0-3.3-.8-4.5-2.1L3.4 15.6a1.4 1.4 0 0 1 2.1-1.9l2.1 1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M10.8 9.8v3M13.6 10.6v2.6M16.4 11.4v2.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 9 3, pointer !important;
+  }
+  .cue-ring { position: fixed; z-index: 2147483646; pointer-events: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #3b6cf6; animation: cuering .5s ease-out forwards; }
+  @keyframes cuering { from { opacity: .8; transform: scale(.3); } to { opacity: 0; transform: scale(1.4); } }
+</style>
+<script>
+(function () {
+  // tell the page around the frame when the component is actually on screen (not just when the frame has loaded,
+  // which comes before a module has fetched its packages and rendered), so a card keeps its video until then
+  if (window.parent !== window) {
+    const t0 = Date.now();
+    const shown = () => {
+      if (window.__cueRunError) return 'cue-live-failed';
+      const r = document.getElementById('root');
+      const el = r && r.firstElementChild;
+      return el && r.getBoundingClientRect().height > 20 && el.getBoundingClientRect().height > 8 ? 'cue-live-ready' : '';
+    };
+    const look = () => {
+      const s = shown();
+      // two frames after it renders, so the first paint is done before the card swaps to it
+      if (s) requestAnimationFrame(() => requestAnimationFrame(() => { try { window.parent.postMessage({ type: s }, location.origin) } catch {} }));
+      else if (Date.now() - t0 < 20000) setTimeout(look, 50);
+    };
+    look();
+  }
+  // In a library card (?card) the wheel belongs to the library page, never to the component: hand every wheel
+  // turn to the page around the frame (its smooth scroll, or a plain scroll) before the component can catch it,
+  // so a card never stops the page from scrolling. Clicks, drags and hovers still reach the component.
+  if (/[?&]card\b/.test(location.search)) {
+    // (and a card shows what fits, never a scrollbar)
+    document.documentElement.style.overflow = 'hidden';
+    addEventListener('wheel', (e) => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      try {
+        const f = window.frameElement, P = window.parent;
+        const fwd = new P.WheelEvent('wheel', { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, bubbles: true, cancelable: true });
+        if (f && f.dispatchEvent(fwd)) P.scrollBy(e.deltaX, e.deltaY);
+      } catch {}
+    }, { capture: true, passive: false });
+  }
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const root = document.documentElement;
+  root.classList.add('cue-cur');
+  root.dataset.cur = 'arrow';
+  // which cursor the component itself asks for here: read with ours lifted for a moment (only when the pointer
+  // crosses into a new element, never on every move); a hand for anything clickable or draggable, the system's own
+  // cursor in text fields and for resize and the like, the blue arrow everywhere else
+  let over = null;
+  addEventListener('pointerover', (e) => {
+    const el = e.target;
+    if (el === over || !(el instanceof Element)) return;
+    over = el;
+    delete root.dataset.cur;
+    const asked = getComputedStyle(el).cursor;
+    const editable = el.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]),textarea,[contenteditable=""],[contenteditable=true]');
+    const next = /^(pointer|grab|grabbing)$/.test(asked) ? 'hand' : editable || !/^(auto|default)$/.test(asked) ? '' : 'arrow';
+    if (next) root.dataset.cur = next;
+  }, { capture: true, passive: true });
+
+  // a short, soft tick: a bright click on top of a low tap, made here so there is no file to load
+  let ctx = null;
+  const tick = () => {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const t = ctx.currentTime, out = ctx.createGain();
+      out.gain.value = 0.16; out.connect(ctx.destination);
+      const hi = ctx.createOscillator(), hg = ctx.createGain();
+      hi.type = 'triangle'; hi.frequency.setValueAtTime(2400, t); hi.frequency.exponentialRampToValueAtTime(1200, t + 0.03);
+      hg.gain.setValueAtTime(0.0001, t); hg.gain.exponentialRampToValueAtTime(0.5, t + 0.002); hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+      hi.connect(hg).connect(out); hi.start(t); hi.stop(t + 0.05);
+      const lo = ctx.createOscillator(), lg = ctx.createGain();
+      lo.type = 'sine'; lo.frequency.setValueAtTime(220, t); lo.frequency.exponentialRampToValueAtTime(110, t + 0.06);
+      lg.gain.setValueAtTime(0.0001, t); lg.gain.exponentialRampToValueAtTime(0.6, t + 0.003); lg.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+      lo.connect(lg).connect(out); lo.start(t); lo.stop(t + 0.08);
+    } catch {}
+  };
+  // the ring on a click, sized by the inverse of the preview's scale so it reads the same on screen (measured only
+  // here, on a click, never while the pointer moves)
+  addEventListener('pointerdown', (e) => {
+    let scale = 1;
+    try { const f = window.frameElement; if (f) scale = Math.max(0.1, f.getBoundingClientRect().width / innerWidth) } catch {}
+    const r = document.createElement('span'), s = 34 / scale;
+    r.className = 'cue-ring'; r.style.width = r.style.height = s + 'px';
+    r.style.left = e.clientX - s / 2 + 'px'; r.style.top = e.clientY - s / 2 + 'px'; r.style.borderWidth = 2 / scale + 'px';
+    document.body.appendChild(r); setTimeout(() => r.remove(), 600);
+    tick();
+  }, true);
+})();
+</script>
+
+
+</body></html>

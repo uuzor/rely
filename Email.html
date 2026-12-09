@@ -1,0 +1,353 @@
+<html lang="en" class="cue-cur" data-cur="arrow"><script src="chrome-extension://oljchdcgmibnjbbopolafbjncfhdacjb/inpage.js"></script><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue — live preview</title>
+<!-- React for every compiled preview (src/lib/liveCompile.js, REACT): fetched alongside the component's module
+     instead of after it, which was most of the wait before a preview appeared -->
+<link rel="preconnect" href="https://esm.sh" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/jsx-runtime" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/client" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/es2022/react.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react@18.3.1/es2022/jsx-runtime.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/es2022/client.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/react-dom@18.3.1/es2022/react-dom.mjs" crossorigin="">
+<link rel="modulepreload" href="https://esm.sh/scheduler@0.23.2/es2022/scheduler.mjs" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #f3f3f2; }
+  #root { min-height: 100vh; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+  /* on a phone the component is the screen: it starts at the top and runs nearly edge to edge, as an app does,
+     instead of floating small in the middle of a padded page */
+  @media (max-width: 520px) { #root { place-items: start center; padding: 12px 10px 28px; } }
+  .cue-run-error { font: 500 13px Inter, sans-serif; color: #8a8984; }
+  /* a component that is a whole page (it fills the screen's height with its own background) gets the whole page,
+     as on its video, instead of shrinking to its content in the middle of this one */
+  #root.cue-full { display: block; padding: 0; }
+  #root.cue-full > :first-child { width: 100%; box-sizing: border-box; }
+</style>
+<link id="sai-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"></head>
+<body>
+<div id="root" class="cue-full"><div class="sai sai-bd" style="--sa-page: #f7f6f3; --sa-card: #ffffff; --sa-line: #ecebe7; --sa-line2: #f0efeb; --sa-ink: #161616; --sa-ink2: #3a3a38; --sa-sub: #85847f; --sa-faint: #b4b3ad; --sa-hover: #f3f2ef; --sa-press: #ebeae6; --sa-sel: #dfe3ff; --sa-ai: #4a5cff; --sa-add: #e7eaff; --sa-addInk: #2a3bd8; --sa-foot: #fbfbfa; --sa-mention: #fde8d4; --sa-mentionInk: #7a3d0a; --sa-chip: #f1f0ec; --sa-red: #e5484d; --sa-link: #2a3bd8; --sa-btn: #0c0c0c; --sa-btnInk: #ffffff; --sa-font: Inter, system-ui, sans-serif; --sa-max: 820px;"><style>/* kit-shield: undo Tailwind preflight inside the component (Kit) */
+:where(.sai) { line-height: normal; color: CanvasText; tab-size: 8; font-feature-settings: normal; font-variation-settings: normal; -webkit-text-size-adjust: auto; -webkit-tap-highlight-color: initial; }
+:where(.sai) :where(*), :where(.sai) :where(*)::before, :where(.sai) :where(*)::after { box-sizing: revert; margin: revert; padding: revert; border-width: revert; border-style: revert; border-color: revert; outline-color: revert; }
+:where(.sai) :where(ol, ul, menu) { list-style: revert; }
+:where(.sai) :where(h1, h2, h3, h4, h5, h6) { font-size: revert; font-weight: revert; }
+:where(.sai) :where(a) { color: revert; text-decoration: revert; }
+:where(.sai) :where(b, strong) { font-weight: revert; }
+:where(.sai) :where(small, sub, sup) { font-size: revert; }
+:where(.sai) :where(code, kbd, samp, pre) { font-family: revert; font-size: revert; font-feature-settings: revert; font-variation-settings: revert; }
+:where(.sai) :where(img, svg, video, canvas, audio, iframe, embed, object) { display: revert; vertical-align: revert; }
+:where(.sai) :where(img, video) { max-width: revert; height: revert; }
+:where(.sai) :where(button, input, select, optgroup, textarea) { font: revert; letter-spacing: revert; color: revert; border-radius: revert; background-color: revert; opacity: revert; }
+:where(.sai) :where(button, input[type="button"], input[type="reset"], input[type="submit"]) { appearance: revert; }
+:where(.sai) :where(textarea) { resize: revert; }
+:where(.sai) :where(table) { text-indent: revert; border-color: revert; border-collapse: revert; }
+:where(.sai) :where(summary) { display: revert; }
+:where(.sai) ::placeholder { color: revert; opacity: revert; }
+.sai { width: 100%; box-sizing: border-box; font-family: var(--sa-font); color: var(--sa-ink); -webkit-font-smoothing: antialiased; position: relative; }
+.sai.sai-bd { background: var(--sa-page); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 56px 20px; overflow-x: clip; }
+.sai *, .sai *::before, .sai *::after { box-sizing: border-box; }
+:where(.sai) button { font: inherit; color: inherit; }
+.sai svg { display: block; flex: none; }
+.sa-card { width: 100%; max-width: var(--sa-max); margin: 0 auto; background: var(--sa-card); border: 1px solid var(--sa-line); border-radius: 26px; position: relative; transition: max-width .35s cubic-bezier(.2,.8,.2,1); }
+.sa-card.wide { max-width: calc(var(--sa-max) + 220px); }
+.sa-win { display: flex; justify-content: flex-end; gap: 4px; padding: 18px 20px 0; }
+.sa-ib { width: 36px; height: 36px; border-radius: 10px; border: 0; background: none; color: var(--sa-sub); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; transition: background .15s, color .15s; }
+.sa-ib:hover { background: var(--sa-hover); color: var(--sa-ink); }
+.sa-ib.on { background: var(--sa-press); color: var(--sa-ink); }
+.sa-inner { padding: 4px 40px 0; }
+.sa-row { display: flex; align-items: center; gap: 14px; min-height: 64px; border-bottom: 1px solid var(--sa-line); font-size: 17px; position: relative; }
+.sa-lab { color: var(--sa-sub); width: 64px; flex: none; }
+.sa-from { white-space: nowrap; min-width: 0; display: flex; align-items: center; gap: 12px; border: 0; background: none; padding: 6px 8px 6px 4px; margin-left: -4px; border-radius: 10px; cursor: pointer; font-size: 17px; }
+.sa-from:hover { background: var(--sa-hover); }
+.sa-from svg { color: var(--sa-sub); }
+.sa-av { width: 30px; height: 30px; border-radius: 9px; font-size: 12.5px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.sa-cc { margin-left: auto; display: flex; gap: 4px; }
+.sa-tb { border: 0; background: none; color: var(--sa-sub); font-size: 16px; padding: 6px 8px; border-radius: 8px; cursor: pointer; }
+.sa-tb:hover { background: var(--sa-hover); color: var(--sa-ink); }
+.sa-tb.on { color: var(--sa-ink); }
+.sa-row input { flex: 1; border: 0; outline: 0; background: none; font: 17px var(--sa-font); color: var(--sa-ink); min-width: 0; padding: 1px 2px; }
+.sa-row input::placeholder { color: var(--sa-faint); }
+.sa-subj input { font-weight: 500; font-size: 18px; }
+.sa-count { color: var(--sa-faint); font-size: 14px; font-variant-numeric: tabular-nums; }
+.sa-count.low { color: var(--sa-red); }
+.sa-ed { padding: 26px 0 8px; min-height: 230px; outline: none; font-size: 18px; line-height: 1.72; color: var(--sa-ink2); letter-spacing: -0.006em; word-wrap: break-word; }
+.sa-ed p, .sa-ed h3, .sa-ed blockquote, .sa-ed ul { margin: 0 0 18px; padding: 0; }
+.sa-ed h3 { font-size: 22px; font-weight: 600; color: var(--sa-ink); letter-spacing: -0.015em; line-height: 1.4; }
+.sa-ed blockquote { border-left: 2px solid var(--sa-line); padding-left: 16px; color: var(--sa-sub); }
+.sa-ed ul { padding-left: 22px; list-style: disc; }
+.sa-ed b, .sa-ed strong { color: var(--sa-ink); font-weight: 600; }
+.sa-ed a { color: var(--sa-link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.sa-ed ::selection { background: var(--sa-sel); }
+.sa-ed .sa-at { background: var(--sa-mention); color: var(--sa-mentionInk); border-radius: 7px; padding: 1px 6px; white-space: nowrap; }
+.sa-ed .sa-at.date { background: var(--sa-chip); color: var(--sa-ink2); }
+.sa-ed .sa-typo { background-image: linear-gradient(90deg, var(--sa-red) 55%, transparent 55%); background-size: 6px 1.5px; background-repeat: repeat-x; background-position: 0 100%; padding-bottom: 1px; cursor: pointer; }
+.sa-ed mark.sa-hold { background: var(--sa-sel); color: inherit; border-radius: 3px; }
+.sa-ed mark.sa-hold.dim { color: var(--sa-faint); background: transparent; text-decoration: line-through; text-decoration-color: var(--sa-faint); }
+.sa-ed .sa-fresh { background: var(--sa-add); border-radius: 3px; transition: background 1.6s ease .9s; }
+.sa-ed .sa-fresh.done { background: transparent; }
+.sa-w { animation: sa-in .42s cubic-bezier(.2,.8,.2,1) both; }
+.sa-files { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 0 26px; }
+.sa-file { display: flex; align-items: center; gap: 12px; padding: 6px 8px 6px 6px; margin-left: -6px; border-radius: 12px; font-size: 15.5px; }
+.sa-file:hover { background: var(--sa-hover); }
+.sa-fic { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--sa-line); display: flex; align-items: center; justify-content: center; background: var(--sa-card); color: var(--sa-sub); }
+.sa-nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
+.sa-sz { color: var(--sa-sub); margin-left: -4px; white-space: nowrap; }
+.sa-x { opacity: 0; width: 24px; height: 24px; border: 0; background: none; color: var(--sa-sub); border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.sa-file:hover .sa-x, .sa-x:focus-visible { opacity: 1; }
+.sa-x:hover { background: var(--sa-press); color: var(--sa-ink); }
+.sa-foot { display: flex; align-items: center; gap: 4px; padding: 18px 24px 18px 28px; background: var(--sa-foot); border-top: 1px solid var(--sa-line2); border-radius: 0 0 26px 26px; }
+.sa-sp { flex: 1; }
+.sa-send { display: flex; align-items: center; height: 50px; border-radius: 14px; background: var(--sa-btn); color: var(--sa-btnInk); margin-left: 12px; overflow: hidden; }
+.sa-send button { border: 0; background: none; color: inherit; cursor: pointer; height: 100%; }
+.sa-go { white-space: nowrap; padding: 0 20px 0 22px; font-size: 17px; font-weight: 500; }
+.sa-send .sa-cal { padding: 0 14px; border-left: 1px solid rgba(255,255,255,.18); display: flex; align-items: center; }
+.sa-send button:hover { background: rgba(255,255,255,.08); }
+.sa-tip { position: absolute; transform: translate(-50%, -100%); background: #1c1c1c; color: #fff; font-size: 13.5px; padding: 6px 10px; border-radius: 8px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .12s; z-index: 30; }
+.sa-tip.on { opacity: 1; }
+.sa-fmt { position: absolute; left: 0; top: 0; z-index: 8; display: flex; align-items: center; gap: 2px; padding: 4px; background: var(--sa-card); border: 1px solid var(--sa-line); border-radius: 13px; opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .16s ease, transform .2s cubic-bezier(.2,.8,.2,1); }
+.sa-fmt.on, .sa-fmt.linking { opacity: 1; transform: none; pointer-events: auto; }
+.sa-tools { display: flex; align-items: center; gap: 2px; }
+.sa-fb { height: 36px; min-width: 36px; border: 0; background: none; border-radius: 9px; color: var(--sa-ink2); display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; padding: 0 8px; font-size: 16px; }
+.sa-fb:hover { background: var(--sa-hover); }
+.sa-fb.on { background: var(--sa-press); color: var(--sa-ink); }
+.sa-fb.ai { color: var(--sa-ai); }
+.sa-vr { width: 1px; height: 20px; background: var(--sa-line); margin: 0 4px; }
+.sa-linkin { display: none; align-items: center; gap: 8px; padding: 0 6px 0 10px; height: 36px; color: var(--sa-sub); }
+.sa-fmt.linking .sa-tools { display: none; }
+.sa-fmt.linking .sa-linkin { display: flex; }
+.sa-linkin input { border: 0; outline: 0; font: 15px var(--sa-font); width: 230px; background: none; color: var(--sa-ink); padding: 0; }
+.sa-pop { position: absolute; left: 0; top: 0; z-index: 9; background: var(--sa-card); border: 1px solid var(--sa-line); border-radius: 12px; padding: 5px; min-width: 190px; display: none; }
+.sa-pop.on { display: block; }
+.sa-pi { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 8px; font-size: 15px; cursor: pointer; color: var(--sa-ink2); border: 0; background: none; width: 100%; text-align: left; }
+.sa-pi:hover { background: var(--sa-hover); color: var(--sa-ink); }
+.sa-pi .k { margin-left: auto; color: var(--sa-faint); font-size: 13px; }
+.sa-pi.fix, .sa-pi.strong { font-weight: 600; color: var(--sa-ink); }
+.sa-ph { font-size: 12.5px; color: var(--sa-faint); padding: 6px 10px 4px; }
+.sa-emo { display: grid; grid-template-columns: repeat(6, 36px); gap: 2px; padding: 2px; }
+.sa-emo button { width: 36px; height: 36px; border: 0; background: none; border-radius: 8px; font-size: 19px; cursor: pointer; padding: 0; }
+.sa-emo button:hover { background: var(--sa-hover); }
+.sa-panel { position: absolute; left: 0; top: 0; z-index: 10; width: 380px; display: flex; flex-direction: column; background: var(--sa-card); border: 1px solid var(--sa-line); border-radius: 16px; overflow: hidden; opacity: 0; transform: translateY(-4px) scale(.985); transform-origin: top left; pointer-events: none; visibility: hidden; transition: opacity .16s ease, transform .24s cubic-bezier(.2,.8,.2,1), visibility 0s .24s; }
+.sa-panel.on { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .16s ease, transform .24s cubic-bezier(.2,.8,.2,1); }
+.sa-panel.up { transform-origin: bottom left; }
+.sa-menu { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+.sa-ask { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--sa-line2); flex: none; color: var(--sa-ai); }
+.sa-ask input { flex: 1; border: 0; outline: 0; background: none; font: 15.5px var(--sa-font); color: var(--sa-ink); min-width: 0; padding: 0; }
+.sa-ask input::placeholder, .sa-follow input::placeholder { color: var(--sa-faint); }
+.sa-kbd { font: 500 12px var(--sa-font); color: var(--sa-sub); background: var(--sa-chip); border-radius: 6px; padding: 2px 7px; flex: none; }
+.sa-list { padding: 6px; min-height: 0; overflow: auto; scrollbar-width: none; display: flex; flex-direction: column; }
+.sa-list::-webkit-scrollbar { display: none; }
+.sa-list.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 36px), transparent); mask-image: linear-gradient(#000 calc(100% - 36px), transparent); }
+.sa-group { font-size: 12.5px; color: var(--sa-faint); padding: 8px 10px 4px; font-weight: 500; flex: none; }
+.sa-item { display: flex; align-items: center; gap: 12px; height: 38px; flex: none; padding: 0 10px; border-radius: 9px; font-size: 15px; cursor: pointer; color: var(--sa-ink2); border: 0; background: none; width: 100%; text-align: left; }
+.sa-item svg { color: var(--sa-sub); }
+.sa-item .r { margin-left: auto; color: var(--sa-faint); display: flex; }
+.sa-item.act { background: var(--sa-hover); color: var(--sa-ink); }
+.sa-item.act svg { color: var(--sa-ink); }
+.sa-item.danger, .sa-item.danger svg { color: var(--sa-red); }
+.sa-sep { height: 1px; background: var(--sa-line2); margin: 6px 4px; flex: none; }
+.sa-back { display: flex; align-items: center; gap: 8px; height: 34px; flex: none; padding: 0 10px; font-size: 13.5px; color: var(--sa-sub); cursor: pointer; border-radius: 8px; border: 0; background: none; width: 100%; text-align: left; }
+.sa-back:hover { background: var(--sa-hover); color: var(--sa-ink); }
+.sa-res { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+.sa-rhead { display: flex; align-items: center; gap: 8px; padding: 14px 16px 0; font-size: 13px; color: var(--sa-sub); font-weight: 500; flex: none; }
+.sa-rhead .st { margin-left: auto; display: flex; align-items: center; gap: 6px; color: var(--sa-faint); font-weight: 400; }
+.sa-rhead .st i { width: 6px; height: 6px; border-radius: 50%; background: var(--sa-ai); animation: sa-pulse 1s ease-in-out infinite; }
+.sa-rhead .st.done i { animation: none; background: #30a46c; }
+.sa-rhead .st.err i { animation: none; background: var(--sa-red); }
+.sa-out { flex: 1 1 auto; min-height: 56px; padding: 10px 16px 16px; font-size: 16.5px; line-height: 1.65; color: var(--sa-ink2); max-height: 240px; overflow: auto; scrollbar-width: none; }
+.sa-out::-webkit-scrollbar { display: none; }
+.sa-pb { display: block; height: 10px; }
+.sa-add { background: var(--sa-add); color: var(--sa-addInk); border-radius: 4px; padding: 0 2px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.sa-caret { display: inline-block; width: 2px; height: 1em; background: var(--sa-ai); vertical-align: -2px; margin-left: 2px; animation: sa-blink .9s steps(2) infinite; }
+.sa-acts { display: flex; align-items: center; gap: 6px; padding: 10px 10px 10px 14px; border-top: 1px solid var(--sa-line2); flex: none; }
+.sa-b { height: 34px; padding: 0 12px; border-radius: 9px; border: 0; background: none; color: var(--sa-ink); font: 500 14px var(--sa-font); cursor: pointer; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.sa-b:hover { background: var(--sa-hover); }
+.sa-b.main { background: var(--sa-btn); color: var(--sa-btnInk); }
+.sa-b.main:hover { opacity: .88; }
+.sa-b.main .sa-kbd { background: rgba(255,255,255,.16); color: inherit; }
+.sa-b:disabled { opacity: .4; pointer-events: none; }
+.sa-b.icon { width: 34px; padding: 0; justify-content: center; color: var(--sa-sub); }
+.sa-b.icon:hover { color: var(--sa-ink); }
+.sa-follow { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--sa-line2); flex: none; color: var(--sa-faint); }
+.sa-follow input { flex: 1; border: 0; outline: 0; background: none; font: 14.5px var(--sa-font); color: var(--sa-ink); padding: 0; min-width: 0; }
+.sa-toast { white-space: nowrap; position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 10px); opacity: 0; background: var(--sa-btn); color: var(--sa-btnInk); font-size: 14px; padding: 10px 10px 10px 16px; border-radius: 12px; display: flex; align-items: center; gap: 12px; transition: opacity .2s, transform .25s cubic-bezier(.2,.8,.2,1); pointer-events: none; z-index: 40; min-height: 40px; }
+.sa-toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.sa-toast button { border: 0; background: rgba(255,255,255,.14); color: inherit; font: 500 13px var(--sa-font); padding: 5px 10px; border-radius: 7px; cursor: pointer; }
+.sa-card.min .sa-inner, .sa-card.min .sa-foot { display: none; }
+.sa-card.min .sa-win { padding-bottom: 18px; }
+.sa-mint { position: absolute; left: 40px; top: 25px; font-size: 16px; font-weight: 500; }
+.sa-closed { text-align: center; color: var(--sa-sub); font-size: 15px; }
+.sa-closed button { margin-top: 12px; border: 1px solid var(--sa-line); background: var(--sa-card); border-radius: 10px; padding: 9px 16px; cursor: pointer; font-size: 15px; color: var(--sa-ink); }
+@keyframes sa-in { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
+@keyframes sa-pulse { 50% { opacity: .35; } }
+@keyframes sa-blink { 50% { opacity: 0; } }
+@media (max-width: 640px) {
+  .sai.sai-bd { padding: 20px 12px; }
+  .sa-card { border-radius: 22px; }
+  .sa-inner { padding: 0 20px; }
+  .sa-win { padding: 12px 12px 0; }
+  .sa-wideb { display: none; }
+  .sa-row { font-size: 16px; min-height: 56px; gap: 10px; }
+  .sa-lab { width: auto; }
+  .sa-from { font-size: 16px; gap: 8px; }
+  .sa-tb { font-size: 15px; padding: 6px; }
+  .sa-subj input { font-size: 17px; }
+  .sa-ed { font-size: 17px; padding-top: 20px; }
+  .sa-nm { max-width: 150px; }
+  .sa-foot { padding: 12px 12px 12px 14px; gap: 0; border-radius: 0 0 22px 22px; }
+  .sa-foot .sa-ib { width: 34px; }
+  .sa-send { height: 44px; border-radius: 12px; margin-left: 8px; }
+  .sa-go { padding: 0 14px 0 16px; font-size: 15.5px; }
+  .sa-send .sa-cal { padding: 0 11px; }
+  .sa-panel { width: calc(100% - 24px); }
+  .sa-fb { min-width: 32px; padding: 0 6px; }
+}
+</style><div class="sa-card"><div class="sa-win"><button type="button" class="sa-ib" aria-label="Minimise"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3.5 12.5h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button><button type="button" class="sa-ib sa-wideb" aria-label="Expand"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5L9 7M2.5 13.5L7 9" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button type="button" class="sa-ib on" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path></svg></button></div><div class="sa-inner"><div class="sa-row"><span class="sa-lab">From:</span><button type="button" class="sa-from" data-pop="true"><span class="sa-av" style="background: rgb(233, 228, 255); color: rgb(75, 63, 179);">MR</span><span>Maya Rao</span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><div class="sa-cc"><button type="button" class="sa-tb">Cc</button><button type="button" class="sa-tb">Bcc</button></div></div><div class="sa-row sa-subj"><input maxlength="80" aria-label="Subject" value="Launch moves to next Thursday"><span class="sa-count">51</span></div><div class="sa-ed" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true"><p>Hey <span class="sa-at" contenteditable="false">@Studio team</span></p><p>I just wanted to quickly let you know that we are going to move the launch to next Thursday. Honestly the onboarding flow is not really ready yet and I think we need a few more days to fix it properly.</p><p><span class="sa-typo" data-fix="It's">Its</span> not a big change for most of you. If your work is done, you <span class="sa-typo" data-fix="don't">dont</span> have to do anything. If you are waiting on design, we will <span class="sa-typo" data-fix="receive">recieve</span> the final screens by <span class="sa-at date" contenteditable="false">@Monday</span>.</p><p>Thanks for being so patient with this, it really means a lot.</p></div><div class="sa-files"><div class="sa-file"><span class="sa-fic"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 2.5h5l3.5 3.5v8.5a1 1 0 0 1-1 1h-7.5a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"></path><path d="M10 2.5V6h3.5" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round"></path></svg></span><span class="sa-nm">onboarding-flow-v3.pdf</span><span class="sa-sz">2.4 MB</span><button type="button" class="sa-x" aria-label="Remove file"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div><div class="sa-foot"><button type="button" class="sa-ib" data-tip="Discard draft" aria-label="Discard draft"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M4 5.5h12M8 5.5V4h4v1.5M6 5.5l.7 10a1.3 1.3 0 0 0 1.3 1.2h4a1.3 1.3 0 0 0 1.3-1.2l.7-10M8.5 8.5v5M11.5 8.5v5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><button type="button" class="sa-ib" data-pop="true" data-tip="More" aria-label="More"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="4" r="1.5" fill="currentColor"></circle><circle cx="9" cy="9" r="1.5" fill="currentColor"></circle><circle cx="9" cy="14" r="1.5" fill="currentColor"></circle></svg></button><span class="sa-sp"></span><button type="button" class="sa-ib" data-pop="true" data-tip="Use template" aria-label="Use template"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="4.5" y="3" width="11" height="14" rx="2.5" stroke="currentColor" stroke-width="1.5" fill="none"></rect><path d="M7.5 7h5M7.5 10h5M7.5 13h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg></button><button type="button" class="sa-ib" data-pop="true" data-tip="Emoji" aria-label="Emoji"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5" fill="none"></circle><circle cx="7.6" cy="8.4" r="1" fill="currentColor"></circle><circle cx="12.4" cy="8.4" r="1" fill="currentColor"></circle><path d="M7 11.8c.8 1.1 1.8 1.6 3 1.6s2.2-.5 3-1.6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"></path></svg></button><button type="button" class="sa-ib" data-tip="Attach a file" aria-label="Attach a file"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M15.5 9.5l-5.6 5.6a3.5 3.5 0 0 1-5-5l6-6a2.3 2.3 0 0 1 3.3 3.3l-6 6a1.2 1.2 0 0 1-1.7-1.7l5.4-5.4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><input type="file" hidden="" multiple=""><div class="sa-send"><button type="button" class="sa-go">Send now</button><button type="button" class="sa-cal" data-pop="true" aria-label="Schedule"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="3.5" y="4.5" width="13" height="12" rx="2.5" stroke="currentColor" stroke-width="1.5" fill="none"></rect><path d="M3.5 8.5h13M7 3v3M13 3v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="7.5" cy="11.5" r=".9" fill="currentColor"></circle><circle cx="10" cy="11.5" r=".9" fill="currentColor"></circle><circle cx="12.5" cy="11.5" r=".9" fill="currentColor"></circle><circle cx="7.5" cy="14" r=".9" fill="currentColor"></circle><circle cx="10" cy="14" r=".9" fill="currentColor"></circle></svg></button></div></div><div class="sa-fmt"><div class="sa-tools"><button type="button" class="sa-fb" data-pop="true"><span>Text</span><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><span class="sa-vr"></span><button type="button" class="sa-fb" aria-label="Bold"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 3.5h4.6a3 3 0 0 1 0 6H5zM5 9.5h5.4a3 3 0 0 1 0 6H5z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"></path></svg></button><button type="button" class="sa-fb" aria-label="Italic"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M8 3.5h6M4 14.5h6M11 3.5l-4 11" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg></button><button type="button" class="sa-fb" aria-label="Underline"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 3v5.5a4 4 0 0 0 8 0V3M4 15.5h10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg></button><button type="button" class="sa-fb" aria-label="Strikethrough"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3.5 9h11M12.5 5.2C12 4 10.7 3.3 9 3.3c-2 0-3.4 1-3.4 2.5 0 .9.5 1.6 1.4 2M5.6 12.6c.5 1.3 1.8 2.1 3.6 2.1 2.1 0 3.5-1 3.5-2.6 0-.6-.2-1.1-.6-1.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg></button><span class="sa-vr"></span><button type="button" class="sa-fb" aria-label="Link"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M7.5 10.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2l-.8.8M10.5 7.5a3 3 0 0 0-4.2 0L4 9.8A3 3 0 0 0 8.2 14l.8-.8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg></button><button type="button" class="sa-fb ai" aria-label="Edit with AI"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="4" cy="9" r="1.5" fill="currentColor"></circle><circle cx="9" cy="9" r="1.5" fill="currentColor"></circle><circle cx="14" cy="9" r="1.5" fill="currentColor"></circle></svg></button></div><div class="sa-linkin"><svg width="16" height="16" viewBox="0 0 18 18"><path d="M7.5 10.5a3 3 0 0 0 4.2 0l2.3-2.3a3 3 0 0 0-4.2-4.2l-.8.8M10.5 7.5a3 3 0 0 0-4.2 0L4 9.8A3 3 0 0 0 8.2 14l.8-.8" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg><input placeholder="Paste a link and press Enter" aria-label="Link"></div></div><div class="sa-pop"><button type="button" class="sa-pi">Text</button><button type="button" class="sa-pi strong">Heading</button><button type="button" class="sa-pi">Quote</button><button type="button" class="sa-pi">• List</button></div><div class="sa-pop"><button type="button" class="sa-pi fix"></button><button type="button" class="sa-pi">Ignore</button></div><div class="sa-pop"><div class="sa-ph">Send as</div><button type="button" class="sa-pi">Maya Rao</button><button type="button" class="sa-pi">Studio team</button></div><div class="sa-pop"><button type="button" class="sa-pi">Remove formatting</button><button type="button" class="sa-pi">Check spelling<span class="k">3</span></button><button type="button" class="sa-pi">Copy the whole email</button></div><div class="sa-pop"><div class="sa-emo"><button type="button">👋</button><button type="button">🙏</button><button type="button">🚀</button><button type="button">✅</button><button type="button">🎉</button><button type="button">💪</button><button type="button">🙂</button><button type="button">👀</button><button type="button">🔥</button><button type="button">📌</button><button type="button">⏳</button><button type="button">❤️</button></div></div><div class="sa-pop"><div class="sa-ph">Send later</div><button type="button" class="sa-pi">Tomorrow morning<span class="k">9:00</span></button><button type="button" class="sa-pi">Tomorrow afternoon<span class="k">14:00</span></button><button type="button" class="sa-pi">Monday morning<span class="k">9:00</span></button></div><div class="sa-pop"><div class="sa-ph">Templates</div><button type="button" class="sa-pi">Weekly update</button><button type="button" class="sa-pi">Thanks and next steps</button><button type="button" class="sa-pi">Quick reschedule</button></div><div class="sa-panel" role="dialog" aria-label="Edit with AI" aria-hidden="true"><div class="sa-menu"><div class="sa-ask"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.4 3.6a2 2 0 0 0 1.1 1.1L14 7.6l-3.5 1.4a2 2 0 0 0-1.1 1.1L8 13.7l-1.4-3.6a2 2 0 0 0-1.1-1.1L2 7.6l3.5-1.4a2 2 0 0 0 1.1-1.1z" fill="currentColor"></path></svg><input placeholder="Ask AI to edit…" autocomplete="off" tabindex="-1"><span class="sa-kbd">↵</span></div><div class="sa-list"><div class="sa-group">Edit with AI</div><button type="button" class="sa-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.5h9l-2.5-2.5M13.5 10.5h-9l2.5 2.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Rephrase</span></button><button type="button" class="sa-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5h10M3 8h6M3 11h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><span>Make shorter</span></button><button type="button" class="sa-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M3 7h10M3 10h10M3 13h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg><span>Make longer</span></button><button type="button" class="sa-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Fix spelling &amp; grammar</span></button><button type="button" class="sa-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5" fill="none"></circle><path d="M5.8 9.5c.6.8 1.3 1.1 2.2 1.1s1.6-.3 2.2-1.1" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"></path></svg><span>Simplify</span></button><button type="button" class="sa-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 9.5c1.5-3 3-3 4.5 0s3 3 4.5 0M2.5 6c1.5-3 3-3 4.5 0s3 3 4.5 0" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"></path></svg><span>Change tone</span><span class="r"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button><div class="sa-sep"></div><button type="button" class="sa-item"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"></rect><path d="M3 10.5V4.5A1.5 1.5 0 0 1 4.5 3h6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"></path></svg><span>Copy</span></button><button type="button" class="sa-item danger"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4.5h9M6.5 4.5V3h3v1.5M5 4.5l.6 8.2a1 1 0 0 0 1 .8h2.8a1 1 0 0 0 1-.8l.6-8.2" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Delete</span></button></div></div></div><div class="sa-tip"></div></div><div class="sa-toast" role="status"><span></span></div></div></div>
+<script>
+  /* inspect guard, as on the site (src/lib/inspectGuard.js): no right-click menu, no quick DevTools / view-source keys;
+     text fields keep their menu; off on localhost, for anyone with localStorage 'cue-inspect' = '1', and for Cue+ members
+     (the page around the preview says so) */
+  (function () {
+    function skip() { try { if (window.parent !== window && window.parent.__cueInspectOk) return true; } catch (e) { /* another site's page */ } try { return /^(localhost|127\.0\.0\.1|.*\.local)$/.test(location.hostname) || localStorage.getItem('cue-inspect') === '1'; } catch (e) { return false; } }
+    addEventListener('contextmenu', function (e) { if (skip() || (e.target.closest && e.target.closest('input,textarea,select,[contenteditable]'))) return; e.preventDefault(); }, true);
+    addEventListener('keydown', function (e) {
+      if (skip()) return;
+      var k = (e.key || '').toLowerCase(), mod = e.ctrlKey || e.metaKey;
+      if (k === 'f12' || (mod && e.shiftKey && 'ijc'.indexOf(k) > -1 && k) || (e.metaKey && e.altKey && 'ijcu'.indexOf(k) > -1 && k) || (mod && !e.shiftKey && k === 'u')) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  })();
+</script>
+<!--
+  The live page for components published from Admin (Live preview → Build → Publish). It runs the component's
+  compiled module from the "live" storage bucket: ?id=<library id>&v=<publish version>. Admin's own preview passes
+  ?src=<blob url> to run a build before it is published. React and any other package come from esm.sh.
+-->
+<script type="module">
+  const q = new URLSearchParams(location.search)
+  const id = q.get('id'), v = q.get('v') || '', blob = q.get('src')
+  const src = blob && blob.startsWith('blob:') ? blob
+    : /^[a-z0-9_-]+$/i.test(id || '') ? `https://rkinvrdjbmoozjzmqshn.supabase.co/storage/v1/object/public/live/${id}.js?v=${encodeURIComponent(v)}` : null
+  const fail = (msg) => { const r = document.getElementById('root'); r.innerHTML = ''; const p = document.createElement('p'); p.className = 'cue-run-error'; p.textContent = msg; r.appendChild(p); window.__cueRunError = msg }
+  // whole-page components: once it renders (however long its packages take), one at least as tall as the screen
+  // takes the full width; checked again as it settles and on resize
+  const fit = () => {
+    const r = document.getElementById('root'), el = r.firstElementChild
+    if (!el || r.classList.contains('cue-full')) return
+    const mh = parseFloat(getComputedStyle(el).minHeight) || 0
+    if (mh >= innerHeight - 1 || el.getBoundingClientRect().height >= innerHeight - 1) r.classList.add('cue-full')
+  }
+  const watch = () => {
+    const mo = new MutationObserver(fit)
+    mo.observe(document.getElementById('root'), { childList: true, subtree: true })
+    addEventListener('resize', fit)
+    addEventListener('load', fit)
+  }
+  if (!src) fail('No component to run.')
+  else { watch(); import(src).catch((e) => fail('This preview could not start. ' + (e && e.message ? e.message : ''))) }
+</script>
+<!-- Added to every live preview by build-live.mjs: the blue pointer from the videos in place of the system cursor
+     (mouse and trackpad only), and a soft tick and ring on each click. The pointer is a real CSS cursor, drawn by the
+     system like any cursor, so it moves with the mouse however busy the page is (a pointer drawn by script runs on
+     the page's main thread, which the library page and its previews share, and trailed behind); a cursor image also
+     keeps its size on screen however much the preview is scaled down. Where the component asks for the hand (its
+     own cursor: pointer for links, buttons, anything clickable; grab for anything to drag) the pointer becomes a
+     blue hand; in text fields the system's text cursor stays. -->
+<style>
+  html.cue-cur[data-cur="arrow"], html.cue-cur[data-cur="arrow"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 29.5 29.5'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.6' stdDeviation='1.4' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M4.6 3.1c-.6-.3-1.3.3-1 1l6 16.4c.3.7 1.3.7 1.5 0l2.2-6.2c.1-.3.4-.6.7-.7l6.2-2.2c.7-.2.7-1.2 0-1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto !important;
+  }
+  html.cue-cur[data-cur="hand"], html.cue-cur[data-cur="hand"] * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'%3E%3Cdefs%3E%3Cfilter id='s' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='1.2' stdDeviation='1' flood-color='%232554dc' flood-opacity='.45'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23s)' d='M7.6 4.3a1.6 1.6 0 0 1 3.2 0V9.6a1.4 1.4 0 0 1 2.8 0v.8a1.4 1.4 0 0 1 2.8 0v.8a1.3 1.3 0 0 1 2.6 0V15c0 3.6-2.6 6.5-6.2 6.5h-1.4c-2 0-3.3-.8-4.5-2.1L3.4 15.6a1.4 1.4 0 0 1 2.1-1.9l2.1 1.5z' fill='%233b6cf6' stroke='%23fff' stroke-width='1.3' stroke-linejoin='round'/%3E%3Cpath d='M10.8 9.8v3M13.6 10.6v2.6M16.4 11.4v2.2' stroke='%23fff' stroke-width='.9' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") 9 3, pointer !important;
+  }
+  .cue-ring { position: fixed; z-index: 2147483646; pointer-events: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #3b6cf6; animation: cuering .5s ease-out forwards; }
+  @keyframes cuering { from { opacity: .8; transform: scale(.3); } to { opacity: 0; transform: scale(1.4); } }
+</style>
+<script>
+(function () {
+  // tell the page around the frame when the component is actually on screen (not just when the frame has loaded,
+  // which comes before a module has fetched its packages and rendered), so a card keeps its video until then
+  if (window.parent !== window) {
+    const t0 = Date.now();
+    const shown = () => {
+      if (window.__cueRunError) return 'cue-live-failed';
+      const r = document.getElementById('root');
+      const el = r && r.firstElementChild;
+      return el && r.getBoundingClientRect().height > 20 && el.getBoundingClientRect().height > 8 ? 'cue-live-ready' : '';
+    };
+    const look = () => {
+      const s = shown();
+      // two frames after it renders, so the first paint is done before the card swaps to it
+      if (s) requestAnimationFrame(() => requestAnimationFrame(() => { try { window.parent.postMessage({ type: s }, location.origin) } catch {} }));
+      else if (Date.now() - t0 < 20000) setTimeout(look, 50);
+    };
+    look();
+  }
+  // In a library card (?card) the wheel belongs to the library page, never to the component: hand every wheel
+  // turn to the page around the frame (its smooth scroll, or a plain scroll) before the component can catch it,
+  // so a card never stops the page from scrolling. Clicks, drags and hovers still reach the component.
+  if (/[?&]card\b/.test(location.search)) {
+    // (and a card shows what fits, never a scrollbar)
+    document.documentElement.style.overflow = 'hidden';
+    addEventListener('wheel', (e) => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      try {
+        const f = window.frameElement, P = window.parent;
+        const fwd = new P.WheelEvent('wheel', { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, bubbles: true, cancelable: true });
+        if (f && f.dispatchEvent(fwd)) P.scrollBy(e.deltaX, e.deltaY);
+      } catch {}
+    }, { capture: true, passive: false });
+  }
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const root = document.documentElement;
+  root.classList.add('cue-cur');
+  root.dataset.cur = 'arrow';
+  // which cursor the component itself asks for here: read with ours lifted for a moment (only when the pointer
+  // crosses into a new element, never on every move); a hand for anything clickable or draggable, the system's own
+  // cursor in text fields and for resize and the like, the blue arrow everywhere else
+  let over = null;
+  addEventListener('pointerover', (e) => {
+    const el = e.target;
+    if (el === over || !(el instanceof Element)) return;
+    over = el;
+    delete root.dataset.cur;
+    const asked = getComputedStyle(el).cursor;
+    const editable = el.closest('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]):not([type=reset]),textarea,[contenteditable=""],[contenteditable=true]');
+    const next = /^(pointer|grab|grabbing)$/.test(asked) ? 'hand' : editable || !/^(auto|default)$/.test(asked) ? '' : 'arrow';
+    if (next) root.dataset.cur = next;
+  }, { capture: true, passive: true });
+
+  // a short, soft tick: a bright click on top of a low tap, made here so there is no file to load
+  let ctx = null;
+  const tick = () => {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === 'suspended') ctx.resume();
+      const t = ctx.currentTime, out = ctx.createGain();
+      out.gain.value = 0.16; out.connect(ctx.destination);
+      const hi = ctx.createOscillator(), hg = ctx.createGain();
+      hi.type = 'triangle'; hi.frequency.setValueAtTime(2400, t); hi.frequency.exponentialRampToValueAtTime(1200, t + 0.03);
+      hg.gain.setValueAtTime(0.0001, t); hg.gain.exponentialRampToValueAtTime(0.5, t + 0.002); hg.gain.exponentialRampToValueAtTime(0.0001, t + 0.045);
+      hi.connect(hg).connect(out); hi.start(t); hi.stop(t + 0.05);
+      const lo = ctx.createOscillator(), lg = ctx.createGain();
+      lo.type = 'sine'; lo.frequency.setValueAtTime(220, t); lo.frequency.exponentialRampToValueAtTime(110, t + 0.06);
+      lg.gain.setValueAtTime(0.0001, t); lg.gain.exponentialRampToValueAtTime(0.6, t + 0.003); lg.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+      lo.connect(lg).connect(out); lo.start(t); lo.stop(t + 0.08);
+    } catch {}
+  };
+  // the ring on a click, sized by the inverse of the preview's scale so it reads the same on screen (measured only
+  // here, on a click, never while the pointer moves)
+  addEventListener('pointerdown', (e) => {
+    let scale = 1;
+    try { const f = window.frameElement; if (f) scale = Math.max(0.1, f.getBoundingClientRect().width / innerWidth) } catch {}
+    const r = document.createElement('span'), s = 34 / scale;
+    r.className = 'cue-ring'; r.style.width = r.style.height = s + 'px';
+    r.style.left = e.clientX - s / 2 + 'px'; r.style.top = e.clientY - s / 2 + 'px'; r.style.borderWidth = 2 / scale + 'px';
+    document.body.appendChild(r); setTimeout(() => r.remove(), 600);
+    tick();
+  }, true);
+})();
+</script>
+
+
+</body></html>
